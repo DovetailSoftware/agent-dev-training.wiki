@@ -1,5 +1,3 @@
-#  Data Projection - Showing A Modem
-
 Previously we introduced you to our backend stack and showed you how to added an endpoint action which creates a modem. In this tutorial we are going to dive deep into pulling data out of your Clarify/Dovetail system and exposing more endpoints for your front-end. We will:
 
 - Provide an endpoint for viewing existing modems.
