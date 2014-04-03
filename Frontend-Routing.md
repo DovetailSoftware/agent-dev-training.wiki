@@ -44,14 +44,19 @@ The AppRouter allows us to define new routes in our app, and what should happen
 when those routes are visited. Here's an example:
 
 ```js
-// Create an ItemView named 'MyView'
-...
-// Create our usual Controller with a 'show' method
-var MyController = Marionette.Controller.extend({
-  show: function(region) {
-    var myView = new MyView();
+define([
+  'app/aboutModule'
+],
+function(aboutModule) {
+  'use strict';
 
-    region.show(myView);
+  var region = new Marionette.Region({ el: 'body' });
+
+  // Nothing special, just at plain old javascript object (POJO)
+  var routerController = {
+    about: function() {
+      aboutModule.show(region);
+    }
   }
 });
 
@@ -60,16 +65,14 @@ var MyRouter = Marionette.AppRouter.extend({
   // 'about' route so that when Backbone navigates to
   // http://bestsiteever.com/about, it will fire the associated function, 'show'
   appRoutes: {
-    'about': 'show'
+    'about': 'about'
   }
 });
 
-var myController = new MyController();
-
 // When creating our router, we must pass in a controller object that contains
-// all the methods the router can call. Our controller has a 'show' method, so
+// all the methods the router can call. Our controller has an 'about' method, so
 // it is a valid object to pass to the router
-var myRouter = new MyRouter({ controller: myController });
+var myRouter = new MyRouter({ controller: routerController });
 ```
 
 And that is all you need to create a new route for your app. When the user
