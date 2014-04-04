@@ -64,7 +64,7 @@ Be careful when retrieving all (or in this case most) of an entity's objects unf
 
 We've provided a way to select a Modem but we need an action that from the back end's point of view relates a modem to a user and from the front end's point of view creates a ModemUser.
 
-## Create an endpoint to relate a Modem to a User 
+### Create an endpoint to relate a Modem to a User 
 
 The action we will create will be a POST to this URL `/custom/modems/{Id}/users`. You may have noticed this URL is the same one we previously used to GET all of a given modem's users. This is fine as we are attempting to be [RESTful](http://en.wikipedia.org/wiki/Representational_state_transfer) and treat this url as a way to get and modify the state of the web application.
 
@@ -103,7 +103,15 @@ public class AddModemUserRequest
 
 ### ADD Front end goes here
 
-## DELETE - Removing a Modem User
+## Removing a ModemUser
+
+Heading down the home stretch we will show you how to add support for from the back end's point of view un-relating a Modem from a User and from the point of view of the front end destroying the ModemUser model.
+
+### Create an endpoint to unrelated a Modem and User
+
+The action we will create will be a DELETE to this URL `/custom/modems/{Id}/users`. 
+
+The endpoint action below contains the **Dovetail SDK** code to un-relate two records. 
 
 ```cs
 public AjaxContinuation delete_custom_modems_ModemId_users(RemoveModemUserRequest request)
@@ -122,10 +130,18 @@ public AjaxContinuation delete_custom_modems_ModemId_users(RemoveModemUserReques
 		Message = "User removed from modem {0}".ToFormat(request.ModemId)
 	};
 }
+```
 
+Again, we really don't do much error handling here. This code is very simple for learning purposes.
+
+Finally create the input model which like the Add action takes both the Modem and User identifiers. 
+
+```cs
 public class RemoveModemUserRequest
 {
 	public int UserId { get; set; }
 	public int ModemId { get; set; }
 }
 ```
+
+### Remove front end goes here
