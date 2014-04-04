@@ -59,12 +59,20 @@ public class GetAllUsersRequest	 { }
 Be careful when retrieving all (or in this case most) of an entity's objects unfiltered to the client. **100s or maybe 1000s** of results are likely ok and will not get too large. ***multiple 10s of thousands to millions** is likely a bad idea and you should look at [Dovetail Seeker](http://dovetailsoftware.com/clarify/supporting-applications/seeker/) or database filtering to limit things.
 
 ### Front End GOES HERE
- 
-## POST - adding a Modem User 
 
-Once the web application user selects an agent to support the Modem we need to relate that user record to the modem.
+## Adding a ModemUser 
+
+We've provided a way to select a Modem but we need an action that from the back end's point of view relates a modem to a user and from the front end's point of view creates a ModemUser.
+
+## Create an endpoint to relate a Modem to a User 
+
+The action we will create will be a POST to this URL `/custom/modems/{Id}/users`. You may have noticed this URL is the same one we previously used to GET all of a given modem's users. This is fine as we are attempting to be [RESTful](http://en.wikipedia.org/wiki/Representational_state_transfer) and treat this url as a way to get and modify the state of the web application.
+
+The endpoint action below contains the **Dovetail SDK** code to relate two records. 
 
 ```cs
+//NOTE: your endpoint will need to take a dependency on IClarifySession
+
 public AjaxContinuation post_custom_modems_ModemId_users(AddModemUserRequest request)
 {
 	var dataset = _session.CreateDataSet();
@@ -79,7 +87,13 @@ public AjaxContinuation post_custom_modems_ModemId_users(AddModemUserRequest req
 		Message = "User added to modem {0}".ToFormat(request.ModemId)
 	};
 }
+```
 
+This code is simple for this example. Normally we would put this code into another class called a **Toolkit** and make it a bit more bulletproof around possible failures. 
+
+Finally we create the input model which takes both the Modem and User identifiers.
+
+```cs
 public class AddModemUserRequest	
 {
 	public int UserId { get; set; }
@@ -87,7 +101,7 @@ public class AddModemUserRequest
 }
 ```
 
-Note: Your endpoint will need to take a dependency on `IClarifySession` for doing this database updating. 
+### ADD Front end goes here
 
 ## DELETE - Removing a Modem User
 
