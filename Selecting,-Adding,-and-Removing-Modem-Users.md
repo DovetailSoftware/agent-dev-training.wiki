@@ -71,7 +71,7 @@ The action we will create will be a POST to this URL `/custom/modems/{Id}/users`
 The endpoint action below contains the **Dovetail SDK** code to relate two records. 
 
 ```cs
-//NOTE: your endpoint will need to take a dependency on IClarifySession
+//NOTE: your endpoint will need to take a dependency on IClarifySession and IModelBuilder<ModemUser>
 
 public AjaxContinuation post_custom_modems_ModemId_users(AddModemUserRequest request)
 {
@@ -81,11 +81,11 @@ public AjaxContinuation post_custom_modems_ModemId_users(AddModemUserRequest req
 	modemRow.RelateByID(request.UserId, "modem2user");
 	modemRow.Update();
 
-	return new AjaxContinuation
-	{
-		Success = true,
-		Message = "User added to modem {0}".ToFormat(request.ModemId)
-	};
+	var user = _modemUserBuilder.GetOne(request.UserId);
+
+	return new AjaxContinuation()
+           .ForSuccess(user)
+           .AddMessage("Added {0} to modem.".ToFormat(user.Name));
 }
 ```
 
