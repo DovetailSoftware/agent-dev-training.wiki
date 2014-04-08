@@ -571,7 +571,7 @@ to each user entry and process that click.
 
   <!-- Adding a 'remove' button -->
   <div>
-    <button class="remove-user">Remove</button>
+    <button class="btn btn-primary remove-user">Remove</button>
   </div>
 
   <br />
