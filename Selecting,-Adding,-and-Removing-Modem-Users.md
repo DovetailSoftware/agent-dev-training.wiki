@@ -369,12 +369,15 @@ module in the modemUsers module:
       var self = this;
 
       var addUserRegion = new Marionette.Region({ el: '.add-user' });
-      var addModem = addModemUser.show(addUserRegion, this.collection.id);
+      var addUser = addModemUser.show(addUserRegion, this.collection.id);
 
-      this.listenTo(addModem, 'user:added', function(model) {
-        self.collection.add(model);
+      this.listenTo(addUser, 'user:added', function(user) {
+        // We want to make the Model type that our collection expects with the
+        // attributes of the new user
+        var modemUser = new ModemUser(user.attributes);
+        self.collection.add(modemUser);
 
-        self.stopListening(addModem);
+        self.stopListening(addUser);
       });
     }
   });
@@ -518,12 +521,12 @@ Heading down the home stretch we will show you how to add support for from the b
 Note: Your endpoint will need to take a dependency on `IClarifySession` for doing this database updating.
 
 
-The action we will create will be a DELETE to this URL `/custom/modems/{Id}/users`.
+The action we will create will be a DELETE to this URL `/custom/modems/{ModemId}/users/{UserId}`.
 
 The endpoint action below contains the **Dovetail SDK** code to un-relate two records.
 
 ```cs
-public AjaxContinuation delete_custom_modems_ModemId_users(RemoveModemUserRequest request)
+public AjaxContinuation delete_custom_modems_ModemId_users_UserId(RemoveModemUserRequest request)
 {
   var dataset = _session.CreateDataSet();
   var modemGeneric = dataset.CreateGeneric("modem");
@@ -553,4 +556,46 @@ public class RemoveModemUserRequest
 }
 ```
 
-### Remove frontend goes here
+### Frontend
+
+The frontend is quite straightforward as well. All we need to do is add a button
+to each user entry and process that click.
+
+#### userItemTpl.hbs
+
+```html
+<div class="user">
+  <div class="name">{{ name }}</div>
+  <div class="phone">{{ phone }}</div>
+  <div class="email">{{ email }}</div>
+
+  <!-- Adding a 'remove' button -->
+  <div>
+    <button class="remove-user">Remove</button>
+  </div>
+
+  <br />
+</div>
+```
+
+Now let's process that click in our view:
+
+```js
+var ModemUserView = Marionette.ItemView.extend({
+  template: userItemTpl,
+
+  events: {
+    'click .remove-user': 'removeUser'
+  },
+
+  removeUser: function(e) {
+    e.preventDefault();
+
+    // This will call DELETE '/custom/modems/1/users/{model.id}', and then remove the
+    // model from the collection
+    this.model.destroy();
+  }
+});
+```
+
+And that's all we need. Now we can succesfully remove users from a modem.
