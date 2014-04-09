@@ -5,6 +5,7 @@
 - [Views & Templates](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend-Views-and-Templates)
 - [Automation](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend-Automation)
 - [Modem Exercise](https://github.com/DovetailSoftware/agent-dev-training/wiki/Homework---Frontend-Modem-Exercise)
+- [Selecting, Adding, and Removing a Modem User](https://github.com/DovetailSoftware/agent-dev-training/wiki/Selecting,-Adding,-and-Removing-Modem-Users)
 
 ### Backend
 
