@@ -104,7 +104,7 @@ The three entites you see here: Case, Subcase, and Solution get there counts (an
 
 #### Sharing Filter Requests
 
-The may reason Categories exist is to be able to re-use the current filter request across all the entities in a Category. This is very handy as the user can apply their current filter criteria to case, subcase, solutions with the click of a button. The execution engine ignores any facets that don't make sense for the current entity.
+The main reason Categories exist is to be able to re-use the current filter request across all the entities in a Category. This is very handy as the user can apply their current filter criteria to case, subcase, solutions with the click of a button. The execution engine ignores any facets that don't make sense for the current entity.
 
 ### Entity
 
