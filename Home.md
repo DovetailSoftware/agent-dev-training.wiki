@@ -11,4 +11,4 @@
 
 - [Introduction](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend---Introduction)
 - [Data Projection - Model Maps](https://github.com/DovetailSoftware/agent-dev-training/wiki/Data-Projection)
-- [Interactive Data Projection with FilterMaps](https://github.com/DovetailSoftware/agent-dev-training/wiki/Filter-Maps---Interactive-Data-Projection)
+- [Interactive Data Projection - FilterMaps](https://github.com/DovetailSoftware/agent-dev-training/wiki/Filter-Maps---Interactive-Data-Projection)
