@@ -146,11 +146,11 @@ The FilterMap execution engine uses this registry as a quick lookup for details 
 
 The filter maps are exposed to the front end using a handful of endpoints.
 
-### GET /console/filters
+### POST /console/filters
 
 Returns an array of all Categories and the URL to invoke them.
 
-### GET /console/filters/{Category}
+### POST /console/filters/{Category}
 
 Optionally takes configured facets and sorts. If none are specified defaults are used.
 
@@ -162,7 +162,7 @@ Returns the results of executing the filter category
 
 The result of this endpoint is used to create the console entity tabs.
 
-### GET /console/filters/{Category}/{Entity}
+### POST /console/filters/{Category}/{Entity}
 
 Optionally takes configured facets and sorts. If none are specified defaults are used.
 
