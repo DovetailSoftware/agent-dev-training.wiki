@@ -175,7 +175,7 @@ Returns `IFilterResult<TModel>`
 
 This endpoint is used to populate a the console grid or the cards view under an entity filter.
 
-### GET /console/filters/ids/{Category}/{Entity}
+### POST /console/filters/ids/{Category}/{Entity}
 
 Note: This endpoints expects that you've defined one of your facets as the **Id** field via `SelectIdField`.
 
