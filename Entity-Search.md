@@ -1,10 +1,10 @@
 Full text search can create fast, intuitive, and simple user interfaces when trying to find an entity in the system. We have a conventional way to provide search capabilities which return models projected from search results.
 
-![contact-search](http://cl.ly/image/00023e3Z3D0u/Image%202014-04-11%20at%202.38.51%20PM.png)
+![modem-search](http://cl.ly/image/00023e3Z3D0u/Image%202014-04-11%20at%202.38.51%20PM.png)
 
 ### When to use Entity Search
 
-When relating one domain entity to another one it is common to show the user a picker control for the entity being related to the current object. Our picker controls sometimes will use client side full text search when the potential data set is small. When the data set is large (thousands of sites, millions of contacts) we use [Dovetail Seeker](http://dovetailsoftware.com/clarify/supporting-applications/seeker/) and conventional Entity Search.
+When relating one domain entity to another one it is common to show the user a picker control for the entity being related to the current object. Our picker controls sometimes will use client side full text search when the potential data set is small. When the data set is large (thousands of sites, millions of modems) we use [Dovetail Seeker](http://dovetailsoftware.com/clarify/supporting-applications/seeker/) and conventional Entity Search.
 
 ## Code Example
 
@@ -160,7 +160,7 @@ Let's walk through setting up our picker:
 
 ```js
 // Call the 'Dropdown' method to create the Select2 dropdown
-this.contactSearch = new searchDropdown.Dropdown($('#contact-id'), {
+this.modemSearch = new searchDropdown.Dropdown($('#modem-id'), {
 ```
 
 The next part is to set up the ajax request that should be made for the search.
@@ -168,7 +168,7 @@ This is the key to calling the backend that we've just created.
 
 ```js
   ajax: {
-    url: app.base + 'contact/search', // url to query
+    url: app.base + 'modem/search', // url to query
     dataType: 'json', // data type the endpoint expects
 
 		// Data to send to the backend, 'term' is the current term in the Select2
@@ -200,18 +200,18 @@ selection and results:
   formatResult: function(data) {
     if (!data) return null;
 
-    data.noLinks = true;
     // Compile the template and return it to Select2
-    return contactPickerResultTpl(data);
+    return '<div>' + _.escape(data.deviceName) + '</div>' +
+           '<div>' + _.escape(data.hostName) + '</div>';
   },
 
 	// What the input will look like once the user has picked a result
   formatSelection: function(data) {
-    if (!data.databaseIdentifier) {
+    if (!data.id) {
       return null;
     }
 
-    return _.escape(data.fullName) + ' - ' + _.escape(data.phone);
+    return _.escape(data.deviceName) + ' - ' + _.escape(data.hostName);
   }
 });
 ```

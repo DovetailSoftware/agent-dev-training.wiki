@@ -174,10 +174,6 @@ First, let's make our Header template. This will contain the Modem name and the
 Host name of the Modem:
 
 ```html
-<div class="pull-right">
-  {{> contextMenuTpl }}
-</div>
-
 <h3 class="itemsHeader">Modem: {{ deviceName }} installed on {{ hostName }}</h3>
 ```
 
