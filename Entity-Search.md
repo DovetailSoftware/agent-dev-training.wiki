@@ -8,7 +8,7 @@ When relating one domain entity to another one it is common to show the user a p
 
 ## Code Example
 
-The following is a model that has been marked up to support entity search. 
+The following is a model that has been marked up to support entity search.
 
 ```cs
 [SearchDomain("modem")]
@@ -25,9 +25,9 @@ Notice that all that is really required is to derive from `ISearchEntity` and ad
 
 When this model is registered with the IoC container on app startup a server side route will be created. `GET /modem/search`. This route's action will handled by `EntitySearchAction<Model>`.
 
-### Entity Search Endpoint API 
+### Entity Search Endpoint API
 
-The input model of this endpoint action looks like this: 
+The input model of this endpoint action looks like this:
 
 ```cs
 public class EntitySearchInputModel<T> : ISearchRequest where T : ISearchEntity
@@ -48,11 +48,11 @@ public class EntitySearchInputModel<T> : ISearchRequest where T : ISearchEntity
 }
 ```
 
-#### Query 
+#### Query
 
 This is the search query which will run against Dovetail Seeker. Out of the box the query will only be filtered with search domain specified in the `SearchDomain` attribute. In this case the Seeker query will be **domain:modem AND {query}**
 
-#### ExcludedIds 
+#### ExcludedIds
 
 The front-end can include an array of ids to be excluded. This is done by editing the Seeker query to add **AND NOT id:{id}** for each id given.
 
@@ -62,7 +62,7 @@ When this is true the user's query will be appended with a "*". You should be ca
 
 #### Page / PageSize / StartResultIndex
 
-These are pagination settings which are usually not used by entity search as no pagination UI is shown. The default page size is 20. 
+These are pagination settings which are usually not used by entity search as no pagination UI is shown. The default page size is 20.
 
 ## Back-End Step By Step
 
@@ -73,13 +73,13 @@ These are pagination settings which are usually not used by entity search as no 
 1. Ensure your `ModelMap` is registered with the IoC container.
 1. Test `http://localhost:25120/modem/search?Query=hayes`
 
-### Add SearchDomain attribute 
+### Add SearchDomain attribute
 
-Entity Search needs to know what search domain to look in for your model's search documents. 
+Entity Search needs to know what search domain to look in for your model's search documents.
 
 If the search domain attribute is not specified the model's type name will be used as a default. In the example above this would be `modem` so it would still work, but be less explicit.
 
-#### Domains 
+#### Domains
 
 Dovetail Seeker partitions its search index into domains. Each domain has a document specification which defines what data gets indexed. Here is an example:
 
@@ -103,9 +103,9 @@ Dovetail Seeker partitions its search index into domains. Each domain has a docu
 	</customField>
 </dovetailDocumentSpecification>
 ```
-The `displayName` is the search domain. Each document for this specification added to the index has a field with this domain set. This allows you to search for only documents in this domain. 
+The `displayName` is the search domain. Each document for this specification added to the index has a field with this domain set. This allows you to search for only documents in this domain.
 
-Setting the `SearchDomain` attribute instructs the entity search action to filter on the correct search domain. 
+Setting the `SearchDomain` attribute instructs the entity search action to filter on the correct search domain.
 
 ### Implement ISearchEntity
 
@@ -123,13 +123,13 @@ Sometimes this is not needed as a scanner is doing this.
 s.AddAllTypesOf<ISearchEntity>();
 ```
 
-There are a lot of examples of IoC registration throughout Dovetail Agent. 
+There are a lot of examples of IoC registration throughout Dovetail Agent.
 
 ## ModelMap For Search Entity
 
 Finally you need to create a ModelMap for your searchable entity. This map is used by the search action to project a model for each search result that comes back from Dovetail Seeker.
 
-This example should be familiar to you. 
+This example should be familiar to you.
 
 ```cs
 public class ModemMap : ModelMap<Modem>
@@ -149,6 +149,71 @@ Most likely your model maps are automatically already being registered with the 
 ```cs
 x.ConnectImplementationsToTypesClosing(typeof(ModelMap<>));
 ```
+
 ## Front-end Step By Step
 
-** TBD **
+Since we're using the [Select2](http://ivaynberg.github.io/select2/select-2.1.html)
+plugin, we can leverage it's support for automatically querying the backend for
+search results. To make this process a little easier and handle setting common
+default values, we've created a wrapper module for it called `searchDropdown`.
+Let's walk through setting up our picker:
+
+```js
+// Call the 'Dropdown' method to create the Select2 dropdown
+this.contactSearch = new searchDropdown.Dropdown($('#contact-id'), {
+```
+
+The next part is to set up the ajax request that should be made for the search.
+This is the key to calling the backend that we've just created.
+
+```js
+  ajax: {
+    url: app.base + 'contact/search', // url to query
+    dataType: 'json', // data type the endpoint expects
+
+		// Data to send to the backend, 'term' is the current term in the Select2
+		// that the user has typed
+    data: function(term) {
+      return {
+        Query: term,
+        UseWildcard: true
+      };
+    },
+
+		// Handles the response from the backend. In this case, returns an object
+		// of filtered results
+    results: function(data) {
+      return {
+        results: _.filter(data.hits, function(hit) {
+          return hit.isActive;
+        })
+      };
+    }
+  },
+ ```
+
+Now that the ajax request is set up, we need to set up the rendering of the
+selection and results:
+
+```js
+	// What the results from the search will look like
+  formatResult: function(data) {
+    if (!data) return null;
+
+    data.noLinks = true;
+    // Compile the template and return it to Select2
+    return contactPickerResultTpl(data);
+  },
+
+	// What the input will look like once the user has picked a result
+  formatSelection: function(data) {
+    if (!data.databaseIdentifier) {
+      return null;
+    }
+
+    return _.escape(data.fullName) + ' - ' + _.escape(data.phone);
+  }
+});
+```
+
+Now we have a Select2 dropdown that uses our new entity search endpoint.
