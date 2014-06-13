@@ -85,13 +85,38 @@ And as always you'll need to register all implementations of this interface with
 scan.AddAllTypesOf<IWorkflowObjectMetadata>();
 ```
 
+The **Register** method returns a WorkflowObjectInfo instance which is a type used by DovetailSDK for, you guessed it, workflow operations. In our case we only care about populating a few values of this object for attachment purposes. 
+
+```cs
+public class AnimalWorkflowObjectMetadata : IWorkflowObjectMetadata
+{
+	public string Alias { get { return ""; } }
+	public WorkflowObjectInfo Register()
+	{
+		return new WorkflowObjectInfo("animal") {
+			IDFieldName = "name", 
+			ActivityRelation = "animal2act_entry",
+			AttachmentRelation = "animal2doc_inst", 
+			TimeStampFieldName = "modify_stmp" 
+		};
+	}
+}
+```
+
 ##### AttachmentRelation
 
-Your entity needs to have a relation traversing between your entity's base table and the `doc_inst` table. For example if you have an entity 
-**Barber** with a base table `table_barber` it needs to have a relation have a relation like `barber2doc_inst` with the source table being `barber` and a target of `doc_inst`.
+Your entity needs to have a relation traversing between its base table and the `doc_inst` table. For example your custom entity with a base table of 'animal' should have a relation `animal2doc_inst`.
+
+##### ActEntryRelation 
+
+Your entity needs to have a relation traversing between its base table and the `act_entry` table. For example if your custom entity with a base table of 'mineral' should have a relation of `mineral2act_entry`.
 
 ##### IDFieldName
 
-If your entity does not use `objid` as an identifier you will need to specify the 
-This needs to line up with whatever database field you used to populate your Entity model's `Id` field. 
- 
+You should leave this field blank if your identifier is simply `objid`. 
+
+Check your ModelMap and see what field is being used to populate your `Id` property. If this field is populated by anything other than `objid` you'll need to make the **IdFieldName** property of the WorkflowObjectInfo match the field populating your Id property. 
+
+#### TimeStampFieldName
+
+If your entity has a timestamp field which you wish to have updated when an attachment is added you need to populate the **TimeStampFieldName** property. 
