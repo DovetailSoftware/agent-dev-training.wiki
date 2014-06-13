@@ -123,7 +123,7 @@ public class AnimalWorkflowObjectMetadata : IWorkflowObjectMetadata
 }
 ```
 
-It is important to highlight that the name of our custom model `Animal` needs to match the WorkflowObjectInfo's **ObjectName* which is the constructor argument for the new WorkflowObjectInfo. If for some reason you wish your model name to be different you can use the **Alias**. Traditionally the object name is the same as the database table name. 
+It is important to highlight that the name of our custom model `Animal` needs to match the WorkflowObjectInfo's **ObjectName** which is the constructor argument for the new WorkflowObjectInfo. If for some reason you wish your model name to be different you can use the **Alias**. Traditionally the object name is the same as the database table name. 
 
 ##### AttachmentRelation
 
