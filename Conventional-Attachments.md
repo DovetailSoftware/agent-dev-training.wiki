@@ -142,3 +142,9 @@ Check your ModelMap and see what field is being used to populate your `Id` prope
 #### TimeStampFieldName
 
 If your entity has a timestamp field which you wish to have updated when an attachment is added you need to populate the **TimeStampFieldName** property. 
+
+### All Together Now
+
+I created this gist which compiles all the changes needed to create a custom entity and have it support attachments. 
+
+https://gist.github.com/KevM/a0edb5cb4f6885a4b4a4
