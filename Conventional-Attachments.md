@@ -73,8 +73,9 @@ You should see a GET and POST route for uploading attachments to a given site pa
 Now that your endpoint is all setup all that is left is your front end. Effectively all you need on the front end is a form with a file input named `Files`. 
 
 ```html
-<form action="http://localhost:25120/siteparts/268435457" method=POST>
-  <input id="Files" type="file" name="files[]"  multiple />
+<form action="http://localhost:25120/siteparts/268435457" method="POST" enctype="multipart/form-data">
+  <label for="Files">Upload a animal attachment</label>
+  <input id="Files" type="file" name="files[]" multiple />
   <input type="submit" value="Upload"/>
 </form>
 ```
