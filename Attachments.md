@@ -1,0 +1,97 @@
+It is common in Clarify to attach files to entities in the system. The most common example are case attachments. 
+
+![attachments](http://cl.ly/image/0e0u0t2S0z0m/Image%202014-06-13%20at%201.11.30%20PM.png)
+
+Agent 5 has a built in facility for conventionally providing support for uploading attachments and having them related to a given Entity. For baseline Clarify entities this is pretty straight forward. If you wish to use this mechanism for your custom entities you'll have to do a bit of extra work which we will discuss.
+
+### Marking the Model
+
+We start with a Model representing the entity to which we want to add attachments. We will be using a [marker interface](http://en.wikipedia.org/wiki/Marker_interface_pattern) to annotate our model and enforce that required properties are present. I'll be using the **SitePart** baseline entity to illustrate how this is done. This entity currently supports attachments in Agent 5 so you can always look at the source code for more details.
+
+```cs
+public class SitePart : DomainEntity, IAttachableDomainEntity
+{
+  //... properties for the model
+}	
+```
+
+### Registration 
+
+You need to make sure you are registering all attachable entities with the IoC container.
+
+```cs
+scan.AddAllTypesOf<IAttachableDomainEntity>();
+```
+
+### Create an Entity ModelMap
+
+Agent 5's conventional entity actions need to have the ability to retrieve one of your entities. This is handled by defining a [ModelMap](https://github.com/DovetailSoftware/agent-dev-training/wiki/Data-Projection) for your entity. 
+
+```cs
+public class SitePartMap : ModelMap<SitePart>
+{
+	protected override void MapDefinition()
+	{
+		FromView("site_part")
+			.Assign(d => d.DatabaseIdentifier).FromIdentifyingField("objid")
+			.Assign(d => d.Id).BasedOnField("objid").Do(v => v)
+			// elided for brevity
+	}
+}
+```
+
+As always you need to ensure your model map is registered with the IoC container. 
+
+```cs
+scan.ConnectImplementationsToTypesClosing(typeof(ModelMap<>));
+```
+
+### Compile and Diagnostics
+
+Build and launch your web application and visit the FubuMVC Diagnostics. [http://localhost:25120/_fubu/endpoints](http://localhost:25120/_fubu/endpoints)
+
+![endpoint_diagnostics](http://cl.ly/image/2A2n1I3j252l/Image%202014-06-13%20at%201.42.49%20PM.png)
+
+You should see a GET and POST route for uploading attachments to a given site part: 
+`/siteparts/{Id}/upload`. The GET route in this case does not do much. It returns a valid POST url. This pattern is followed for all conventional entity actions. The GET gives you context you may need to do the action and the POST route does the action. 
+
+### HTML
+
+Now that your endpoint is all setup all that is left is your front end. Effectively all you need on the front end is a form with a file input named `Files`. 
+
+```html
+<form action="http://localhost:25120/siteparts/268435457" method=POST>
+  <input type=file name=Files/>
+</form>
+```
+
+### Custom Entity Metadata
+
+When you are **not** using a Clarify baseline entity the Dovetail SDK needs to know some metadata about your custom entity. Our attachment code will use this metadata to know how to do attachment database operations. 
+
+To give Dovetail SDK this metadata you'll be implementing the [IWorkflowObjectMetadata](https://github.com/DovetailSoftware/dovetail-bootstrap/blob/master/source/Dovetail.SDK.Bootstrap/Clarify/IWorkflowObjectMetadata.cs) interface. 
+
+```cs
+public interface IWorkflowObjectMetadata
+{
+	string Alias { get; set; } //name of your entity 
+	WorkflowObjectInfo Register();
+}
+```
+
+And as always you'll need to register all implementations of this interface with the IoC container.
+
+```cs
+scan.AddAllTypesOf<IWorkflowObjectMetadata>();
+```
+
+##### AttachmentRelation
+
+Your entity needs to have a relation traversing between your entity's base table and the `doc_inst` table. For example if you have an entity 
+**Barber** with a base table `table_barber` it needs to have a relation have a relation like `barber2doc_inst` with the source table being `barber` and a target of `doc_inst`.
+
+##### IDFieldName
+
+If your entity does not use `objid` as an identifier you will need to specify the 
+This needs to line up with whatever database field you used to populate your Entity model's `Id` field. 
+ 
