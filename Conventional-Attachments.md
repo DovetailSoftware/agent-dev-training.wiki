@@ -143,6 +143,10 @@ Check your ModelMap and see what field is being used to populate your `Id` prope
 
 If your entity has a timestamp field which you wish to have updated when an attachment is added you need to populate the **TimeStampFieldName** property. 
 
+#### Natural Keys
+
+If your entity does not use `objid` as the field that populates the `Id` property. You'll need to add the marker interface **IHasNaturalKey** to your Model object. This marker informs an infrastructure piece `EntityFinder` that the key is not an ObjId. 
+
 ### All Together Now
 
 I created this gist which compiles all the changes needed to create a custom entity and have it support attachments. 
