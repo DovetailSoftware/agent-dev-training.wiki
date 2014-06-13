@@ -74,7 +74,8 @@ Now that your endpoint is all setup all that is left is your front end. Effectiv
 
 ```html
 <form action="http://localhost:25120/siteparts/268435457" method=POST>
-  <input type=file name=Files/>
+  <input id="Files" type="file" name="files[]"  multiple />
+  <input type="submit" value="Upload"/>
 </form>
 ```
 
@@ -113,7 +114,7 @@ public class AnimalWorkflowObjectMetadata : IWorkflowObjectMetadata
 	{
 		return new WorkflowObjectInfo("animal") {
 			IDFieldName = "name", 
-			ActivityRelation = "animal2act_entry",
+			ActivityRelation = "act_entry2animal",
 			AttachmentRelation = "animal2doc_inst", 
 			TimeStampFieldName = "modify_stmp" 
 		};
@@ -129,7 +130,7 @@ Your entity needs to have a relation traversing between its base table and the `
 
 ##### ActEntryRelation 
 
-Your entity needs to have a relation traversing between its base table and the `act_entry` table. For example if your custom entity with a base table of 'mineral' should have a relation of `mineral2act_entry`.
+Your entity needs to have a relation traversing between `act_entry` and your entity's base table. For example if your custom entity with a base table of 'mineral' should have a relation of `mineral2act_entry` and the WorkflowObjectInfo's **ActEntryRelation** should be `act_entry2animal`. 
 
 ##### IDFieldName
 
