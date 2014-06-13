@@ -1,4 +1,4 @@
-It is common in Clarify to attach files to entities in the system. The most common example are case attachments. 
+It is common in Clarify to attach files to entities in the system. 
 
 ![attachments](http://cl.ly/image/0e0u0t2S0z0m/Image%202014-06-13%20at%201.11.30%20PM.png)
 
