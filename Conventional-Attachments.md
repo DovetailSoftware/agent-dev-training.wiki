@@ -15,13 +15,26 @@ public class SitePart : DomainEntity, IAttachableDomainEntity
 }	
 ```
 
-### Registration 
-
-You need to make sure you are registering all attachable entities with the IoC container.
+We need to register our attachable domains with the IoC container. Below is an example registration against the custom bottle included with Agent.
 
 ```cs
-scan.AddAllTypesOf<IAttachableDomainEntity>();
+public class customStructureMapRegistry : Registry
+{
+	public customStructureMapRegistry()
+	{
+		Scan(scan =>
+		{
+			scan.TheCallingAssembly();
+			scan.ConnectImplementationsToTypesClosing(typeof(ModelMap<>));
+			scan.ConnectImplementationsToTypesClosing(typeof(IFilterMap<>));
+			scan.AddAllTypesOf<IAttachableDomainEntity>();
+			scan.WithDefaultConventions();
+		});
+	}
+}
 ```
+
+Also, your assembly will need to reference the **Dovetail.SDK.Attachments** assembly.
 
 ### Create an Entity ModelMap
 
@@ -88,6 +101,11 @@ scan.AddAllTypesOf<IWorkflowObjectMetadata>();
 The **Register** method returns a WorkflowObjectInfo instance which is a type used by DovetailSDK for, you guessed it, workflow operations. In our case we only care about populating a few values of this object for attachment purposes. 
 
 ```cs
+public class Animal : DomainEntity, IAttachableDomainEntity 
+{
+  // properties
+}
+
 public class AnimalWorkflowObjectMetadata : IWorkflowObjectMetadata
 {
 	public string Alias { get { return ""; } }
@@ -102,6 +120,8 @@ public class AnimalWorkflowObjectMetadata : IWorkflowObjectMetadata
 	}
 }
 ```
+
+It is important to highlight that the name of our custom model `Animal` needs to match the WorkflowObjectInfo's **ObjectName* which is the constructor argument for the new WorkflowObjectInfo. If for some reason you wish your model name to be different you can use the **Alias**. Traditionally the object name is the same as the database table name. 
 
 ##### AttachmentRelation
 
