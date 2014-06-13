@@ -1,3 +1,9 @@
+### Scenario
+
+- [Case Customization](https://github.com/DovetailSoftware/agent-dev-training/wiki/Case-Customization-Example)
+- [Selecting, Adding, and Removing an Entity](https://github.com/DovetailSoftware/agent-dev-training/wiki/Selecting,-Adding,-and-Removing-Modem-Users)
+- [Adding and Visualizing a Relationship](https://github.com/DovetailSoftware/agent-dev-training/wiki/Adding-and-Visualizing-a-Relationship-Between-Modem-and-Users)
+
 ### Frontend
 
 - [Introduction](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend-Introduction)
@@ -5,10 +11,10 @@
 - [Views & Templates](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend-Views-and-Templates)
 - [Automation](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend-Automation)
 - [Modem Exercise](https://github.com/DovetailSoftware/agent-dev-training/wiki/Homework---Frontend-Modem-Exercise)
-- [Selecting, Adding, and Removing a Modem User](https://github.com/DovetailSoftware/agent-dev-training/wiki/Selecting,-Adding,-and-Removing-Modem-Users)
 
 ### Backend
 
 - [Introduction](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend---Introduction)
 - [Data Projection - Model Maps](https://github.com/DovetailSoftware/agent-dev-training/wiki/Data-Projection)
 - [Interactive Data Projection - FilterMaps](https://github.com/DovetailSoftware/agent-dev-training/wiki/Filter-Maps---Interactive-Data-Projection)
+- [Entity Search](https://github.com/DovetailSoftware/agent-dev-training/wiki/Entity-Search)
