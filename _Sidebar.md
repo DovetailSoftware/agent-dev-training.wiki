@@ -2,6 +2,7 @@
 
 - [Selecting, Adding, and Removing an Entity](https://github.com/DovetailSoftware/agent-dev-training/wiki/Selecting,-Adding,-and-Removing-Modem-Users)
 - [Adding and Visualizing a Relationship](https://github.com/DovetailSoftware/agent-dev-training/wiki/Adding-and-Visualizing-a-Relationship-Between-Modem-and-Users)
+- [Adding Attachment Support to an Entity](https://github.com/DovetailSoftware/agent-dev-training/wiki/Conventional-Attachments)
 
 ### Frontend
 
