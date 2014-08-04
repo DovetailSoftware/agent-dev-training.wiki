@@ -98,9 +98,9 @@ A filter map needs to be registered with the IoC container for it to be found an
 
 A category is applied to each map. This category is part of the key to invoking a given map. You can have multiple FilterMaps in a category. This is used by the Agent 5 console to populate the counts for the current filter query.
 
-![category-entites](http://cl.ly/image/1S1k2Q411Q3d/Image%202014-04-10%20at%2011.33.36%20AM.png)
+![category-entities](http://cl.ly/image/1S1k2Q411Q3d/Image%202014-04-10%20at%2011.33.36%20AM.png)
 
-The three entites you see here: Case, Subcase, and Solution get there counts (and their filter specifications) from invoking a FilterCategory request.
+The three entities you see here: Case, Subcase, and Solution get there counts (and their filter specifications) from invoking a FilterCategory request.
 
 #### Sharing Filter Requests
 
@@ -112,7 +112,7 @@ When you define an **IFilterMap** of `TModel` the model becomes the second key t
 
 An array of these entities is returned with the execution results. The size of the result array is limited by the number of results returned or the pagination's page size.
 
-Getting an entity down to the front end is the goal of the whole operation the rest is just support for ad-hoc filtering, pagination, and sharing queries across entites.
+Getting an entity down to the front end is the goal of the whole operation the rest is just support for ad-hoc filtering, pagination, and sharing queries across entities.
 
 ### Filter Specifications
 
@@ -129,11 +129,11 @@ A configured facet consists of the following:
 
 #### Available Facets
 
-Available facets are available for configuraiton. They have all of the information needed for the front end to present a UI for adding facets to the current query.
+Available facets are available for configuration. They have all of the information needed for the front end to present a UI for adding facets to the current query.
 
 #### Operators
 
-It also exposes all the potential operators to be applied to a facet configuraiton.
+It also exposes all the potential operators to be applied to a facet configuration.
 
 
 ### FilterMapRegistry
@@ -157,7 +157,7 @@ Optionally takes configured facets and sorts. If none are specified defaults are
 Returns the results of executing the filter category
 
  * Total count of objects in this category for the current facet configuration
- * Entites - each entity returns: count, specification, and url to invoke the entity filter
+ * Entities - each entity returns: count, specification, and url to invoke the entity filter
  * Specification
 
 The result of this endpoint is used to create the console entity tabs.
@@ -169,7 +169,7 @@ Optionally takes configured facets and sorts. If none are specified defaults are
 Returns `IFilterResult<TModel>`
 
  * Total count of objects the current facet configuration
- * Pagnination details
+ * Pagination details
  * Results array of TModel entities.
  * Specification
 
@@ -183,7 +183,7 @@ Optionally takes configured facets and sorts. If none are specified defaults are
 
 Returns
  * Array of object ids matching the current facet configuration
- * Specificaiton
+ * Specification
 
 ## Filter Maps
 
@@ -210,7 +210,7 @@ c.SelectField("database_field", m => m.ModelProperty);
 Adds a potential filter facet but does not select the data for this field from the database. You need to provide a localization key for this field for use by the front end.
 
 ```cs
-c.Field("title", StringToken.FromKeyStirng("FIELD_KEY_TITLE", "Title"));
+c.Field("title", StringToken.FromKeyString("FIELD_KEY_TITLE", "Title"));
 ```
 
 ### Join / OuterJoin
