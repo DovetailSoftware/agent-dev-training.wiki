@@ -1,4 +1,3 @@
-
 Controlling access to backend actions and front end user interface elements is an important aspect of enterprise web application development. This guide will discuss access control mechanisms in Agent and demonstrate how developers can use them.
 
 ## Privileges
@@ -9,7 +8,7 @@ Privileges are controlled in Clarify by Privilege Classes. In Dovetail applicati
 
 ## ASP.Net Roles
 
-To make Dovetail's concept of Privileges mesh with ASP.Net. We copy all privileges as rolls into the HttpContext's current user's identity. This allows you to use ASP.Net role authorization mechanisms to control access to routes in the Web.config.
+To make Dovetail's concept of Privileges mesh with ASP.Net. We copy all privileges as roles into the HttpContext's current user's identity. This allows you to use ASP.Net role authorization mechanisms to control access to routes in the Web.config.
 
 ```xml
 <location path="_fubu" allowOverride="true">
