@@ -3,7 +3,7 @@ all created by HistoryBuilder. This guide will detail the building blocks of obj
 history in Clarify, define the front end API, and show you how to customize history output and build history
 for existing or custom objects.
 
-## A History Foundation
+## History Background
 
  History for objects in the Clarify system are really just **Activity Entries**
  or records in the **act_entry** database table. Each entry documents an
@@ -21,9 +21,9 @@ The activity entry's activity code uniquely identifies the event. You may have o
 
 ### History Items
 
-The entire goal of the History Builder is to transform activity entries into history items.
+History items model what you want to say about an event in the Clarify system. The job of History Builder is to find and transform activity entries into history items for a given Clarify object..
 
-Here is a summary of the History Item model with comments about where the default values come from. There is more detail but this is the important stuff.
+Here is a summary of the History Item model with comments about where the default values come from.
 
 ```cs
 public class HistoryItem
@@ -41,25 +41,216 @@ public class HistoryItem
 }
 ```
 
-The whole point of the History Builder is to support transforming this object into something more interesting for the events you wish to see in your object's history.
+The end product of the History Builder is an array of these History Items.
 
-### ActEntry Template Policies
+#### Need more data?
 
-ActEntry Template Policies are code based ways to transform the default History Item values into more complicated presentations of the event which occurred.
+You may be thinking that the default values (in the comments above) are not very useful. What if you have an note log and you want to populate the History Item details with the contents of the note? Pulling more data related to the activity entry is needed. For this you'll need to create an **ActEntry Template Policy**.
 
-In normal operation History Builder will only return history items for act entries which have a **ActEntry Template Policy**
+## ActEntry Templates
 
-#### Simple example
+ActEntry Templates are code based ways to transform the default History Item values into more complicated presentations of the event which occurred.
 
-Let's take a look at an example of the simplest possible policy.
+### Starting Simple
+
+There are a lot of events in the Clarify system. You may not want to show all of them in History's output. In normal operation History Builder will only return history items for act entries which have an **ActEntry Template Policy**.
+
+Let's take a look at an example of the simplest possible policy you can add.
 
 ```cs
 ActEntry(1000);
 ```
 
-This is not a very interesting template. All it tells History Builder is that you care about activity entries with a act_code of `1000`.
+This is not a very interesting template. It only tells History Builder that you care about activity entries with a act_code of `1000`. The resulting history item for any `act_code` 1000 events will be based on the act_entry.
 
-We will look at more templates later in more detail showing how they are packaged and registered with History Builder.
+### Packaging Your Templates
+
+To get your ActEntry Templates packaged and registered with the History Builder infrastructure you need to do a few things. First we define templates in a Template Policy and then we will register that policy with History Builder.
+
+#### Create a template policy expression (apologies for the long name)
+
+First you need to package your policies into a class derived from the abstract class **ActEntryTemplatePolicyExpression**.
+
+This example policy is based on one taken from our [Dovetail-Bootstrap](https://github.com/DovetailSoftware/dovetail-bootstrap/blob/56ebb26456bd8ec60363d58df2154448cfa79adc/source/Dovetail.SDK.Bootstrap/History/TemplatePolicies/SamplePolicy.cs) project where the History Builder code lives.
+
+```cs
+public class SimplePolicy : ActEntryTemplatePolicyExpression
+{
+  private IDeciderService _decider
+	public SimplePolicy(IHistoryOutputParser historyOutputParser,
+  IDeciderService decider) : base(historyOutputParser)
+	{
+      _decider = decider;
+	}
+
+	protected override void DefineTemplate(WorkflowObject workflowObject)
+	{
+      if(workflowObject.Type != "employee") return;
+
+      ActEntry(1000); //like the simple policy we just talked about
+
+      if(_decider.IsItDecided()) {
+        ActEntry(1001);
+        ActEntry(1002);
+      }
+	}
+}
+```
+
+* Define as many templates you like in each policy.
+* Have any logic you wish controlling which templates are created.
+* Take dependencies on services to help make decisions about what templates to create.
+
+I hope this example shows how flexible History Builder can be when deciding why and how templates are defined. Now we need a way to register this policy with History Builder.
+
+#### Template Policy Registry
+
+It is possible to create many template policies. For advanced scenarios we need a way to control what order those policies are applied. Let's take a look at Agent's Template Policy Registry.
+
+```cs
+public class AgentActEntryTemplatePolicyRegistry : ActEntryTemplatePolicyRegistry
+{
+	public AgentActEntryTemplatePolicyRegistry()
+	{
+      DefaultIs<WorkflowActEntryTemplatePolicy>();
+      Add<AgentSubcasePolicy>();
+      Add<AgentCasePolicy>();
+      // ... there are a lot of policies
+
+      //Let's add our SimplePolicy
+      Add<SimplePolicy>();
+	}
+}
+```
+
+Each of the entries in the constructor add a template policy into the list. The `DefaultIs` policies will be added first. The `Add` policies are added in the order they are given.
+
+For most usages it is perfectly fine to add new policies to the end of the list.
+
+##### Creating your own web application?
+
+You'll need to create and register this Policy Registry with the IoC container. Here is how Agent's registry is added.
+
+```cs
+  // in SupportRegistry.cs
+  this.ActEntryTemplatePolicies<AgentActEntryTemplatePolicyRegistry>();
+```
+
+## Example - Add Employee History
+
+Let's go through an example of adding suport for History to an existing Agent entity which does not currently support it. The Agent **Employee** doesn't have support for history. We'll be doing the following:
+
+* Add support to Dovetail SDK for Employee metadata.
+* Define some interesting templates for fictitious events about stock options.
+* Show how to invoke the History Builder for an employee.
+
+### Add Employee Metadata
+
+History Builder leverages a Dovetail SDK capability called, WorkflowObjectInfo, for providing details about the common relations used for common objects in the Clarify system. History Builder uses this to know how to traverse from objects like case, subcase, and solution to their act_entry records.
+
+Because employee is not really a workflow object we'll need to tell Dovetail SDK how an employee record relates to the act_entry table. We have a [simple way](https://github.com/DovetailSoftware/agent-dev-training/wiki/Conventional-Attachments#custom-entity-metadata) to do this.
+
+Add this type to your project.
+
+```cs
+public class EmployeeWorkflowMetadata : IWorkflowObjectMetadata
+{
+	public WorkflowObjectInfo Register()
+	{
+		return new WorkflowObjectInfo(Alias)
+		{
+			IDFieldName = "objid",
+			IsQueueableObject = false,
+			ObjectName = Alias,
+			ActivityRelation = "act_entry2employee"
+		};
+	}
+
+	public string Alias { get { return "employee"; } }
+}
+```
+
+Next you need to make sure of implementations of IWorkflowObjectMetadata iws registered with your IoC container.
+
+```cs
+public class MyProjectRegistry : Registry
+{
+	public CoreRegistry()
+	{
+		Scan(scan =>
+		{
+          scan.TheCallingAssembly();
+          scan.WithDefaultConventions();
+
+          //make sure this scanner config is preset
+          scan.AddAllTypesOf<IWorkflowObjectMetadata>();
+		});
+        // Usually there are other things in here
+	}
+}
+```
+
+### Stock Option Templates
+
+Let's create some templates for these fictional employee events:
+
+* Hired _6787_
+* Terminated _6788_
+* Granted Stock Options _6789_
+* Stock Options Exercised _6790_
+
+We will skip the template packaging all the code you see will be in the **DefineTemplate** method of a class implementing **ActEntryTemplatePolicyExpression**. To see the whole thing together look at this [gist](https://gist.github.com/KevM/c346c016c0f3e3c78a12).
+
+#### Filter templates by object
+
+Because we are creating templates for events that only apply to an Employee we should prevent these templates from being registered for other objects.
+
+```cs
+if (workflowObject.Type != "employee")
+{
+	//This policy only cares about employee objects. If we didn't add this guard clause these policies would be present
+	//when getting history for other objects like cases, subcases, solutions.
+	return;
+}
+```
+
+#### Adding basic templates
+
+These simple templates will make the Hired and Terminated events appear in History.
+
+```cs
+//History items for these two act codes will be added to the history with the given localized title.
+ActEntry(6787).DisplayName(EmployeeHistoryTokens.EMPLOYEE_HIRED);
+
+//History item localizations are not required but always a good idea.
+ActEntry(6788); //.DisplayName(EmployeeHistoryTokens.EMPLOYEE_TERMINATED);
+```
+
+The first template's title is localized using a **StringToken**.
+
+#### Replacing details with related information
+
+For the stock option grant event we wish to replace the History Item's Detail property with more details than the default value `act_entry.addnl_info` provided.
+
+```cs
+var stockGrantToken = StringToken.FromKeyString("STOCK_OPTION_GRANT_DETAIL", "{0} options were granted");
+
+ActEntry(6789).DisplayName(EmployeeHistoryTokens.STOCK_OPTION_GRANT)
+	.GetRelatedRecord("act_entry2stock_option")
+	.WithFields("amount")
+	.UpdateActivityDTOWith((row, dto) =>
+	{
+		//This code is run once for each act_entry with act_code 6789 found for the workflow object requested.
+
+		//By default the "dto" object is populated with details from the act_entry table.
+		//There is often more detail required so above we tell history builder to get the related stock_option record "amount" field.
+
+		//Here we use the amount field from the stock_option record related to the act_entry.
+		dto.Detail = stockGrantToken.ToFormat(row.AsInt("amount"));
+	});
+```
+
+`GetRelatedRecord` tells History Builder to traverse to the _stock_option_ table from this event's _act_entry_ record. It is the responsibility of the _act_entry_ record creator to relate the two records. `WithFields` limits what fields are retrieved from the related _stock_option_ record. Finally we use a localized StringToken to format the new output for this event.
 
 ## API
 
@@ -111,4 +302,3 @@ add `&IsVerbose=true` to your query string.
 ```
 
 It is up to the front end to render the output of each history item. Agent, on the client side, groups the history items by agent.
-
