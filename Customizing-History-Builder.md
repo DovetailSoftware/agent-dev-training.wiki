@@ -348,7 +348,7 @@ add `&IsVerbose=true` to your query string.
 
 ### Output
 
-```json
+```
 {
   'allActivitiesShown':true,
   'workflowObject':{'type':'case','id': '1234','isChild': false},
