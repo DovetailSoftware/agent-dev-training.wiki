@@ -250,9 +250,64 @@ ActEntry(6789).DisplayName(EmployeeHistoryTokens.STOCK_OPTION_GRANT)
 	});
 ```
 
-`GetRelatedRecord` tells History Builder to traverse to the _stock_option_ table from this event's _act_entry_ record. It is the responsibility of the _act_entry_ record creator to relate the two records. `WithFields` limits what fields are retrieved from the related _stock_option_ record. Finally we use a localized StringToken to format the new output for this event.
+`GetRelatedRecord` tells History Builder to traverse to the _stock_option_ table from this event's _act_entry_ record. It is the responsibility of the _act_entry_ record creator to relate the two records.
+
+`WithFields` limits what fields are retrieved from the related _stock_option_ record. Finally we use a localized StringToken to format the new output for this event.
+
+`UpdateActivityDTOWith` is executed once for each event matching this template. The `row` argument is the **ClarifyDataRow** of the _stock_option_ record related to this event. The `dto` argument is the HistoryItem which will be returned for this event. Finally, the Detail property is changed to show how many options the employee was granted.
+
+### Getting complex related data; Returning HTML
+
+```cs
+var stockExerciseToken = StringToken.FromKeyString("STOCK_OPTION_EXERCISE_DETAIL", @"{0} of {1} shares exercised for <a href=""transaction?id={2}"">{3}$</a>");
+
+ActEntry(6790).DisplayName(EmployeeHistoryTokens.STOCK_OPTION_EXERCISE)
+	.GetRelatedRecord("act_entry2stock_option", g =>
+	{
+		//this overload of GetRelatedRecord lets you provide an Action on the ClarifyGeneric related to the act_entry
+		//this code will get executed once while the history builder is setting up all generics used to query the database.
+
+		//Limit the fields retrieved for the stock_option record to only the "amount" field.
+		g.DataFields.Add("amount");
+
+		//here we traverse yet another relation asking for only two fields
+		g.TraverseWithFields("stock_option2stock_trans", "shares_trans", "amount_paid");
+	})
+	.UpdateActivityDTOWith((stockOptionRow, dto, template) =>
+	{
+		//The clarifyDataRow given to this action is the "related record" traversed to in GetRelatedRecord above.
+
+		var transactionRow = stockOptionRow.RelatedRows("stock_option2stock_trans")[0];
+		var totalOptionsGranted = stockOptionRow.AsInt("amount");
+		var transactionId = transactionRow.DatabaseIdentifier();
+		var sharesTransacted = transactionRow.AsInt("shares_trans");
+		var amountPaid = Convert.ToDecimal(transactionRow["amount_paid"]);
+
+		dto.Detail = stockExerciseToken.ToFormat(sharesTransacted, totalOptionsGranted, transactionId, amountPaid);
+
+		//reset html encoder as we are emitting html and do not want it double encoded
+		template.HTMLizer = i => { };
+	});
+```
+
+`GetRelatedRecord` here is a bit different than the previous example. It allows you to create an action on the traversed ClarifyGeneric. You can use this action to configure the ClarifyGeneric to do anything you like. In this example we traverse another relation to the `stock_trans` record and ask it to retrieve two fields.
+
+`UpdateActivityDTOWith` is very similar to the previous example except we get related rows for the _stock_trans_ record whose retrieval we setup in the action of `GetRelatedRecord`. Again we update the History Item Detail to have rich information about the shares exercised with a hyper-link to a url which would likely show more detail about the transaction.
+
+Finally the `template` argument is used to turn off HTML encoding of the templates output. Our Detail now contains HTML so we do not want the output to get encoded.
+>When you turn off HTML encoding you need to be sure that all information has been sanitized or you could introduce a [XSS](http://en.wikipedia.org/wiki/Cross-site_scripting) security bug.
+
+### More Examples
+
+If you would like more examples there are plenty in our Dovetail-Bootstrap project: 
+
+* [SeekerAttachmentPolicy](https://github.com/DovetailSoftware/dovetail-bootstrap/blob/56ebb26456bd8ec60363d58df2154448cfa79adc/source/Dovetail.SDK.Bootstrap/History/TemplatePolicies/SeekerAttachmentPolicy.cs) shows details about attachments added to Clarify objects including a link to download the attachment.
+* [WorkflowActEntryTemplatePolicy](https://github.com/DovetailSoftware/dovetail-bootstrap/blob/56ebb26456bd8ec60363d58df2154448cfa79adc/source/Dovetail.SDK.Bootstrap/History/TemplatePolicies/WorkflowActEntryTemplatePolicy.cs) and [extensions](https://github.com/DovetailSoftware/dovetail-bootstrap/blob/a469e2a4f5dd5ab44a8cbf02ba4e96bafb99f513/source/Dovetail.SDK.Bootstrap/History/CommonActEntryBuilderDSLExtensions.cs) implement baseline templates for common events on case, subcase, solution.
+* Agent overrides a lot of the baseline history templates with its own. Look for types implementing `ActEntryTemplatePolicyExpression` in the Agent source.
 
 ## API
+
+Once you have your templates defined to need a way for the front end to retrieve the history for your objects.
 
 ### Endpoint
 
