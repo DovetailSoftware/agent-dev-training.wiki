@@ -17,7 +17,7 @@ for existing or custom objects.
 ### Activity Codes
 
 The activity entry's activity code uniquely identifies the event. You may have or want to create custom activity entries. Your Clarify admin should be able to help here. For more information on creating custom activity entry
- events check out see [Custom Events In Clarify/Dovetail](http://dovetailsoftware.com/clarify/gsherman/2012/09/13/custom-events-in-clarifydovetail-change-priority/)
+ events check out [Custom Events In Clarify/Dovetail](http://dovetailsoftware.com/clarify/gsherman/2012/09/13/custom-events-in-clarifydovetail-change-priority/)
 
 ### History Items
 
