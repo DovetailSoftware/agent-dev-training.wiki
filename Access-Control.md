@@ -82,15 +82,36 @@ public Domain.Case get_case_Id(ShowCaseRequest request)
 }
 ```
 
-## Backend Permission Checks
+## Backend Privilege Checks
 
 ### Current User
 
-If you need to manually check on the backend if a user has a particular privilege you can take a dependency on `ICurrentSDKUser` and use it's `HasPermission` method. The following example shows `HasPermission` in use.
+If you need to manually check on the backend if a user has a particular privilege you can take a dependency on `ICurrentSDKUser` and use it's `HasPermission` method. Take a look at the
+
+```cs
+public class SimpleYakValidator
+{
+  private readonly ICurrentSDKUser _currentUser;
+
+  public SimpleYakValidator(ICurrentSDKUser currentUser)
+  {
+    _currentUser = currentUser;
+  }
+
+  public bool CanShaveYak(Yak yak)
+  {
+    return _currentUser.HasPermission("Shaver");
+  }
+}
+```
+
+This class checks the current user to see if they have permission to [Shave Yaks](http://www.hanselman.com/blog/YakShavingDefinedIllGetThatDoneAsSoonAsIShaveThisYak.aspx).
 
 ### Creating a Validator
 
-Often you don't just want to check a permission but you also want to validate the object is in the correct state to do an action. In this [Yak Shaving](http://www.hanselman.com/blog/YakShavingDefinedIllGetThatDoneAsSoonAsIShaveThisYak.aspx) example we check the user has the proper permission for the action and that the object is ready for the action.
+Often, you need to do more than just check for a privilege. Maybe, you also need to validate the object is in the correct state to do an action. The following pattern is used by Agent to do these types of validations.
+
+In this Yak Shaving Validator example we check that the user has the proper privilege for the action and that the object is ready for the action.
 
 ```cs
 public class YakValidator
@@ -147,10 +168,11 @@ public class YakValidator
 		return _errors.Count < 1;
 	}
 }
-
 ```
 
-## Front End
+Putting the validation actions into separate methods fosters reuse for other validations. When the validation fails the validator can be inspected for error messages which can be easily relayed to the front end.
+
+## Front End Privilege Checks
 
 We've covered ways to determine on the back end if the user has the desired permissions. Now let's look at the front end.
 
