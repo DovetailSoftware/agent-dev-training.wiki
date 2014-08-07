@@ -32,7 +32,7 @@ public class HistoryItem
   public string Type { get; set; } //case|subcase|solution
   public DateTime When { get; set; } //act_entry.entry_time
 
-  //GBST list "Activity Name" entry based on the rank in 
+  //GBST list "Activity Name" entry based on the rank in
   //the list of the act_entry.act_code
   public string Title { get; set; }
 
@@ -78,23 +78,23 @@ This example policy is based on one taken from our [Dovetail-Bootstrap](https://
 public class SimplePolicy : ActEntryTemplatePolicyExpression
 {
   private IDeciderService _decider
-	public SimplePolicy(IHistoryOutputParser historyOutputParser,
+  public SimplePolicy(IHistoryOutputParser historyOutputParser,
   IDeciderService decider) : base(historyOutputParser)
-	{
-      _decider = decider;
-	}
+  {
+    _decider = decider;
+  }
 
-	protected override void DefineTemplate(WorkflowObject workflowObject)
-	{
-      if(workflowObject.Type != "employee") return;
+  protected override void DefineTemplate(WorkflowObject workflowObject)
+  {
+    if(workflowObject.Type != "employee") return;
 
-      ActEntry(1000); //like the simple policy we just talked about
+    ActEntry(1000); //like the simple policy we just talked about
 
-      if(_decider.IsItDecided()) {
-        ActEntry(1001);
-        ActEntry(1002);
-      }
-	}
+    if(_decider.IsItDecided()) {
+      ActEntry(1001);
+      ActEntry(1002);
+    }
+  }
 }
 ```
 
@@ -109,18 +109,19 @@ I hope this example shows how flexible History Builder can be when deciding why 
 It is possible to create many template policies. For advanced scenarios we need a way to control what order those policies are applied. Let's take a look at Agent's Template Policy Registry.
 
 ```cs
-public class AgentActEntryTemplatePolicyRegistry : ActEntryTemplatePolicyRegistry
+public class AgentActEntryTemplatePolicyRegistry
+              : ActEntryTemplatePolicyRegistry
 {
-	public AgentActEntryTemplatePolicyRegistry()
-	{
-      DefaultIs<WorkflowActEntryTemplatePolicy>();
-      Add<AgentSubcasePolicy>();
-      Add<AgentCasePolicy>();
-      // ... there are a lot of policies
+  public AgentActEntryTemplatePolicyRegistry()
+  {
+    DefaultIs<WorkflowActEntryTemplatePolicy>();
+    Add<AgentSubcasePolicy>();
+    Add<AgentCasePolicy>();
+    // ... there are a lot of policies
 
-      //Let's add our SimplePolicy
-      Add<SimplePolicy>();
-	}
+    //Let's add our SimplePolicy
+    Add<SimplePolicy>();
+  }
 }
 ```
 
@@ -133,8 +134,8 @@ For most usages it is perfectly fine to add new policies to the end of the list.
 You'll need to create and register this Policy Registry with the IoC container. Here is how Agent's registry is added.
 
 ```cs
-  // in SupportRegistry.cs
-  this.ActEntryTemplatePolicies<AgentActEntryTemplatePolicyRegistry>();
+// in SupportRegistry.cs
+this.ActEntryTemplatePolicies<AgentActEntryTemplatePolicyRegistry>();
 ```
 
 ## Example - Add Employee History
@@ -297,7 +298,8 @@ ActEntry(6789).DisplayName(EmployeeHistoryTokens.STOCK_OPTION_GRANT)
 ### Getting complex related data; Returning HTML
 
 ```cs
-var stockExerciseToken = StringToken.FromKeyString("STOCK_OPTION_EXERCISE_DETAIL", @"{0} of {1} shares exercised for <a href=""transaction?id={2}"">{3}$</a>");
+var messageFormat = @"{0} of {1} shares exercised for <a href=""transaction?id={2}"">{3}$</a>";
+var stockExerciseToken = StringToken.FromKeyString("STOCK_OPTION_EXERCISE_DETAIL", messageFormat);
 
 ActEntry(6790).DisplayName(EmployeeHistoryTokens.STOCK_OPTION_EXERCISE)
 	.GetRelatedRecord("act_entry2stock_option", g =>
