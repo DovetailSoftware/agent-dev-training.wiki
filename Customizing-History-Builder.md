@@ -32,7 +32,8 @@ public class HistoryItem
   public string Type { get; set; } //case|subcase|solution
   public DateTime When { get; set; } //act_entry.entry_time
 
-  // GBST list "Activity Name" entry, by rank, for the act_entry.act_code
+  //GBST list "Activity Name" entry based on the rank in 
+  //the list of the act_entry.act_code
   public string Title { get; set; }
 
   public string Detail { get; set; } //act_entry.addln_info
@@ -144,13 +145,13 @@ Let's go through an example of adding suport for History to an existing Agent en
 * Define some interesting templates for fictitious events about stock options.
 * Show how to invoke the History Builder for an employee.
 
-### Metadata 
+### Metadata
 
 History Builder leverages a Dovetail SDK capability called, WorkflowObjectInfo, for providing details about the common relations used for common objects in the Clarify system. History Builder uses this to know how to traverse from objects like case, subcase, and solution to their act_entry records.
 
-Unfortunately Employee is not supported out of the box and we'll need to register metadata for it. Let's take a quick look at supported objects. 
+Unfortunately Employee is not supported out of the box and we'll need to register metadata for it. Let's take a quick look at supported objects.
 
-#### Supported 
+#### Supported
 
 The following objects have built in metadata support from Dovetail SDK for building history.
 
@@ -158,19 +159,19 @@ The following objects have built in metadata support from Dovetail SDK for build
 | :------------- | :------------- |
 | SITE | site_id |
 | SCHEDULE | objid |
-| ONSITE_LOG | objid | 
-| PART_TRANS | objid | 
-| PROBDESC | id_number | 
-| DEMAND_DTL | detail_number | 
-| BUG | id_number | 
-| CASE | id_number | 
-| SUBCASE | id_number | 
-| TASK | task_id | 
-| OPPORTUNITY | id | 
-| CONTRACT | id | 
-| CONTACT | objid | 
-| COMMIT_LOG | objid | 
-| WORKAROUND | objid | 
+| ONSITE_LOG | objid |
+| PART_TRANS | objid |
+| PROBDESC | id_number |
+| DEMAND_DTL | detail_number |
+| BUG | id_number |
+| CASE | id_number |
+| SUBCASE | id_number |
+| TASK | task_id |
+| OPPORTUNITY | id |
+| CONTRACT | id |
+| CONTACT | objid |
+| COMMIT_LOG | objid |
+| WORKAROUND | objid |
 | DIALOGUE -| id_number |
 
 The id field is important to know which field history builder is expecting to uniquely identify the object whose history is being built.
@@ -239,9 +240,9 @@ Because we are creating templates for events that only apply to an Employee we s
 ```cs
 if (workflowObject.Type != "employee")
 {
-  //This policy only cares about employee objects. 
-  //If we didn't add this guard clause these policies would be present
-  //when getting history for other objects like cases, subcases, solutions.
+  //This policy only cares about employee objects. If we didn't add
+  //this guard clause these policies would be present when getting
+  //history for other objects like cases, subcases, solutions.
   return;
 }
 ```
@@ -251,7 +252,7 @@ if (workflowObject.Type != "employee")
 These simple templates will make the Hired and Terminated events appear in History.
 
 ```cs
-//History items for these two act codes will be added to the history 
+//History items for these two act codes will be added to the history
 //with the given localized titles.
 ActEntry(6787).DisplayName(EmployeeHistoryTokens.EMPLOYEE_HIRED);
 
@@ -273,15 +274,15 @@ ActEntry(6789).DisplayName(EmployeeHistoryTokens.STOCK_OPTION_GRANT)
 	.WithFields("amount")
 	.UpdateActivityDTOWith((row, dto) =>
 	{
-    //This code is run once for each act_entry with 
+    //This code is run once for each act_entry with
     //act_code 6789 found for the workflow object requested.
 
-    //By default the "dto" object is populated with 
-    //details from the act_entry table. There is often 
-    //more detail required so above we tell history 
+    //By default the "dto" object is populated with
+    //details from the act_entry table. There is often
+    //more detail required so above we tell history
     //builder to get the related stock_option record "amount" field.
 
-    //Here we use the amount field from the 
+    //Here we use the amount field from the
     //stock_option record related to the act_entry.
     dto.Detail = stockGrantToken.ToFormat(row.AsInt("amount"));
 	});
@@ -301,31 +302,29 @@ var stockExerciseToken = StringToken.FromKeyString("STOCK_OPTION_EXERCISE_DETAIL
 ActEntry(6790).DisplayName(EmployeeHistoryTokens.STOCK_OPTION_EXERCISE)
 	.GetRelatedRecord("act_entry2stock_option", g =>
 	{
-    //this overload of GetRelatedRecord lets you provide 
+    //this overload of GetRelatedRecord lets you provide
     //an Action on the ClarifyGeneric related to the act_entry
-    //this code will get executed once while the history builder 
+    //this code will get executed once while the history builder
     //is setting up all generics used to query the database.
 
     //Limit the fields retrieved for the stock_option
     //record to only the "amount" field.
     g.DataFields.Add("amount");
 
-    //here we traverse yet another relation 
-    //asking for only two fields
+    //here we traverse yet another relation asking for only two fields
     g.TraverseWithFields("stock_option2stock_trans", "shares_trans", "amount_paid");
 	})
 	.UpdateActivityDTOWith((stockOptionRow, dto, template) =>
 	{
-    //The stockOptionRow given to this action 
-    //is the "related record" traversed to in 
-    //GetRelatedRecord above.
+    //The stockOptionRow given to this action is the
+    //"related record" traversed to in GetRelatedRecord above.
     var transactionRow = stockOptionRow.RelatedRows("stock_option2stock_trans")[0];
     var totalOptionsGranted = stockOptionRow.AsInt("amount");
     var transactionId = transactionRow.DatabaseIdentifier();
     var sharesTransacted = transactionRow.AsInt("shares_trans");
     var amountPaid = Convert.ToDecimal(transactionRow["amount_paid"]);
     dto.Detail = stockExerciseToken.ToFormat(sharesTransacted, totalOptionsGranted, transactionId, amountPaid);
-    
+
     //reset html encoder as we are emitting html
     //and do not want it double encoded
     template.HTMLizer = i => { };
@@ -342,7 +341,7 @@ Finally the `template` argument is used to turn off HTML encoding of the templat
 
 ### More Examples
 
-If you would like more examples there are plenty in our Dovetail-Bootstrap project: 
+If you would like more examples there are plenty in our Dovetail-Bootstrap project:
 
 * [SeekerAttachmentPolicy](https://github.com/DovetailSoftware/dovetail-bootstrap/blob/56ebb26456bd8ec60363d58df2154448cfa79adc/source/Dovetail.SDK.Bootstrap/History/TemplatePolicies/SeekerAttachmentPolicy.cs) shows details about attachments added to Clarify objects including a link to download the attachment.
 * [WorkflowActEntryTemplatePolicy](https://github.com/DovetailSoftware/dovetail-bootstrap/blob/56ebb26456bd8ec60363d58df2154448cfa79adc/source/Dovetail.SDK.Bootstrap/History/TemplatePolicies/WorkflowActEntryTemplatePolicy.cs) and [extensions](https://github.com/DovetailSoftware/dovetail-bootstrap/blob/a469e2a4f5dd5ab44a8cbf02ba4e96bafb99f513/source/Dovetail.SDK.Bootstrap/History/CommonActEntryBuilderDSLExtensions.cs) implement baseline templates for common events on case, subcase, solution.
