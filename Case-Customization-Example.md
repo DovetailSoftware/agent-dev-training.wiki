@@ -1,4 +1,4 @@
-This code centric look at changes to the baseline Agent adding some custom fields to the code responsible for creating, editing, and showing a case. 
+This example demonstrates, code centric, look at changes to the baseline Agent required to add custom fields to the code responsible for creating, editing, and showing a case. 
 
 ## Back End
 
