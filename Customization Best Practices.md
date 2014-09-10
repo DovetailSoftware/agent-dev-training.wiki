@@ -30,7 +30,7 @@ This pattern is in use a lot amongst our baseline code. For a great example take
 
 ### Layout
 
-First there is a hook created for the customer section in the layout template `caseLayoutTpl.hbs` and the `CaseLayout` view in `case.js`. Take a look at Marionette [Layouts](http://marionettejs.com/docs/marionette.layoutview.html) and [Regions]http://marionettejs.com/docs/marionette.region.html) for more details about how this works.
+First there is a hook created for the customer section in the layout template `caseLayoutTpl.hbs` and the `CaseLayout` view in `case.js`. Take a look at Marionette [Layouts](http://marionettejs.com/docs/marionette.layoutview.html) and [Regions](http://marionettejs.com/docs/marionette.region.html) for more details about how this works.
 
 ### Module dependency
 
