@@ -191,9 +191,9 @@ function (user) {
 });
 ```
 
-### Base Helper Convention
+### Allow Roles Marionette Behavior
 
-We have some permission support in our in handlebar templates. If your Backbone view is derived from our BaseHelper view ([example](https://github.com/DovetailSoftware/agent-dev-training/wiki/EditModem-Homework-Solution#editmodemjs)) and your view has defined `allowRoles: true`. Permissions declared on elements will be required with the element marked as disabled unless the user has the proper permission.
+We have some permission support in our in handlebar templates. If your Backbone Marionette includes the AllowRoles Behavior ([example](https://github.com/DovetailSoftware/agent-dev-training/wiki/EditModem-Homework-Solution#editmodemjs)) your permissions can be declared on elements which will be disabled unless the user has the proper permission.
 
 #### Helpers
 
