@@ -1,4 +1,3 @@
-
 In this exercise, we will build the frontend for creating and showing a Modem
 object. This will cover the following topics:
 
@@ -65,9 +64,8 @@ define([
   'underscore',
   'backbone',
   'marionette',
-  'app/core/baseHelper',
   'hbs!templates/createModemTpl'
-], function(app, $, _, Backbone, Marionette, BaseHelper, createModemTpl) {
+], function(app, $, _, Backbone, Marionette, createModemTpl) {
   'use strict';
 ```
 
@@ -95,8 +93,9 @@ template and handling any user interaction (such as clicking the save button):
   var ModemView = BaseHelper.ItemView.extend({
     template: createModemTpl,
 
-    // BaseHelper features
-    hasLists: true,
+    behaviors: {
+      DropdownPopulation: {}
+    },
 
     events: {
       'click .btn-create-modem': 'submit'
