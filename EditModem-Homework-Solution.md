@@ -32,22 +32,24 @@ define([
   'underscore',
   'backbone',
   'marionette',
-  'app/core/baseHelper',
   'hbs!templates/modem/editModemTpl'
 ],
-function(app, $, _, Backbone, Marionette, BaseHelper, editModemTpl) {
+function(app, $, _, Backbone, Marionette, editModemTpl) {
   'use strict';
 
   var Modem = Backbone.Model.extend({
     url: function() { return app.root + '/modems/' + this.id; }
   });
 
-  var ModemView = BaseHelper.ItemView.extend({
+  var ModemView = Marionette.ItemView.extend({
     template: editModemTpl,
 
-    // BaseHelper features
-    hasLists: true,
-    autofocus: '#deviceName',
+    behaviors: {
+      Autofocus: {
+        autofocus: '#deviceName'
+      },
+      DropdownPopulation: {}
+    },
 
     events: {
       'click .btn-edit-modem': 'submit',
