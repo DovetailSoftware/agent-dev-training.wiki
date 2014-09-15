@@ -90,7 +90,7 @@ Next, let's build our Marionette view that will be responsible for rendering the
 template and handling any user interaction (such as clicking the save button):
 
 ```js
-  var ModemView = BaseHelper.ItemView.extend({
+  var ModemView = Marionette.ItemView.extend({
     template: createModemTpl,
 
     behaviors: {
