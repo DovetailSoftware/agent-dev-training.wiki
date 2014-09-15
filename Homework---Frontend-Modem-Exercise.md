@@ -119,12 +119,6 @@ template and handling any user interaction (such as clicking the save button):
   });
 ```
 
-One thing that should be pointed out is that instead of extending the basic
-`Marionette.ItemView`, we are instead extending `BaseHelper.ItemView`. The
-BaseHelper is a custom Agent 5 component that contains many useful features that
-can be opted in to. In this case, we want to use its list population feature
-which we enable with the `hasLists: true` property.
-
 ### Controller
 
 Our controller will be a simple one that contains a basic `show` method:
@@ -228,12 +222,11 @@ define([
   'underscore',
   'backbone',
   'marionette',
-  'app/core/baseHelper',
   'hbs!templates/modem/modemLayoutTpl',
   'hbs!templates/modem/modemDetailsTpl',
   'hbs!templates/modem/modemHeaderTpl'
 ],
-function (app, $, _, Backbone, Marionette, BaseHelper, modemLayoutTpl, modemDetailsTpl, modemHeaderTpl) {
+function (app, $, _, Backbone, Marionette, modemLayoutTpl, modemDetailsTpl, modemHeaderTpl) {
   'use strict';
 ```
 
