@@ -14,3 +14,7 @@ Please do let us know about topics which you feel could user more material.
 ### Help Us
 
 Please do not be shy about forking this repo and correcting any mistakes you see.
+
+### Searching the Wiki
+
+You can search our Wiki using the Google Chrome extension [GitHub Wiki Search](https://chrome.google.com/webstore/detail/github-wiki-search/gdifdhnjmjaidbajhapmbcbnoocoeooc). This extension adds a search bar to the GitHub Wiki page and allows for full-text search. There is currently no built in Wiki search feature on GitHub.
