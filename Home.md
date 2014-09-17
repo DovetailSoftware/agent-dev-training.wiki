@@ -18,3 +18,7 @@ Please do not be shy about forking this repo and correcting any mistakes you see
 ### Searching the Wiki
 
 You can search our Wiki using the Google Chrome extension [GitHub Wiki Search](https://chrome.google.com/webstore/detail/github-wiki-search/gdifdhnjmjaidbajhapmbcbnoocoeooc). This extension adds a search bar to the GitHub Wiki page and allows for full-text search. There is currently no built in Wiki search feature on GitHub.
+
+### Offline Usage
+
+Don't forget you can clone this Wiki, `git clone git@github.com:DovetailSoftware/agent-dev-training.wiki.git`, just like you would any other GitHub repo and perform local searches on it, the only feature you lose when looking at it locally is the formatting. Just open the md files in your favorite text editor.
