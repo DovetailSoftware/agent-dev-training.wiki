@@ -1,8 +1,8 @@
 Views drive the visual part of the app, the UI. There are multiple types of
-views available through Marionette, including the [ItemView](https://github.com/marionettejs/backbone.marionette/blob/master/docs/marionette.itemview.md),
-the [CollectionView](https://github.com/marionettejs/backbone.marionette/blob/master/docs/marionette.collectionview.md),
-the [CompositeView](https://github.com/marionettejs/backbone.marionette/blob/master/docs/marionette.compositeview.md),
-and the [Layout](https://github.com/marionettejs/backbone.marionette/blob/master/docs/marionette.layout.md).
+views available through Marionette, including the [ItemView](http://marionettejs.com/docs/marionette.itemview.html),
+the [CollectionView](http://marionettejs.com/docs/marionette.collectionview.html),
+the [CompositeView](http://marionettejs.com/docs/marionette.compositeview.html),
+and the [LayoutView](http://marionettejs.com/docs/marionette.layoutview.html).
 
 To get more experience with this, let's add a new feature called "Modem" to
 Agent 5. For our Modem feature, we will use Marionette's ItemView to drive
@@ -135,7 +135,12 @@ require.js has an object to inject into other modules:
 
 ### Behaviors
 
-Marionette Behaviors are a method for adding in shared pieces of functionality that you want to add to a given view. It is simple to add in a behavior to your view and we've provided several behaviors to help. The list of behaviors is added right into your View when defining it. Each behavior may or may not take variable being passed to it in the object that is paired with it in the behavior object.
+Marionette Behaviors are a method for adding in shared pieces of functionality
+that you want to add to a given view. It is simple to add in a behavior to your
+view and we've provided several behaviors to help. The list of behaviors is
+added right into your View when defining it. Each behavior may or may not take a
+variable being passed to it in the object that is paired with it in the behavior
+object.
 
 ```js
 var MyView = Marionette.ItemView.extend({
@@ -149,8 +154,9 @@ var MyView = Marionette.ItemView.extend({
 ```
 
 #### AllowRoles
-In your view, an element can be disabled based on user permission by using the AllowRole behavior.
-https://github.com/DovetailSoftware/agent-dev-training/wiki/Access-Control
+
+In your view, an element can be disabled based on user permission by using the
+AllowRole behavior. For more information about this, see [Access Control](https://github.com/DovetailSoftware/agent-dev-training/wiki/Scenario--Access-Control).
 
 ```js
 var MyView = Marionette.ItemView.extend({
@@ -159,12 +165,16 @@ var MyView = Marionette.ItemView.extend({
   }
 });
 ```
+
 ```html
-<input type="text" data-privilegesRequired="Admin" />
+<input type="text" data-privilegesRequired="Admin">
 ```
 
 #### Autofocus
-In your view, add Autofocus to the behaviors list with the autofocus option set to the selector of the element that you want to be autofocused when the template renders.
+
+In your view, add Autofocus to the behaviors list with the autofocus option set
+to the selector of the element that you want to be autofocused when the template
+renders.
 
 ```js
 var MyView = Marionette.ItemView.extend({
@@ -175,12 +185,16 @@ var MyView = Marionette.ItemView.extend({
   }
 });
 ```
+
 ```html
-<input type="text" id="status" />
+<input type="text" id="status">
 ```
 
 #### Avatarization
-In your view, add Avatarization to the behaviors list with the option avatarization set to '{size: '{pixel size of the avatar}'}' to avatarize img elements under an element with the class 'gravatar' in the template.
+
+In your view, add Avatarization to the behaviors list with the option
+avatarization set to '{size: '{pixel size of the avatar}'}' to avatarize img
+elements under an element with the class 'gravatar' in the template.
 
 ```js
 var MyView = Marionette.ItemView.extend({
@@ -189,14 +203,23 @@ var MyView = Marionette.ItemView.extend({
   }
 });
 ```
+
 ```html
 <div class="a5-avatar-large">
-  <img class="a5-avatar-img" data-email="{{ email }}"></img>
+  <img class="a5-avatar-img" data-email="{{ email }}">
 </div>
 ```
 
 #### DatePicker
-This allows automatic setup and update between the view's model and the date picker in the template. It also handles translating UTC times to localized dates for the view. To enable this, define a 'datePicker' attribute in your view. The value of this attribute should be an array of hashes each containing two keys: 'attr' and 'selector'. Note: if you are using any form of submission that doesn't inherently use the model's attributes for the data to be sent, you need to manually set the input value of the correct field before submission. Something like:  * $('input[name=Date]').val(this.model.get('date'));
+
+This allows automatic setup and update between the view's model and the date
+picker in the template. It also handles translating UTC times to localized dates
+for the view. To enable this, define a 'datePicker' attribute in your view. The
+value of this attribute should be an array of hashes each containing two keys:
+'attr' and 'selector'. Note: if you are using any form of submission that
+doesn't inherently use the model's attributes for the data to be sent, you need
+to manually set the input value of the correct field before submission.
+Something like `$('input[name=Date]').val(this.model.get('date'));`.
 
 ```js
 behaviors: {
@@ -209,8 +232,13 @@ behaviors: {
   }
 }
 ```
+
 #### DropdownPopulation
-If you have dropdowns in your view that must be populated with a clarify list (for example, using the 'selectFor' handlbars helper), enable this feature to automatically set up the dropdowns with the lists in your view, add DropdownPopulation to the behaviors list.
+
+If you have dropdowns in your view that must be populated with a clarify list
+(for example, using the 'selectFor' handlbars helper), enable this feature to
+automatically set up the dropdowns with the lists in your view, add
+DropdownPopulation to the behaviors list.
 
 ```js
 var MyView = Marionette.ItemView.extend({
@@ -219,6 +247,7 @@ var MyView = Marionette.ItemView.extend({
   }
 });
 ```
+
 ```html
 {{!-- hierarchical list --}}
 {{ selectFor "status" listName="Closed"}}
@@ -226,25 +255,32 @@ var MyView = Marionette.ItemView.extend({
 {{!-- single level list --}}
 <select id="emailType" class="single-level span6" data-list-name="Email Types" name="EmailType"></select>
 ```
+
 #### MaxLengths
-If there is an input that requires a max length, add this behavior. This method will then look through the context's DOM for inputs that contain attributes of 'data-field-name' and 'data-object-name', and will pull those values to query the maxlength from the backend.
+
+If there is an input that requires a max length, add this behavior. This method
+will then look through the context's DOM for inputs that contain attributes of
+'data-field-name' and 'data-object-name', and will pull those values to query
+the maxlength from the backend.
 
 ```js
 behaviors: {
   MaxLengths: {}
 }
 ```
+
 ```html
 <input type="text"
-         id="new-query-title"
-         class="input-xlarge"
-         placeholder="{{$ QUERY_TITLE }}"
-         value="{{ title }}"
-         data-field-name="title"
-         data-object-name="filter_query">
+       id="new-query-title"
+       class="input-xlarge"
+       placeholder="{{$ QUERY_TITLE }}"
+       value="{{ title }}"
+       data-field-name="title"
+       data-object-name="filter_query">
 ```
 
 #### ModalEscape
+
 Used to handle modal ESC keyboard shortcut.
 
 ```js
@@ -254,6 +290,7 @@ behaviors: {
 ```
 
 #### Momentization
+
 Change system times into moment strings like '4 days ago'
 
 ```js
@@ -261,6 +298,7 @@ behaviors: {
   Momentization: {}
 }
 ```
+
 ```html
 <span class="date-ago">{{ created }}</span>
 <span class="time-format">{{ when }}</span>
@@ -269,12 +307,15 @@ behaviors: {
 ```
 
 #### TimePicker
+
 If you have time pickers on your form (for example, using the 'timeFor' handlebars helper), enable this feature to automatically set them up.
+
 ```js
 behaviors: {
   TimePicker: {}
 }
 ```
+
 ```html
 <input type="text" id="time" class="input-small time-picker" value="{{ time }}">
 ```

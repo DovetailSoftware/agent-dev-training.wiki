@@ -28,7 +28,7 @@ We use the MVC architecture to drive our modules
 #### Controller (The Public API)
 - For our application, the Controller serves as the public API for the module
 - Almost always contains a `show` method
-    - The first parameter should be a [Marionette Region](https://github.com/marionettejs/backbone.marionette/blob/master/docs/marionette.region.md)
+    - The first parameter should be a [Marionette Region](http://marionettejs.com/docs/marionette.region.html)
       object where the module should be rendered
     - Any required information for the module should extra parameters after the
       region
@@ -198,9 +198,10 @@ errorPage.show(region, 'My Different Domain', 456});
 Now the errorPage's view will be rendered inside the `.my-other-error-page` DOM
 element.
 
-#### Layouts
+#### LayoutViews
 
-Layouts are simply [Marionette ItemViews](https://github.com/marionettejs/backbone.marionette/blob/master/docs/marionette.itemview.md)
+[LayoutViews](http://marionettejs.com/docs/marionette.layoutview.html) are
+simply [Marionette ItemViews](http://marionettejs.com/docs/marionette.itemview.html)
 with Regions mixed in. This makes for easily creating Regions associated with
 certain DOM elements in your Layout's template. Let's take a look:
 

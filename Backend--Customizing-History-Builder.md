@@ -179,7 +179,7 @@ The id field is important to know which field history builder is expecting to un
 
 #### Add Employee Metadata
 
-As we mentioned previously Employee metadata is not supported out of the box by Dovetail so we'll need to register some. We'll need to tell Dovetail SDK how an employee record relates to the act_entry table. We have a [simple way](https://github.com/DovetailSoftware/agent-dev-training/wiki/Conventional-Attachments#custom-entity-metadata) to do this.
+As we mentioned previously Employee metadata is not supported out of the box by Dovetail so we'll need to register some. We'll need to tell Dovetail SDK how an employee record relates to the act_entry table. We have a [simple way](https://github.com/DovetailSoftware/agent-dev-training/wiki/Scenario--Conventional-Attachments#custom-entity-metadata) to do this.
 
 Add this type to your project.
 

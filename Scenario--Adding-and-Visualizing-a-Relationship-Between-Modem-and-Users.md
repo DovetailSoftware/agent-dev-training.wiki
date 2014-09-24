@@ -1,23 +1,23 @@
-In this lesson we will add an endpoint and front end for viewing a child relationship a Modem and User entities. We will be introducing the following concepts: 
+In this lesson we will add an endpoint and front end for viewing a child relationship a Modem and User entities. We will be introducing the following concepts:
 
 * Projecting data into a view model using `MapMany` to populate an array property.
 * Backbone Collections
 * Marionette Collection Views
 * Shaping the collection's data using `parse`
 
-## Schema script 
+## Schema script
 
-For this exercise we'll be expecting this Many To Many relation to exist between the Modem and User tables. 
+For this exercise we'll be expecting this Many To Many relation to exist between the Modem and User tables.
 
 Here is a snippet of [Dovetail SchemaEditor's](http://dovetailsoftware.com/clarify/developer-tools/schemaeditor/) SchemaScript XML to [add a relation](https://support.dovetailsoftware.com/documentation/SchemaEditor/2.3.3/html/2503.htm).
- 
+
 ```xml
 <addRelation name="modem2user" table="modem" inverseRelationName="user2modem" inverseTable="user" type="ManyToMany"/>
 ```
 
 Learning Schema Editor is not in the scope of this lesson but if you want to learn more or download the application please [visit our support site](https://support.dovetailsoftware.com/selfservice/products/show/SchemaEditor).
 
-## Test Modem and MTM data 
+## Test Modem and MTM data
 
 ```sql
 INSERT INTO table_modem VALUES(1, 'Smart Modem 1200', 'Hayes Compatible', 'active', 'akebono.stanford.edu', 1)
@@ -40,7 +40,7 @@ public class ModemUser
 	public int Id { get; set; }
 	public string Name { get; set; }
 	public string Phone { get; set; }
-	public string Email { get; set; }		
+	public string Email { get; set; }
 }
 
 public class ModemUserModel
@@ -52,7 +52,7 @@ public class ModemUserModel
 
 ### Creating a MapMany model map
 
-You have your view model created and now we need to make a **ModelMap** to populate it. You'll need to start at the `modem` table because we will be querying this model by modem's `objid`. Then, ``MapMany`` will define how the `Users` property gets populated by traversing the `modem2user` relation. 
+You have your view model created and now we need to make a **ModelMap** to populate it. You'll need to start at the `modem` table because we will be querying this model by modem's `objid`. Then, ``MapMany`` will define how the `Users` property gets populated by traversing the `modem2user` relation.
 
 ```cs
 public class ModemUserModelMap : ModelMap<ModemUserModel>
@@ -73,7 +73,7 @@ public class ModemUserModelMap : ModelMap<ModemUserModel>
 }
 ```
 
-### Create the endpoint 
+### Create the endpoint
 
 Next we will add the endpoint action which invokes a model builder for the map we just created.
 
@@ -93,7 +93,7 @@ public class ModemUsersRequest
 {
 	public int Id { get; set; }
 }
-``` 
+```
 
 Frontend
 ========
@@ -101,7 +101,7 @@ Frontend
 Now that we have an endpoint we can query to get the users for a specific modem, let's walk through how to make a request on that endpoint and then display the received information to the user. This part will introduce:
 
 - [Backbone Collections](http://backbonejs.org/#Collection)
-- [Marionette CollectionViews](https://github.com/marionettejs/backbone.marionette/blob/master/docs/marionette.collectionview.md)
+- [Marionette CollectionViews](http://marionettejs.com/docs/marionette.collectionview.html)
 - Manually parsing a server's response
 
 ## The Module

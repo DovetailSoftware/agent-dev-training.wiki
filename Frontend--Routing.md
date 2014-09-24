@@ -38,7 +38,7 @@ Since the browser location hasn't been updated, I am effectively bookmarking the
 
 ### Location
 We can update the location of the browser by using Backbone's built-in `history`
-functionality and Marionette's [AppRouter](https://github.com/marionettejs/backbone.marionette/blob/master/docs/marionette.approuter.md).
+functionality and Marionette's [AppRouter](http://marionettejs.com/docs/marionette.approuter.html).
 
 The AppRouter allows us to define new routes in our app, and what should happen
 when those routes are visited. Here's an example:

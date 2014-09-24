@@ -6,7 +6,7 @@ existing Clarify system. This is a collection of developer training pages we've
 created to help out Dovetail customers wishing to customize this product.
 
 If you need help setting up Dovetail Agent you can find the [documentation](https://support.dovetailsoftware.com/selfservice/products/show/Dovetail%20Agent)
-on [Dovetail Support](https://support.dovetailsoftware.com/selservice).
+on [Dovetail Support](https://support.dovetailsoftware.com/selfservice/resources).
 
 ### Start Here
 

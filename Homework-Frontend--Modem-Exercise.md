@@ -151,8 +151,8 @@ and return it so that Require.js has an object it can inject into other modules:
 
 Now that we've created a modem, we need to display this information to the user.
 To do this, we'll use a couple of new techniques so that we can get a better
-handle on how to use them. This includes using a Marionette [Layout](https://github.com/marionettejs/backbone.marionette/blob/master/docs/marionette.layout.md)
-and a Marionette [AppRouter](https://github.com/marionettejs/backbone.marionette/blob/master/docs/marionette.approuter.md).
+handle on how to use them. This includes using a Marionette [LayoutView](http://marionettejs.com/docs/marionette.layoutview.html)
+and a Marionette [AppRouter](http://marionettejs.com/docs/marionette.approuter.html).
 
 ### The Templates
 
