@@ -8,6 +8,6 @@ It is recommended that you read through both paths, but each can be done
 separately. Once you have finished both paths, you should continue on to the [Scenarios](https://github.com/DovetailSoftware/agent-dev-training/wiki/Scenarios)
 that will cover real world examples of customizing Agent 5.
 
-#### [Go to Frontend Training](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend-Introduction)
-#### [Go to Backend Training](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend---Introduction)
+#### [Go to Frontend Training](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend--Introduction)
+#### [Go to Backend Training](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Introduction)
 #### [Go to Scenarios](https://github.com/DovetailSoftware/agent-dev-training/wiki/Scenarios)
