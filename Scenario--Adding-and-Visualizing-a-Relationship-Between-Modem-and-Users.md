@@ -95,16 +95,13 @@ public class ModemUsersRequest
 }
 ```
 
-Frontend
-========
+## Frontend Module
 
 Now that we have an endpoint we can query to get the users for a specific modem, let's walk through how to make a request on that endpoint and then display the received information to the user. This part will introduce:
 
 - [Backbone Collections](http://backbonejs.org/#Collection)
 - [Marionette CollectionViews](http://marionettejs.com/docs/marionette.collectionview.html)
 - Manually parsing a server's response
-
-## The Module
 
 ### Model & Collection
 

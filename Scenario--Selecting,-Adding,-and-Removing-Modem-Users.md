@@ -58,7 +58,7 @@ public class GetAllUsersRequest   { }
 
 Be careful when retrieving all (or in this case most) of an entity's objects unfiltered to the client. **100s or maybe 1000s** of results are likely ok and will not get too large. ***multiple 10s of thousands to millions** is likely a bad idea and you should look at [Dovetail Seeker](http://dovetailsoftware.com/clarify/supporting-applications/seeker/) or database filtering to limit things.
 
-### Frontend
+### Frontend Picker
 
 Now that we can get a list of all the users in the system, let's build a picker
 that allows you select one of the users. We are going to need to create a couple
