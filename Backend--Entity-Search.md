@@ -217,3 +217,5 @@ selection and results:
 ```
 
 Now we have a Select2 dropdown that uses our new entity search endpoint.
+
+#### Next: [Customizing History Builder](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Customizing-History-Builder)

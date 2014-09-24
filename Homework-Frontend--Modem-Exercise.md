@@ -406,3 +406,6 @@ keep in consideration as you solve this:
   Keep in mind that a refresh will completely reload the app and all your modem
   data will be lost. Think of a way to get that data back once the app has
   reloaded.
+
+#### [Solution](https://github.com/DovetailSoftware/agent-dev-training/wiki/Homework-Frontend--Modem-Exercise-Solution)
+#### [Return to Overview](https://github.com/DovetailSoftware/agent-dev-training/wiki/Overview)

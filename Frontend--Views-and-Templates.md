@@ -319,3 +319,5 @@ behaviors: {
 ```html
 <input type="text" id="time" class="input-small time-picker" value="{{ time }}">
 ```
+
+#### Next: [Automation](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend--Automation)

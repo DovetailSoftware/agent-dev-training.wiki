@@ -135,3 +135,5 @@ link as a SPA link:
 
 Agent 5 already has code that will catch clicks on links and, if they have the
 `data-link="spa"` attribute will use Backbone to route instead of the browser.
+
+#### Next: [Views & Templates](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend--Views-and-Templates)

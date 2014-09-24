@@ -99,3 +99,5 @@ be installed.
 Instead of using bower directly, we leverage grunt's automation to handle
 executing bower for us. This is achieved through the `grunt bower` grunt task
 previously discussed. To learn more about Bower, please see their [docs](http://bower.io/).
+
+#### Next: [Homework](https://github.com/DovetailSoftware/agent-dev-training/wiki/Homework-Frontend--Modem-Exercise)

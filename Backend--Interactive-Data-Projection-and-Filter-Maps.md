@@ -423,3 +423,5 @@ In this snippet from `CaseFilterMap.cs` the **Priority** facet is defined by Joi
 var priorityApplicationList = _gbstListSourcePolicy.Get(new ListRequest(ListNames.Priority));
 c.Join("respprty2gbst_elm", p => p.SelectField("title", m => m.Priority).Values(() => priorityApplicationList));
 ```
+
+#### Next: [Entity Search](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Entity-Search)

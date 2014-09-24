@@ -8,7 +8,7 @@ Previously we introduced you to our backend stack and showed you how to added an
 
 Let's add the following to method to the `ModemEndpoint` class.
 
-```cs 
+```cs
 
 // GET /custom/modems/{Id}
 public Modem get_custom_modems_Id(ShowModemRequest request)
@@ -22,9 +22,9 @@ public class ShowModemRequest : ICustomRequest
 {
 	public int Id { get; set; }
 }
-``` 
+```
 
-As before we've added a method whose name will describe the URL used to access it. The input model is simple with only an integer identifier for the modem. This Id property will make to the **table_modem.objid** database field. 
+As before we've added a method whose name will describe the URL used to access it. The input model is simple with only an integer identifier for the modem. This Id property will make to the **table_modem.objid** database field.
 
 ### Demonstration
 
@@ -34,7 +34,7 @@ We'll also exercise the endpoint using a Chrome extension called [Advanced REST 
 
 ## Data Projection with Model Map
 
-It is very common need, when using a MVC architecture, to get data from your database into view models. You'll then use these view models with a view engine or serialize them out as JSON to the front-end. We have a handy mechanism found in [Dovetail Bootstrap](http://dovetailsoftware.com/clarify/kmiller/2009/04/27/introducing-dovetail-datamap/) for doing this called **ModelMap**. 
+It is very common need, when using a MVC architecture, to get data from your database into view models. You'll then use these view models with a view engine or serialize them out as JSON to the front-end. We have a handy mechanism found in [Dovetail Bootstrap](http://dovetailsoftware.com/clarify/kmiller/2009/04/27/introducing-dovetail-datamap/) for doing this called **ModelMap**.
 
 ### Model
 
@@ -53,7 +53,7 @@ public class Modem
 
 ### Map
 
-A ModelMap is used to define a mapping from a database table(s) and fields to the properties of your view model. Take a look at this very simple example. 
+A ModelMap is used to define a mapping from a database table(s) and fields to the properties of your view model. Take a look at this very simple example.
 
 ```cs
 public class ModemMap : ModelMap<Modem>
@@ -70,18 +70,18 @@ public class ModemMap : ModelMap<Modem>
 }
 ```
 
-Model map provides a [DSL](http://en.wikipedia.org/wiki/Domain-specific_language) to describe to Dovetail SDK how how want to populate your view model. In this case starting at table_modem. We `Assign` each property on the view model `FromField` on the modem table. 
+Model map provides a [DSL](http://en.wikipedia.org/wiki/Domain-specific_language) to describe to Dovetail SDK how how want to populate your view model. In this case starting at table_modem. We `Assign` each property on the view model `FromField` on the modem table.
 
-Notice how the *Id* field's map is a bit different. `FromIdentifyingField` declares that this field is unique. In a bit we'll leverage this detail to lookup a modem by id. 
+Notice how the *Id* field's map is a bit different. `FromIdentifyingField` declares that this field is unique. In a bit we'll leverage this detail to lookup a modem by id.
 
-This model map is about as simple as they come. You can get a bit more complicated. 
+This model map is about as simple as they come. You can get a bit more complicated.
 
 ```cs
 //use multiple fields to populate one property (space delimitted)
-.Assign(d=>d.Name).FromFields("first_name", "last_name") 
+.Assign(d=>d.Name).FromFields("first_name", "last_name")
 
 //Map a tinyint to a boolean
-.Assign(d=>d.IsActive).BasedOnField("active").Do(f=>Convert.ToInt32(f) == 1) 
+.Assign(d=>d.IsActive).BasedOnField("active").Do(f=>Convert.ToInt32(f) == 1)
 ```
 
 If you want to learn more you can always explore the DSL's options using Intellisense and take a look at other implementations of types which derive from `ModemMap<T>` checkout `ContactMap` for a good example.
@@ -93,7 +93,7 @@ You can only have one ModelMap per view model. If you want to have a different M
 ```cs
 public class ModemAlternative : Modem { }
 public class ModemAlternativeMap : ModelMap<ModemAlternative> { ... }
-``` 
+```
 
 Your ModelMaps need to be registered with the IoC container. By default any maps found in the custom bottle are added. Here is how our IoC container [StructureMap](https://github.com/structuremap/structuremap) does that.
 
@@ -168,23 +168,23 @@ var allModems = _builder.GetAll();
 var tenModems = _builder.GetAll(10);
 ```
 
-An array of modems is returned. You almost never want get all of something or even a limited number of them with out a filter. 
+An array of modems is returned. You almost never want get all of something or even a limited number of them with out a filter.
 
 ### Get Modems With A Filter
 
-You are not limited to filtering your model map projects by only unique Ids. You can filter by any fields on the root table of your map. 
+You are not limited to filtering your model map projects by only unique Ids. You can filter by any fields on the root table of your map.
 
-The `Get` method of the builder accepts a [filter expression](https://support.dovetailsoftware.com/documentation/Dovetail%20SDK/3.3.1/html/#fcSDK~FChoice.Foundation.Filters.FilterExpression_members.html) which creates a Filter used by the underlying Dovetail SDK Generic. To construct a filter you'll need to know the database field name, an operator and a value to filter by. 
+The `Get` method of the builder accepts a [filter expression](https://support.dovetailsoftware.com/documentation/Dovetail%20SDK/3.3.1/html/#fcSDK~FChoice.Foundation.Filters.FilterExpression_members.html) which creates a Filter used by the underlying Dovetail SDK Generic. To construct a filter you'll need to know the database field name, an operator and a value to filter by.
 
 ```cs
 var hayesModems = _builder.Get(f=>f.StartsWith("device_name", 'hayes'))
 ```
 
-In this exmple we are getting all modems whose 'device_name' field has a string that starts with `hayes`. 
+In this exmple we are getting all modems whose 'device_name' field has a string that starts with `hayes`.
 
-There are many different [filter operators](https://support.dovetailsoftware.com/documentation/Dovetail%20SDK/3.3.1/html/#fcSDK~FChoice.Foundation.Filters.FilterExpression_members.html) you can use to compose the collection of models you are looking for. 
+There are many different [filter operators](https://support.dovetailsoftware.com/documentation/Dovetail%20SDK/3.3.1/html/#fcSDK~FChoice.Foundation.Filters.FilterExpression_members.html) you can use to compose the collection of models you are looking for.
 
-### Sorting 
+### Sorting
 
 Let's add a sorting directive to the map so that our modems come back sorted by device name.
 
@@ -206,7 +206,7 @@ public class ModemMap : ModelMap<Modem>
 
 ### Advanced Projection Features
 
-Other advanced topics we have not talked about yet are: 
+Other advanced topics we have not talked about yet are:
 
 #### Traversing relations (ViaRelation)
 
@@ -229,7 +229,7 @@ Useful when your root is `FromView(viewName)` to create "ad-hoc" relations betwe
 
 In this example the view's `user_id` field is being related to the `table_user.objid`.
 
-#### MapMany and MapOne	
+#### MapMany and MapOne
 
 You can have hierarchial view models. Here we populate a Contact's site roles.
 
@@ -268,7 +268,7 @@ public class UserOpenCaseListingMap : ModelMap<UserOpenCaseListing>
             .Assign(a => a.SiteName).FromField("site_name")
             .Assign(a=>a.ContactName).FromFields("first_name", "last_name")
             .Assign(a=>a.Severity).FromField("severity")
-            .FilteredBy(f => f.And(f.Equals("owner", _user.Username), 
+            .FilteredBy(f => f.And(f.Equals("owner", _user.Username),
                                     f.NotStartsWith("condition","Closed")));
     }
 }
@@ -286,3 +286,5 @@ What is going on under the hood here is that a ClarifyGeneric is created for the
 Create an endpoint that returns Modems for hosts at a given TLD domain.
 
 Exercise this new endpoint using your favorite tool and send a screenshot of the response.
+
+#### Next: [Interactive Data Projection](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Interactive-Data-Projection-and-Filter-Maps)

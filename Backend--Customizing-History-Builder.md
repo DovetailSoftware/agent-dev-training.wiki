@@ -401,3 +401,5 @@ add `&IsVerbose=true` to your query string.
 ```
 
 It is up to the front end to render the output of each history item. Agent, on the client side, groups the history items by agent.
+
+#### [Return to Overview](https://github.com/DovetailSoftware/agent-dev-training/wiki/Overview)
