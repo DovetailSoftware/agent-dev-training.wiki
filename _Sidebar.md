@@ -10,6 +10,7 @@
 - [Routing](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend--Routing)
 - [Views & Templates](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend--Views-and-Templates)
 - [Automation](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend--Automation)
+- [Styling](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend--Styling)
 - [Modem Exercise](https://github.com/DovetailSoftware/agent-dev-training/wiki/Homework-Frontend--Modem-Exercise)
 
 ### Backend

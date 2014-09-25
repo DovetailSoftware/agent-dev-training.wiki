@@ -43,3 +43,5 @@ rules that other files contain.
 It is recommended that you always edit the `custom-styles.less` file when making
 customizations instead of the built-in Agent 5 or Bootstrap files as those can
 change between new versions and cause collisions if you have edited them.
+
+#### Next: [Homework](https://github.com/DovetailSoftware/agent-dev-training/wiki/Homework-Frontend--Modem-Exercise)
