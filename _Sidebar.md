@@ -24,6 +24,7 @@
 ### Scenarios
 
 - [Table of Contents](https://github.com/DovetailSoftware/agent-dev-training/wiki/Scenario--Table-of-Contents)
+- [Customization Best Practices](https://github.com/DovetailSoftware/agent-dev-training/wiki/Customization-Best-Practices)
 - [Authorization and Access Control](https://github.com/DovetailSoftware/agent-dev-training/wiki/Scenario--Access-Control)
 - [Adding and Visualizing a Relationship](https://github.com/DovetailSoftware/agent-dev-training/wiki/Scenario--Adding-and-Visualizing-a-Relationship-Between-Modem-and-Users)
 - [Adding Attachment Support to an Entity](https://github.com/DovetailSoftware/agent-dev-training/wiki/Scenario--Conventional-Attachments)
