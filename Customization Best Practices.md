@@ -12,7 +12,7 @@ The fewer baseline files you modify the better as merging customizations with ch
 
 ## Add new user interfaces to the Custom bottle
 
-Your new custom server side code, tests, javascript modules, and templates need to go somewhere. We have created a `custom` project where this new content can be placed. This will keep your custom code separate from baseline code and keep your support or console pages getting too big as they take on your new custom views.
+Your new custom server side code, tests, javascript modules, and templates need to go somewhere. [We have created a `custom` project](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Introduction#custom-spa) where this new content can be placed. This will keep your custom code separate from baseline code and keep your support or console pages getting too big as they take on your new custom views.
 
 ### When to rake
 
@@ -46,18 +46,34 @@ The show method of `case.js` calls the customer module's show giving it the regi
 
 The second argument to the customer show method is the case model object (spelled kase because case is a reserved word). This is how we pass the customer data to the module. The customer module knows that the show case model contains details about the case's contact.
 
-### Custom data for custom modules
+### Customizing data coming from the backend
 
-Your custom user interface will likely need data that is not present on the existing model your working with. You have two choices for getting new data into your custom module.
+#### New UI means new backend endpoints
 
-* You can either edit the baseline model to include a property for your custom data. You would also then need to ensure that this property is populated by the back end endpoint. This usually involves editing the output model of the endpoint and the model map used to [project data into that output model](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Data-Projection).
+If you are creating a new user interface (UI) you will need to create the backend for getting data to your UI and saving changes. Take a look at the [Backend introduction](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Introduction).
 
-* Another way to accomplish the same thing would be to have your custom module do another AJAX request based on the current object's identifier.
+#### Customizing existing endpoints
 
-Based on the customer module example above your module would be invoked with only the
+When customizing an existing user interface (UI) you'll likely need to customize the data being consumed and changed by that UI. You have two choices for getting new data into your custom module.
+
+1. Edit the baseline endpoint's [output model](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Introduction#output-model) to include a property for your custom data. You would also then need to ensure that this property is populated by the back end endpoint. This usually involves editing the output model of the endpoint and the [model map](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Data-Projection#map) used to [project data](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Data-Projection#data-projection-with-model-map) into that output model.
+
+2. Create a new endpoint in your [custom bottle](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Introduction#custom-spa) where your front end can retrieve extra data. This would mean an extra AJAX request based on the current object's identifier to get the needed data. 
+
+Let's take a look at how to integrate the second option with your custom UI.
+
+##### Putting your custom UI together with your custom endpoints.
+
+To avoid changing backend endpoints and other front end code we are attempting to encapsulate new behavior into our custom Javascript module.
+
+Based on the customer module example above your module would be invoked with only the object identifier.
+
+![diagram-custom-module-layout](http://cl.ly/image/0r1e1s0t0P0M/Image%202014-09-29%20at%2010.48.55%20AM.png)
 
 ```js
   myCustomModule.show(self.layout.customModule, kase.id);
 ```
 
-The show method of your custom module would do an AJAX request for the data required by that section of the page. This second option has the advantage in that it affects less baseline code. You now have to do a bit more work creating a new endpoint to handle the AJAX request.
+The show method of your custom module would do an AJAX request for the data required by that section of the page. 
+
+This tactic has the advantage in that it affects less baseline code. You now have to do a bit more work creating a new endpoint to handle the AJAX request. 
