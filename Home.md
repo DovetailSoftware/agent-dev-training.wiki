@@ -1,4 +1,4 @@
-## Agent 5 Developer Training
+## Agent Developer Training - Getting Started
 
 Dovetail Agent is a contemporary web application that replaces the legacy
 Clarify Classic Client. It brings the power of modern web technologies to your
