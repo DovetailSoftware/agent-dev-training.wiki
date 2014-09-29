@@ -1,4 +1,4 @@
-These scenarios are built to show real examples of how to customize Agent 5 on
+These scenarios are built to show real examples of [how to customize Agent 5](https://github.com/DovetailSoftware/agent-dev-training/wiki/Customization-Best-Practices) on
 both the frontend and backend. Below is a list of the scenarios and what topics
 they cover.
 
