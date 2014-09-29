@@ -1,6 +1,6 @@
 Full text search can create fast, intuitive, and simple user interfaces when trying to find an entity in the system. We have a conventional way to provide search capabilities which return models projected from search results.
 
-![modem-search](http://cl.ly/image/00023e3Z3D0u/Image%202014-04-11%20at%202.38.51%20PM.png)
+![modem-search](http://cl.ly/image/1T0a272D3m1F/Image%202014-09-29%20at%202.06.50%20PM.png)
 
 ### When to use Entity Search
 
@@ -151,6 +151,65 @@ x.ConnectImplementationsToTypesClosing(typeof(ModelMap<>));
 ```
 
 ## Front-end Step By Step
+
+Starting with 5.7 we have simplified the amount of front end code needed to do entity search. The _SearchPickerFactory_ module does away with most of the hard work. Under the hood an open source widget called [SelectizeJS](http://brianreavis.github.io/selectize.js/) is being used.
+  
+### Defining a Modem Search Picker
+
+Let's take a look at the minimum required code to create a modem picker.
+
+```js
+define([
+  'app',
+  'app/core/searchPickerFactory',
+],
+function (app, searchPickerFactory) {
+  "use strict";
+     
+  //this simple example is using the same function to show the selected modem and modem options
+  var renderModem = function (modem, escape) {
+    return '<div>' + escape(modem.deviceName) + ' - ' + escape(modem.hostName) + '</div>';
+  };
+     
+  var requirements = {
+    entity: 'modem',
+    input: { //characteristics of the <input> created
+      'class': 'pick-modem',
+      'name': 'Modem',
+      'id': 'modem-id',
+      'placeholder': 'Find a modem.'
+    },
+    queryUrl: app.base + 'contact/modem',
+    valueField: 'id', //which object field is used in the input's value
+    renderItemFunction: renderModem, //returns html for the selected modem
+    renderOptionFunction: renderModem //returns html for modem options
+  };
+
+  return searchPickerFactory(requirements);
+});
+```
+
+### Using a Search Picker
+
+Here is the code to render a modem search picker.
+
+```js
+var contactPickerModel = contactPicker.show(this.contactPickerRegion);
+
+this.listenTo(contactPickerModel, 'change:modem', function (model) {
+  console.log('modem has been picked', model.get('modem'));
+  // or
+  console.log('getting selected modem id via jQuery', $('#modem-id').val());
+});
+```
+
+This picker would typically be used in a layout and given a region within to render itself. The picker returns a model object whose _modem_ property will change when a modem is selected. You do not need to `listenTo` the model for changes, the example is doing so to illustrate reacting to selection of search items. 
+
+If you would like to see a more complex example in action search the repo for `createCase.js` and see a complex interaction between Contact and Site pickers.
+
+### Entity Serach Front-End Before Agent 5.7
+
+** Obsolete: A few versions down the road this guidance will get removed  **
 
 Since we're using the [Select2](http://ivaynberg.github.io/select2/select-2.1.html)
 plugin, we can leverage it's support for automatically querying the backend for
