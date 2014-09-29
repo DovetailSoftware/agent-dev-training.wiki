@@ -1,5 +1,4 @@
-### Starting Line
-
+### [Home](https://github.com/DovetailSoftware/agent-dev-training/wiki/Home)
 - [Getting Started](https://github.com/DovetailSoftware/agent-dev-training/wiki/Getting-Started)
 - [Overview](https://github.com/DovetailSoftware/agent-dev-training/wiki/Overview)
 - [Customization Best Practices](https://github.com/DovetailSoftware/agent-dev-training/wiki/Customization-Best-Practices)
