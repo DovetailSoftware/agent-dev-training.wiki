@@ -2,6 +2,8 @@ These scenarios are built to show real examples of [how to customize Agent 5](ht
 both the frontend and backend. Below is a list of the scenarios and what topics
 they cover.
 
+#### [Customization Best Practices](https://github.com/DovetailSoftware/agent-dev-training/wiki/Customization-Best-Practices)
+
 #### [Access Control](https://github.com/DovetailSoftware/agent-dev-training/wiki/Scenario--Access-Control)
 
 - [Privileges](https://github.com/DovetailSoftware/agent-dev-training/wiki/Scenario--Access-Control#privileges)
