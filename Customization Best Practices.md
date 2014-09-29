@@ -18,6 +18,18 @@ Your new custom server side code, tests, javascript modules, and templates need 
 
 When adding new content to a bottle project before it is ready to be served you'll need to run a rake task before it will be ready for testing. `rake bottle_custom` or a full `rake` will ensure new contents to the custom bottle project are ready to test. Subsequent edits to the content files do not require a `rake`
 
+## Tests are great
+
+It is always a good idea to implement tests for both your front end and backend code. For Dovetail Agent tests are included at 3 levels. 
+
+1. Backend tests written using [NUnit](http://www.nunit.org) (unit and integration)
+1. Frontend tests written using [Mocha](http://visionmedia.github.io/mocha/)
+1. Acceptance tests written in [F#](http://msdn.microsoft.com/en-us/library/dd233154.aspx) using [Canopy](http://lefthandedgoat.github.io/canopy/) to automate web browsers.
+
+In general you are welcome to add your own tests wherever you like. We do recommend that you do not edit existing [test fixtures](http://en.wikipedia.org/wiki/Test_fixture#Software) files.
+
+For backend tests you can add new fixtures to the `custom.testing` project.
+
 ## Adding a field to an existing UI
 
 This usually involves a small customization to the server-side model being presented and an update to the model map responsible for projecting data into the model. On the front-end you'll need to then update the templates responsible for the view to include the new field. Our [Case Customization Scenario](https://github.com/DovetailSoftware/agent-dev-training/wiki/Scenario--Case-Customization) discusses this scenario.
