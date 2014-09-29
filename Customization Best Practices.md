@@ -60,4 +60,4 @@ Based on the customer module example above your module would be invoked with onl
   myCustomModule.show(self.layout.customModule, kase.id);
 ```
 
-The show method of your custom module would do an AJAX request for the data required by that section of the page. This second option has the advantage in that it affects less baseline code. You how ever have to do a bit more work creating a new endpoint to handle the AJAX request.
+The show method of your custom module would do an AJAX request for the data required by that section of the page. This second option has the advantage in that it affects less baseline code. You now have to do a bit more work creating a new endpoint to handle the AJAX request.
