@@ -6,7 +6,7 @@ Agent 5 has a built in facility for conventionally providing support for uploadi
 
 ### Marking the Model
 
-We start with a Model representing the entity to which we want to add attachments. We will be using a [marker interface](http://en.wikipedia.org/wiki/Marker_interface_pattern) to annotate our model and enforce that required properties are present. I'll be using the **SitePart** baseline entity to illustrate how this is done. This entity currently supports attachments in Agent 5 so you can always look at the source code for more details.
+We start with a Model representing the entity to which we want to add attachments. We will be using a [marker interface](http://en.wikipedia.org/wiki/Marker_interface_pattern) to annotate our model and enforce that required properties are present. I'll be using the **SitePart** baseline entity to illustrate how this is done. This entity currently supports attachments in Agent so you can always look at the source code for more details.
 
 ```cs
 public class SitePart : DomainEntity, IAttachableDomainEntity
@@ -15,7 +15,14 @@ public class SitePart : DomainEntity, IAttachableDomainEntity
 }
 ```
 
+#### Models identified by natural keys
+
+If your model will use a string based identifier and not a Clarify objid. You'll need to add another marker interface `IHasNaturalKey`. This will prevent Agent from treating your identifier as an integer. Take a look at `IWorkflowEntity` for an example of this in use.
+
+### Register Attachable Domains
+
 We need to register our attachable domains with the IoC container. Below is an example registration against the custom bottle included with Agent.
+
 
 ```cs
 public class customStructureMapRegistry : Registry
@@ -52,6 +59,8 @@ public class SitePartMap : ModelMap<SitePart>
 	}
 }
 ```
+
+It is important to always define a `FromIdentifyingField` property so your modelmap knows how to retrieve an object by **id**. 
 
 As always you need to ensure your model map is registered with the IoC container.
 
