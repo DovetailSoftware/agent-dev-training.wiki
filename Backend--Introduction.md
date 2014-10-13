@@ -72,6 +72,8 @@ Here are the basics of the convention.
   * Each subsequent word is a route segment
   * Capitalized route segments will be matched with a property on the input model and turned into a route input.
 
+> Important: It is very helpful to disable [Anti Forgery Protection](https://github.com/DovetailSoftware/agent-dev-training/wiki/Cross-Site-Forgery-Protection#disabling-forgery-protection) when testing new or existing endpoints using web development tools ([Postman](https://chrome.google.com/webstore/detail/postman-rest-client/fdmmgilgnpjigdojojpjoooidkmcomcm?hl=en) or CURL).
+
 ### One Model In - One Model Out
 
 FubuMVC is quite flexible but it has one very strong opinion. There is a primary convention called **One Model In and One Model Out**. Your actions have a single argument which is your input model and return type which is your output model. You'll never see an action with multiple arguments.
