@@ -135,7 +135,7 @@ require.js has an object to inject into other modules:
 
 ### Behaviors
 
-Marionette Behaviors are a method for adding in shared pieces of functionality
+Marionette [Behaviors](http://marionettejs.com/docs/marionette.behavior.html) are a method for adding in shared pieces of functionality
 that you want to add to a given view. It is simple to add in a behavior to your
 view and we've provided several behaviors to help. The list of behaviors is
 added right into your View when defining it. Each behavior may or may not take a
