@@ -214,24 +214,24 @@ var MyView = Marionette.ItemView.extend({
 
 This allows automatic setup and update between the view's model and the date
 picker in the template. It also handles translating UTC times to localized dates
-for the view. To enable this, define a 'datePicker' attribute in your view. The
-value of this attribute should be an array of hashes each containing two keys:
-'attr' and 'selector'. Note: if you are using any form of submission that
-doesn't inherently use the model's attributes for the data to be sent, you need
-to manually set the input value of the correct field before submission.
-Something like `$('input[name=Date]').val(this.model.get('date'));`.
+for the view. To enable this, add the behavoir to your view, and your template
+should have a dateFor helper used in it. The property name of the dateFor will
+correspond to the model's attribute name that is synchronized with it.
+
+```html
+{{ dateFor "startDate" }}
+```
 
 ```js
 behaviors: {
-  DatePicker: {
-    datePicker: [{
-      attr: 'date' // name of model attribute to be synced
-      selector: '#dateText' // selector of element that serves as the
-                            // date picker
-    }]
-  }
-}
+  DatePicker: {}
+},
+
+// ...
+
+model.get('startDate') // current value of datepicker
 ```
+
 
 #### DropdownPopulation
 
