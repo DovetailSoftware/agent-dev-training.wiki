@@ -89,3 +89,7 @@ Based on the customer module example above your module would be invoked with onl
 The show method of your custom module would do an AJAX request for the data required by that section of the page. 
 
 This tactic has the advantage in that it affects less baseline code. You now have to do a bit more work creating a new endpoint to handle the AJAX request. 
+
+### [Date and Time handling](https://github.com/DovetailSoftware/agent-dev-training/wiki/Date-and-Time-Handling) 
+
+Dates in Agent are all in UTC which means before presenting them to the user or before sending them to the server you'll need to convert dates between the user's timezone to the server. We've provided a lot of help for this in have a whole guide on [Date and Time Handling](https://github.com/DovetailSoftware/agent-dev-training/wiki/Date-and-Time-Handling). 
