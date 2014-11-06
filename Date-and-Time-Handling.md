@@ -8,7 +8,7 @@ Clarify unfortunately does **Not** store date and time values in UTC. Most Clari
 SELECT * FROM table_time_zone WHERE is_default = 1
 ```
 
-> The default time zone **has to** match the Windows timezone of the database server
+> The default time zone **has to** match the timezone of the database server
 
 ### UTC Expected
 
