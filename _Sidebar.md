@@ -20,6 +20,7 @@
 - [Entity Search](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Entity-Search)
 - [Customizing History Builder](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Customizing-History-Builder)
 - [Date and Time Handling](https://github.com/DovetailSoftware/agent-dev-training/wiki/Date-and-Time-Handling)
+- [Cross Site Request Forgery Protection](https://github.com/DovetailSoftware/agent-dev-training/wiki/Cross-Site-Forgery-Protection-in-Agent)
 
 ### [Customization Scenarios](https://github.com/DovetailSoftware/agent-dev-training/wiki/Scenario--Table-of-Contents)
 
