@@ -19,6 +19,7 @@
 - [Interactive Data Projection - FilterMaps](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Interactive-Data-Projection-and-Filter-Maps)
 - [Entity Search](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Entity-Search)
 - [Customizing History Builder](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Customizing-History-Builder)
+- [Date and Time Handling](https://github.com/DovetailSoftware/agent-dev-training/wiki/Date-and-Time-Handling)
 
 ### [Customization Scenarios](https://github.com/DovetailSoftware/agent-dev-training/wiki/Scenario--Table-of-Contents)
 
