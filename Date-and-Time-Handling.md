@@ -39,10 +39,9 @@ function getValidDate(value) {
 // usage
 
 var startDate = momentHelper.getValidDate(this.model.get('datepickerProperty');
+```
 
 Note that when using the `dateFor` template helper and `DatePicker` behavior, this check is done for you automatically so there is no need for post-processing the date unless you also need to add a time to it.
-
-```
 
 ### Shift into Manual
 
