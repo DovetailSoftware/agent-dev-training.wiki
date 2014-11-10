@@ -307,9 +307,6 @@ items should be updated (for example, when the user adds a filter).
     this.listenTo(this.entityFilterManager, 'list:updated', function(results, count) {
       // Update the collection with the new list of results
       myCollection.reset(results);
-
-      // Update the badge on the tab, this is optional
-      myCollection.trigger('updated:count', count);
     });
 
     // ...

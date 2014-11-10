@@ -212,9 +212,12 @@ modem.fetch({
       name: 'Users',
       displayName: 'Users',
       isSelected: true,
-      // Called when the tab is activated
+      // Called when the tab is activated, return an object that can be used to
+      // manage the count of items within this tab. This is usually the collection
+      // created in the tab region, but can also be a model that triggers the
+      // 'update:count' event.
       onLoad: function(tab) {
-        modemUsers.show(tab.region, id);
+        return modemUsers.show(tab.region, id);
       }
     }];
 
