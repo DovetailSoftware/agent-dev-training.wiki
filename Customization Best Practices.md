@@ -20,7 +20,7 @@ When adding new content to a bottle project before it is ready to be served you'
 
 ## Tests are great
 
-It is always a good idea to implement tests for both your front end and backend code. For Dovetail Agent tests are included at 3 levels. 
+It is always a good idea to implement tests for both your front end and backend code. For Dovetail Agent tests are included at 3 levels.
 
 1. Backend tests written using [NUnit](http://www.nunit.org) (unit and integration)
 1. Frontend tests written using [Mocha](http://visionmedia.github.io/mocha/)
@@ -40,9 +40,9 @@ You might want to add a region to an existing user interface. The best way to do
 
 This pattern is in use a lot amongst our baseline code. For a great example take a look at how the show case module `case.js` integrates with the customer view `customer.js` on the left rail of the show case page.
 
-### Layout
+### LayoutView
 
-First there is a hook created for the customer section in the layout template `caseLayoutTpl.hbs` and the `CaseLayout` view in `case.js`. Take a look at Marionette [Layouts](http://marionettejs.com/docs/marionette.layoutview.html) and [Regions](http://marionettejs.com/docs/marionette.region.html) for more details about how this works.
+First there is a hook created for the customer section in the layout template `caseLayoutTpl.hbs` and the `CaseLayout` view in `case.js`. Take a look at Marionette [LayoutViews](http://marionettejs.com/docs/marionette.layoutview.html) and [Regions](http://marionettejs.com/docs/marionette.region.html) for more details about how this works.
 
 ### Module dependency
 
@@ -50,7 +50,7 @@ The customer view is contained in the `customer.js` module which `case.js` takes
 
 ### Showing the show
 
-The show method of `case.js` calls the customer module's show giving it the region of the layout.
+The show method of `case.js` calls the customer module's show giving it the region of the LayoutView.
 
 ```js
   customer.show(self.layout.customer, kase);
@@ -70,7 +70,7 @@ When customizing an existing user interface (UI) you'll likely need to customize
 
 1. Edit the baseline endpoint's [output model](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Introduction#output-model) to include a property for your custom data. You would also then need to ensure that this property is populated by the back end endpoint. This usually involves editing the output model of the endpoint and the [model map](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Data-Projection#map) used to [project data](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Data-Projection#data-projection-with-model-map) into that output model.
 
-2. Create a new endpoint in your [custom bottle](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Introduction#custom-spa) where your front end can retrieve extra data. This would mean an extra AJAX request based on the current object's identifier to get the needed data. 
+2. Create a new endpoint in your [custom bottle](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Introduction#custom-spa) where your front end can retrieve extra data. This would mean an extra AJAX request based on the current object's identifier to get the needed data.
 
 Let's take a look at how to integrate the second option with your custom UI.
 
@@ -86,10 +86,10 @@ Based on the customer module example above your module would be invoked with onl
   myCustomModule.show(self.layout.customModule, kase.id);
 ```
 
-The show method of your custom module would do an AJAX request for the data required by that section of the page. 
+The show method of your custom module would do an AJAX request for the data required by that section of the page.
 
-This tactic has the advantage in that it affects less baseline code. You now have to do a bit more work creating a new endpoint to handle the AJAX request. 
+This tactic has the advantage in that it affects less baseline code. You now have to do a bit more work creating a new endpoint to handle the AJAX request.
 
-### [Date and Time handling](https://github.com/DovetailSoftware/agent-dev-training/wiki/Date-and-Time-Handling) 
+### [Date and Time handling](https://github.com/DovetailSoftware/agent-dev-training/wiki/Date-and-Time-Handling)
 
-Dates in Agent are all in UTC which means before presenting them to the user or before sending them to the server you'll need to convert dates between the user's timezone to the server. We've provided a lot of help for this in have a whole guide on [Date and Time Handling](https://github.com/DovetailSoftware/agent-dev-training/wiki/Date-and-Time-Handling). 
+Dates in Agent are all in UTC which means before presenting them to the user or before sending them to the server you'll need to convert dates between the user's timezone to the server. We've provided a lot of help for this in have a whole guide on [Date and Time Handling](https://github.com/DovetailSoftware/agent-dev-training/wiki/Date-and-Time-Handling).

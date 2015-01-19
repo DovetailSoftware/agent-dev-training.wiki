@@ -241,15 +241,15 @@ Modem data:
   });
 ```
 
-### Layout
+### LayoutView
 
-A Layout is simply and ItemView with functionality added to create Regions. The
-way you create these regions is by passing a `regions` hash to the Layout where
-the key is going to be the attribute name and the value is the DOM selector for
-the element in the Layout's template the region should bind to:
+A LayoutView is simply and ItemView with functionality added to create Regions.
+The way you create these regions is by passing a `regions` hash to the Layout
+where the key is going to be the attribute name and the value is the DOM
+selector for the element in the Layout's template the region should bind to:
 
 ```js
-  var ModemLayout = Marionette.Layout.extend({
+  var ModemLayoutView = Marionette.LayoutView.extend({
     template: modemLayoutTpl,
 
     regions: {
@@ -288,8 +288,8 @@ do not try to manipulate those regions before then.
           // Global event that changes the title of the document
           app.vent.trigger('change:document:title', modem.get('deviceName'));
 
-          // Create and render the layout
-          self.layout = new ModemLayout();
+          // Create and render the layoutview
+          self.layout = new ModemLayoutView();
           region.show(self.layout);
 
           // We now have access to that layout's regions, so we render our other

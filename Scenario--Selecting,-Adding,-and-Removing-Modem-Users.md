@@ -174,7 +174,7 @@ Now let's handle the user interaction in the form:
     cancel: function(e) {
       e.preventDefault();
 
-      this.close();
+      this.destroy();
     }
   });
 ```
@@ -466,7 +466,7 @@ submit: function(e) {
       self.model.trigger('user:added', self.model);
 
       // Remove the add user form from the DOM
-      self.close();
+      self.destroy();
     },
 
     error: function(res) {

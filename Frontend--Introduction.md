@@ -206,7 +206,7 @@ with Regions mixed in. This makes for easily creating Regions associated with
 certain DOM elements in your Layout's template. Let's take a look:
 
 ```javascript
-var MyLayout = Marionette.Layout.extend({
+var MyLayoutView = Marionette.LayoutView.extend({
   // A basic template with two empty divs. I want to render child modules inside
   // these divs. The '_.template' is simply a helper function
   template: _.template(
@@ -214,8 +214,8 @@ var MyLayout = Marionette.Layout.extend({
               '<div class="second"></div>'
             ),
 
-  // Create regions in the Layout that are associated with DOM elements in the
-  // template
+  // Create regions in the LayoutView that are associated with DOM elements in
+  // the template
   regions: {
     firstRegion: '.first',
     secondRegion: '.second'
@@ -224,16 +224,16 @@ var MyLayout = Marionette.Layout.extend({
 
 var Controller = Marionette.Controller.extend({
   show: function(region) {
-    // Create the Layout instance
-    var myLayout = new MyLayout();
+    // Create the LayoutView instance
+    var myLayoutView = new MyLayoutView();
 
     // First, render the Layout so that the template exists in the DOM and the
     // layout regions are created
-    region.show(myLayout);
+    region.show(myLayoutView);
 
     // We can now use our layout's regions to pass to other modules
-    otherModule1.show(myLayout.firstRegion);
-    otherModule2.show(myLayout.secondRegion);
+    otherModule1.show(myLayoutView.firstRegion);
+    otherModule2.show(myLayoutView.secondRegion);
   }
 });
 ```
