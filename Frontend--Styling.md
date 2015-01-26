@@ -44,4 +44,16 @@ It is recommended that you always edit the `custom-styles.less` file when making
 customizations instead of the built-in Agent 5 or Bootstrap files as those can
 change between new versions and cause collisions if you have edited them.
 
+## Compilation
+
+Since we use LESS, this must be compiled into CSS before the app can use it. In
+order to do this, we leverage grunt. Specifically, there is a `grunt less` task
+that will compile all the LESS files and output the generated CSS files to the
+correct location.
+
+Along with `grunt less`, there is a developer-friendly task, `grunt watch:less`.
+This is an ongoing task that watches for changes to the LESS files, and when one
+occurs immediately recompiles the LESS. This can make developing styles for your
+customizations much faster.
+
 #### Next: [Homework](https://github.com/DovetailSoftware/agent-dev-training/wiki/Homework-Frontend--Modem-Exercise)

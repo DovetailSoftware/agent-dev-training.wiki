@@ -73,10 +73,10 @@ simpler commands to make development easier. Here's a list of these commands:
 
 - `grunt bower` - This will run Bower to install the frontend dependencies of
 Agent 5
-- `grunt css` - This builds all of Agent 5's less into css and copies the
+- `grunt less` - This builds all of Agent 5's less into css and copies the
 content to the correct directory
 - `grunt` - This is an all-encompassing task that will run `grunt bower`,
-`grunt css` and a few other tasks to get Agent 5 ready for development. This
+`grunt less` and a few other tasks to get Agent 5 ready for development. This
 task is run as a part of `rake`.
 
 - `grunt test` - This will run jshint and mocha tests on the frontend code
