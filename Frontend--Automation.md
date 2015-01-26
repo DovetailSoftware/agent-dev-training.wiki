@@ -26,6 +26,8 @@ dependencies, compiling our `.less` files into css, copying files to the correct
 location within our project, and others. Grunt is listed as a dependency in
 `package.json` which means it will be installed when `npm install` is run.
 
+To use grunt from the command line, you must also run `npm install -g grunt-cli`.
+
 ### Using Grunt
 
 Once Grunt is installed, it can be invoked simply by typing `grunt` in the
