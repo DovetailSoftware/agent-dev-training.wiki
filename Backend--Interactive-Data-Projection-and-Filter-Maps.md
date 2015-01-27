@@ -142,6 +142,26 @@ At application startup the FilterMapRegistry is populated based on all the `IFil
 
 The FilterMap execution engine uses this registry as a quick lookup for details needed to find maps grouped by category and to execute filter maps when no specifications are given.
 
+#### Container Registration
+
+FilterMaps need a bit of IoC container registration for them to be found when the filter map subsystem is setup during application initialization. 
+
+> If you are adding custom FilterMaps to Dovetail assemblies which already contain FilterMaps, you do not need to worry about this step. 
+
+You'll need to have your StructureMap registry do a scan of your assembly.
+```cs
+Scan(scan =>
+{
+  scan.TheCallingAssembly(); 
+
+  //required to pull custom filter maps into the IoC container
+  scan.AddAllTypesOf<IFilterable>(); //your custom filterable domain entities
+  scan.ConnectImplementationsToTypesClosing(typeof(IFilterMap<>)); //find your custom filtermaps
+  scan.ConnectImplementationsToTypesClosing(typeof (IMapFor<>)); //for filtermap to domain entity mapping
+}
+```
+The final three lines starting with `scan.` will ensure that that your custom filter maps are found and can be used.
+
 ## Endpoints
 
 The filter maps are exposed to the front end using a handful of endpoints.
@@ -335,26 +355,6 @@ Next, we need to render the filter manager in the desired region:
 
 The frontend has now enabled filtering on the specified entity. The rest is
 handled by the entityFilterManager.
-
-### Container Registration
-
-FilterMaps need a bit of IoC container registration for them to be found when the filter map subsystem is setup during application initialization. 
-
-> If you are adding custom FilterMaps to Dovetail assemblies which already contain FilterMaps, you do not need to worry about this step. 
-
-You'll need to have your StructureMap registry do a scan of your assembly.
-```cs
-Scan(scan =>
-{
-  scan.TheCallingAssembly(); 
-
-  //required to pull custom filter maps into the IoC container
-  scan.AddAllTypesOf<IFilterable>(); //your custom filterable domain entities
-  scan.ConnectImplementationsToTypesClosing(typeof(IFilterMap<>)); //find your custom filtermaps
-  scan.ConnectImplementationsToTypesClosing(typeof (IMapFor<>)); //for filtermap to domain entity mapping
-}
-```
-The final three lines starting with `scan.` will ensure that that your custom filter maps are found and can be used.
 
 ### Advanced
 
