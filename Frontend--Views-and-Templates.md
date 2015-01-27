@@ -256,6 +256,33 @@ var MyView = Marionette.ItemView.extend({
 <select id="emailType" class="single-level span6" data-list-name="Email Types" name="EmailType"></select>
 ```
 
+#### Markdown
+
+Uses the CommonMark spec and GitHub flavored markdown styles
+
+Any Markdown container element needs to have the class `a5-markdown` to
+apply the proper CSS for images, tables, etc
+
+```js
+behaviors: {
+  Markdown: {
+    // Array of attributes that exist on the model to be parsed
+    renderAttrs: ['attr1', 'attr2'] ,
+
+    // Array of selectors that exist in the view that should be parsed
+    renderTargets: ['.elem1', '.elem2']
+  }
+}
+```
+
+Note on `renderAttrs`
+  - This should be used for cases where you want to avoid a FOUC (flash of unstyled content)
+  - In order to render the html properly you must triple escape the attribute
+    in the template, i.e. `{{{ attr1 }}}`. This will print out the html
+    unescaped to the page.
+  - Because this updates the model value, you should not present this
+    directly to the user for editing
+
 #### MaxLengths
 
 If there is an input that requires a max length, add this behavior. This method
