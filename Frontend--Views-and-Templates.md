@@ -266,22 +266,11 @@ apply the proper CSS for images, tables, etc
 ```js
 behaviors: {
   Markdown: {
-    // Array of attributes that exist on the model to be parsed
-    renderAttrs: ['attr1', 'attr2'] ,
-
     // Array of selectors that exist in the view that should be parsed
     renderTargets: ['.elem1', '.elem2']
   }
 }
 ```
-
-Note on `renderAttrs`
-  - This should be used for cases where you want to avoid a FOUC (flash of unstyled content)
-  - In order to render the html properly you must triple escape the attribute
-    in the template, i.e. `{{{ attr1 }}}`. This will print out the html
-    unescaped to the page.
-  - Because this updates the model value, you should not present this
-    directly to the user for editing
 
 #### MaxLengths
 
