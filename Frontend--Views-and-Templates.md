@@ -265,9 +265,14 @@ apply the proper CSS for images, tables, etc
 
 ```js
 behaviors: {
-  Markdown: {
-    // Array of selectors that exist in the view that should be parsed
-    renderTargets: ['.elem1', '.elem2']
+  Markdown: { 
+    // Array of selectors and model property names that exist in the view
+    // that should be parsed, if no model name is given it will try to use
+    // the selector's inner text
+    renderTargets: [
+      ['.elem1', 'description'],
+      ['.elem2']
+    ]
   }
 }
 ```
