@@ -7,9 +7,7 @@ them.
 npm is the javascript package manager for NodeJS. It is inlcuded when you
 install NodeJS on your computer. We use this tool to install dependencies that
 our app relies on to run properly. These dependencies are listed in the
-`package.json` file. The main ones that will be discussed later are Bower and
-Grunt. The other dependencies are for creating our documents, testing and grunt
-task plugins that we use with Grunt.
+`package.json` file.
 
 ### Using npm
 
@@ -18,73 +16,24 @@ dependencies listed in the `package.json` file, all that's needed is running the
 command `npm install`. That will retrieve all the code that Agent 5 from npm's
 servers. To learn more about npm, please visit the [npm docs](https://www.npmjs.org/doc/).
 
-## Grunt
+## Gulp
 
-Grunt is a javascript automation tool. It allows us to define custom tasks and
-run them in a certain order. These tasks can include installing our Bower
-dependencies, compiling our `.less` files into css, copying files to the correct
-location within our project, and others. Grunt is listed as a dependency in
-`package.json` which means it will be installed when `npm install` is run.
+Gulp is a javascript task automation tool. It allows us to define custom tasks and run them concurrently. These tasks can include copying asset files to a dist directory, compiling our LESS files into css, and others. Gulp is automatically run with `rake` and can also be run via `npm run build`.
 
-To use grunt from the command line, you must also run `npm install -g grunt-cli`.
+To use gulp from the command line directly, which is required for development, you need to run `npm install -g gulp`.
 
-### Using Grunt
+### Using Gulp
 
-Once Grunt is installed, it can be invoked simply by typing `grunt` in the
-command line. For more advanced usage, you can define a specific task, and
-even a specific target of that task with this syntax: `grunt task:target`.
-Here's a snippet of one of the Grunt tasks we have created:
+Agent 5 has built-in gulp tasks that aid in development. If another task is needed, gulp's [website](http://gulpjs.com/) is a great place to start.
 
-```js
-jshint: {
-  // -- Configuration -- //
-  options: {
-    jshintrc: '.jshintrc'
-  },
+### Agent 5 Gulp Tasks
 
-  // -- Targets -- //
-  gruntfile: {
-    src: 'Gruntfile.js'
-  },
+- `gulp` - Copies files to the dist directory and compile the LESS stylesheets
+- `gulp less` - Compiles the LESS stylesheets content to the correct directory
+- `gulp test` - Runs jshint and frontend unit tests
+- `gulp watch` - Runs a watch task that waits for a file to change and then executes the appropriate task. For example, after running `gulp watch`, changing a LESS file will automatically kick off the `less` task to recompile the styles. Another benefit of `watch` is that it includes support for [livereload](http://livereload.com/). If you have the `watch` task running and a livereload plugin installed in your browser, it can automatically refresh the page to fetch the newest assets when you change code.
 
-  web: {
-    src: [
-      'source/{<%= bottles.join(",") %>}/content/scripts/**/*.js',
-      '!**/{vendor,fubu-content}/**',
-      '!**/nls/**' // Ignore plugin localization files
-    ]
-  },
-
-  test: {
-    src: 'source/Web/specs/**/*.js'
-  }
-},
-```
-
-`jshint` is the name of the task, meaning we could run `grunt jshint` to run all
-targets under the "jshint" task. `gruntfile`, `web`, and `test` are all targets
-for this task. The `options` hash allows us to set global options for all of the
-targets in this task. In each of the targets, a `src` value is given which is
-the list of files that should be scanned by that target. If I wanted to only
-scan the test javascript files, I could run `grunt jshint:test`.
-
-### Grunt Tasks
-
-We have many tasks defined for Grunt, but we've also combined those tasks into
-simpler commands to make development easier. Here's a list of these commands:
-
-- `grunt bower` - This will run Bower to install the frontend dependencies of
-Agent 5
-- `grunt less` - This builds all of Agent 5's less into css and copies the
-content to the correct directory
-- `grunt` - This is an all-encompassing task that will run `grunt bower`,
-`grunt less` and a few other tasks to get Agent 5 ready for development. This
-task is run as a part of `rake`.
-
-- `grunt test` - This will run jshint and mocha tests on the frontend code
-
-To get more information about Grunt, please see their [docs](http://gruntjs.com/getting-started).
-
+To view other, more granular tasks, see the `gulp/tasks` files.
 ## Bower
 
 Bower is the second package manager that Agent 5 uses. It also manages
@@ -98,8 +47,6 @@ be installed.
 
 ### Using Bower
 
-Instead of using bower directly, we leverage grunt's automation to handle
-executing bower for us. This is achieved through the `grunt bower` grunt task
-previously discussed. To learn more about Bower, please see their [docs](http://bower.io/).
+Bower is run via npm through `npm run build` and thus never needs to be run manually. If depedencies are added to the `bower.json` file, just run `npm run build` again to install them in the correct location.
 
 #### Next: [Styling](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend--Styling)
