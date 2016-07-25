@@ -153,7 +153,7 @@ x.ConnectImplementationsToTypesClosing(typeof(ModelMap<>));
 ## Front-end Step By Step
 
 Starting with 5.7 we have simplified the amount of front end code needed to do entity search. The _SearchPickerFactory_ module does away with most of the hard work. Under the hood an open source widget called [SelectizeJS](http://brianreavis.github.io/selectize.js/) is being used.
-  
+
 ### Defining a Modem Search Picker
 
 Let's take a look at the minimum required code to create a modem picker.
@@ -165,12 +165,12 @@ define([
 ],
 function (app, searchPickerFactory) {
   "use strict";
-     
+
   //this simple example is using the same function to show the selected modem and modem options
   var renderModem = function (modem, escape) {
     return '<div>' + escape(modem.deviceName) + ' - ' + escape(modem.hostName) + '</div>';
   };
-     
+
   var requirements = {
     entity: 'modem',
     input: { //characteristics of the <input> created
@@ -203,11 +203,11 @@ this.listenTo(contactPickerModel, 'change:modem', function (model) {
 });
 ```
 
-This picker would typically be used in a layout and given a region within to render itself. The picker returns a model object whose _modem_ property will change when a modem is selected. You do not need to `listenTo` the model for changes, the example is doing so to illustrate reacting to selection of search items. 
+This picker would typically be used in a layout and given a region within to render itself. The picker returns a model object whose _modem_ property will change when a modem is selected. You do not need to `listenTo` the model for changes, the example is doing so to illustrate reacting to selection of search items.
 
 If you would like to see a more complex example in action search the repo for `createCase.js` and see a complex interaction between Contact and Site pickers.
 
-### Entity Serach Front-End Before Agent 5.7
+### Entity Serach Front-End Before Agent.7
 
 ** Obsolete: A few versions down the road this guidance will get removed  **
 

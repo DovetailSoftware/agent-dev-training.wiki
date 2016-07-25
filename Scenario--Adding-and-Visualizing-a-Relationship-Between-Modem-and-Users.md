@@ -228,4 +228,4 @@ modem.fetch({
     // ...
 ```
 
-Now we have a 'User' tab that will display a list of the users that are associated with that modem. To summarize, we've create a Model to represent a user, a Collection to manage an array of those Models, an ItemView to be the UI of a single user and a CollectionView to manage an array of those ItemViews. Then we fetched data from the server and populated our collection with that data so that it could be rendered to the DOM. Lastly, we added a tab through Agent 5's tabComponent module to put the user list in.
+Now we have a 'User' tab that will display a list of the users that are associated with that modem. To summarize, we've create a Model to represent a user, a Collection to manage an array of those Models, an ItemView to be the UI of a single user and a CollectionView to manage an array of those ItemViews. Then we fetched data from the server and populated our collection with that data so that it could be rendered to the DOM. Lastly, we added a tab through Agent's tabComponent module to put the user list in.

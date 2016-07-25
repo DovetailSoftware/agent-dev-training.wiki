@@ -11,7 +11,7 @@ on [Dovetail Support](https://support.dovetailsoftware.com/selfservice/resources
 ### Start Here
 
 This training is setup in a manner in which you can work your way through it and
-get a basic understanding of how to customize Agent 5, or you can jump to
+get a basic understanding of how to customize Agent, or you can jump to
 specific topics to refresh your memory on how to use a feature. If this is your
 first time, we suggest going to the [Overview](https://github.com/DovetailSoftware/agent-dev-training/wiki/Overview)
 and working your way through the material. If you are just looking for a

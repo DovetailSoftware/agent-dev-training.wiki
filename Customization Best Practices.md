@@ -1,4 +1,4 @@
-Customers wishing to customize functionality from Agent'5 baseline feature set are welcome to do so. We are planning on releasing new versions of Agent frequently and you'll want to create your customizations in a way that makes it easy to avoid conflicts between how changes to Agent's baseline impact your custom code.
+Customers wishing to customize functionality from Agent's baseline feature set are welcome to do so. We are planning on releasing new versions of Agent frequently and you'll want to create your customizations in a way that makes it easy to avoid conflicts between how changes to Agent's baseline impact your custom code.
 
 ## Avoid editing existing baseline files
 
@@ -12,7 +12,7 @@ The fewer baseline files you modify the better as merging customizations with ch
 
 ## Add new user interfaces to the Custom bottle
 
-Your new custom server side code, tests, javascript modules, and templates need to go somewhere. [We have created a `custom` project](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Introduction#custom-spa) where this new content can be placed. This will keep your custom code separate from baseline code and keep your support or console pages getting too big as they take on your new custom views.
+Your new custom server side code, tests, javascript modules, and templates need to go somewhere. [We have created a `custom` project](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Introduction#custom-spa) where this new content can be placed. This will keep your custom code separate from baseline code.
 
 ### When to rake
 

@@ -1,6 +1,6 @@
 ## Tools
 
-Here is a brief summary from lowest level up for some of the tooling we have in place for Agent 5.
+Here is a brief summary from lowest level up for some of the tooling we have in place for Agent.
 
 ### Dovetail SDK
 
@@ -20,17 +20,15 @@ Bottles are a packaging mechanism for content and behavior used in Fubu web appl
 
 ## Single Page Architecture (SPA)
 
-Our web application uses what is call a [Single Page Architecture](http://en.wikipedia.org/wiki/Single-page_application) or SPA. In reality our applicaiton is currently 2 SPAs:
-* Console - Work finder and preview, search
-* Support - case, subcase, solution, site, contact, employee
+Our web application uses what is call a [Single Page Architecture](http://en.wikipedia.org/wiki/Single-page_application) or SPA.
 
 ### Project Organization
 
-We've split up our applicaiton into bottles aligned with our SPAs
+We've split up our applicaiton into bottles.
 
  - Shared.Core - Shared content bottle
- - Console - SPA bottle
- - Support - SPA bottle
+ - Console
+ - Support
  - Web - FubuMVC Web project
 
 The Web project simply takes a dependency on the console and support bottles. Without them there would not be much going on other than authentication.
@@ -98,7 +96,7 @@ You can even annotate your input models and get automatic basic validation:
 ```cs
 public class CreateModemRequest
 {
-    [Required, SchemaField("modem", "device_name")]
+  [Required, SchemaField("modem", "device_name")]
   public string DeviceName { get; set; }
 
   [SchemaField("modem", "active")]
@@ -112,7 +110,7 @@ public class CreateModemRequest
 }
 ```
 
-An action which takes this class as an input model in Agent 5 will get ensure that the properties marked **Required** are set and that the ones with **SchemaField** do not have lengths too long for the schema to handle.
+An action which takes this class as an input model in Agent will get ensure that the properties marked **Required** are set and that the ones with **SchemaField** do not have lengths too long for the schema to handle.
 
 #### Output model
 
@@ -124,22 +122,13 @@ Fubu will use content negotiation to determine what format the output model will
 
 ##Custom SPA
 
-We've created a place for your customizations to go where they can live in a seperate SPA than the included Dovetail Agent application. A large advantage of this is that it separates your code from the baseline code. This space is for introducing new entities and user interfaces to the application. If you wish to modify existing views you may still modify the bottles shipped with Agent 5.
+We've created a location in the project to put custom files. This should lead to easier merging of new versions on Agent
 
 ### Tour
 
 There are two projects under the source directory. **custom** and **custom.Testing** which are a bottle and a test project respectively.
 
-```txt
-C:\projects\agent\source>dir custom*
-
-Directory of C:\projects\agent\source
-
-03/28/2014  03:04 PM    <DIR>          custom
-03/28/2014  03:04 PM    <DIR>          custom.Testing
-```
-
-The custom bottle project has been setup to reference things you'd commonly need for creating new web experiences using Dovetail SDK and our Bootstrap, Agent 5 infrastructure.
+The custom bottle project has been setup to reference things you'd commonly need for creating new web experiences using Dovetail SDK and our Bootstrap, Agent infrastructure.
 
 The test project is a place for you to put your unit and integration [NUnit](http://www.nunit.org/) tests.
 
@@ -181,7 +170,7 @@ public class ModemEndpoint
 
 public class CreateModemRequest
 {
-    [Required]
+  [Required]
   public string DeviceName { get; set; }
   public string DeviceType { get; set; }
   public string HostName { get; set; }
@@ -197,7 +186,7 @@ Let's create a proper **Modem** [domain](http://en.wikipedia.org/wiki/Domain_mod
 ```cs
 public class Modem
 {
-    public int Id { get; set; }
+  public int Id { get; set; }
   public string DeviceName { get; set; }
   public string HostName { get; set; }
   public string Status { get; set; }
@@ -296,9 +285,9 @@ The AjaxContinuation we've returned in the previous example an interesting featu
 
 ```js
 {
-    success: true,
-    target: { deviceName: 'my device', hostName: 'google.com', status: 'active', deviceType: '2400 baud'},
-    message: 'Modem created.'
+  message: 'Modem created.'
+  success: true,
+  target: { deviceName: 'my device', hostName: 'google.com', status: 'active', deviceType: '2400 baud'},
 }
 ```
 

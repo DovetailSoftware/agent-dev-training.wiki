@@ -1,4 +1,4 @@
-In Agent 5 all datetime values are transmitted to and from the web browser as [UTC](http://en.wikipedia.org/wiki/Coordinated_Universal_Time). This document is here to guide you on all the fun situations you might run into related to time conversions to and from Clarify database time.
+In Agent all datetime values are transmitted to and from the web browser as [UTC](http://en.wikipedia.org/wiki/Coordinated_Universal_Time). This document is here to guide you on all the fun situations you might run into related to time conversions to and from Clarify database time.
 
 ## Server Needs
 

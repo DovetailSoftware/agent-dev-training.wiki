@@ -2,7 +2,7 @@ It is common in Clarify to attach files to entities in the system.
 
 ![attachments](http://cl.ly/image/0e0u0t2S0z0m/Image%202014-06-13%20at%201.11.30%20PM.png)
 
-Agent 5 has a built in facility for conventionally providing support for uploading attachments and having them related to a given Entity. For baseline Clarify entities this is pretty straight forward. If you wish to use this mechanism for your custom entities you'll have to do a bit of extra work which we will discuss.
+Agent has a built in facility for conventionally providing support for uploading attachments and having them related to a given Entity. For baseline Clarify entities this is pretty straight forward. If you wish to use this mechanism for your custom entities you'll have to do a bit of extra work which we will discuss.
 
 ### Marking the Model
 
@@ -45,7 +45,7 @@ Also, your assembly will need to reference the **Dovetail.SDK.Attachments** asse
 
 ### Create an Entity ModelMap
 
-Agent 5's conventional entity actions need to have the ability to retrieve one of your entities. This is handled by defining a [ModelMap](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Data-Projection) for your entity.
+Agent's conventional entity actions need to have the ability to retrieve one of your entities. This is handled by defining a [ModelMap](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Data-Projection) for your entity.
 
 ```cs
 public class SitePartMap : ModelMap<SitePart>
@@ -60,7 +60,7 @@ public class SitePartMap : ModelMap<SitePart>
 }
 ```
 
-It is important to always define a `FromIdentifyingField` property so your modelmap knows how to retrieve an object by **id**. 
+It is important to always define a `FromIdentifyingField` property so your modelmap knows how to retrieve an object by **id**.
 
 As always you need to ensure your model map is registered with the IoC container.
 

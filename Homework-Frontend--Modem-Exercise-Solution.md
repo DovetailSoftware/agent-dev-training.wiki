@@ -23,123 +23,82 @@ Here is the solution to the Edit Modem homework:
 </div>
 ```
 
-### editModem.js
+### Javascript Files
 
 ```js
-define([
-  'app',
-  'jquery',
-  'underscore',
-  'backbone',
-  'marionette',
-  'hbs!templates/modem/editModemTpl'
-],
-function(app, $, _, Backbone, Marionette, editModemTpl) {
-  'use strict';
+// EditModemView.js
+import editModemTpl from 'templates/modem/editModemTpl';
 
-  var Modem = Backbone.Model.extend({
-    url: function() { return app.root + '/modems/' + this.id; }
-  });
+var EditModemView = Marionette.ItemView.extend({
+  template: editModemTpl,
 
-  var ModemView = Marionette.ItemView.extend({
-    template: editModemTpl,
+  behaviors: {
+    Autofocus: { autofocus: '#deviceName' },
+    DropdownPopulation: {},
+  },
 
-    behaviors: {
-      Autofocus: {
-        autofocus: '#deviceName'
-      },
-      DropdownPopulation: {}
-    },
+  events: {
+    'click .btn-edit-modem': 'submit',
+    'click .btn-cancel-edit': 'cancel',
+  },
 
-    events: {
-      'click .btn-edit-modem': 'submit',
-      'click .btn-cancel-edit': 'cancel'
-    },
+  submit(e) {
+    e.preventDefault();
 
-    submit: function(e) {
-      e.preventDefault();
+    // Save our data
+    this.model.save({
+      deviceName: this.$('#deviceName').val(),
+      deviceType: this.$('#deviceType').val(),
+      hostName: this.$('#hostname').val()
+    }, {
+      success(model, res) {
+        // Route the user to the show page
+        Backbone.history.navigate(`modems/${res.target.id}`, true);
+      }
+    });
+  },
 
-      // Save our data
-      this.model.save({
-        DeviceName: this.$('#deviceName').val(),
-        DeviceType: this.$('#deviceType').val(),
-        HostName: this.$('#hostname').val()
-      }, {
-        success: function(model, res) {
-          // Route the user to the show page
-          Backbone.history.navigate('modems/' + res.target.id, true);
-        }
-      });
-    },
+  cancel(e) {
+    e.preventDefault();
 
-    cancel: function(e) {
-      e.preventDefault();
-
-      Backbone.history.navigate('modems/' + this.model.id, true);
-    }
-  });
-
-  var Controller = Marionette.Controller.extend({
-    show: function(region, id) {
-      var modem = new Modem({ id: id });
-
-      modem.fetch({
-        success: function() {
-          var modemView = new ModemView({ model: modem });
-
-          region.show(modemView);
-        }
-      });
-
-      return modem;
-    }
-  });
-
-  var controller = new Controller();
-  return controller;
+    Backbone.history.navigate(`modems/${this.model.id}`, true);
+  },
 });
+
+export default EditModemView;
+
+// EditModem.js
+import Modem from 'app/custom/modem/models/Modem';
+import EditModemView from 'app/custom/modem/views/EditModemView';
+
+class EditModem {
+  show(region, id) {
+    const modem = new Modem({ id });
+
+    modem.fetch({
+      success() {
+        const modemView = new ModemView({ model: modem });
+
+        region.show(modemView);
+      },
+    });
+
+    return modem;
+  }
+}
+
+export default EditModem;
 ```
 
-### modemRouter.js
+### ModemRouter.js
 
 ```js
-define([
-  'app',
-  'jquery',
-  'underscore',
-  'marionette',
-  'app/custom/createModem',
-  'app/custom/editModem',
-  'app/custom/showModem'
-],
-function(app, $, _, Marionette, createModem, editModem, showModem) {
-  'use strict';
-
-  var ModemRouter = Marionette.AppRouter.extend({
-    appRoutes: {
-      'modems/create': 'showCreate',
-      'modems/:id/edit': 'showEdit',
-      'modems/:id': 'showModem'
-    }
-  });
-
-  var routerController = {
-    showCreate: function() {
-      createModem.show(app.mainRegion);
-    },
-
-    showEdit: function(id) {
-      editModem.show(app.mainRegion, id);
-    },
-
-    showModem: function(id) {
-      showModem.show(app.mainRegion, id);
-    }
-  };
-
-  var modemRouter = new ModemRouter({ controller: routerController });
-  return modemRouter;
-});
+// uncomment EditModem import and construction
+// ...
+  editModem(id) {
+    this._editModem.show(app.layout.main, id);
+  },
+// ...
 ```
 
 ### ModemEndpoint.cs

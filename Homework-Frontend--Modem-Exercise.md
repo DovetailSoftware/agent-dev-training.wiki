@@ -1,5 +1,4 @@
-In this exercise, we will build the frontend for creating and showing a Modem
-object. This will cover the following topics:
+In this exercise, we will build the frontend for creating and showing a Modem object. This will cover the following topics:
 
 - Routing on the frontend
 - Creating a form
@@ -8,15 +7,23 @@ object. This will cover the following topics:
 - Fetching data from the server
 - Rendering templates
 
+## Globals
+
+Agent makes some library references global by default so that they don't need to be imported into every file. A full list of these can be seen in`webpack.config.js` in the `webpack.ProvidePlugin` declaration. Some globals include:
+
+- Backbone
+- Marionette
+- _ (lodash)
+- $ (jquery)
+- agentLang (localization helper)
+
+There is no need to import these variables in custom files because they are automatically accessible.
+
 ## Creating a Modem
 
 ### The Template
 
-When creating a new page, the easiest place to start is the template. This helps
-you figure out what data you need and what interactions will be available to the
-user. Once these requirements are established, then you can create a module that
-enables that functionality. Let's see what a create modem template would look
-like:
+When creating a new page, the easiest place to start is the template. This helps you figure out what data you need and what interactions will be available to the user. Once these requirements are established, then you can create a module that enables that functionality. Let's see what a create modem template would look like:
 
 ```html
 <div class="container">
@@ -35,88 +42,83 @@ like:
 </div>
 ```
 
-Here we are introduced to a Handlebars concept called "Helpers". Helpers allow
-for executing custom code inside a template. This custom code can determine
-what to render depending on certain values given. For example,
-`{{ editFor "deviceName" }}` will create a simple `label` and `input` for the
-property "deviceName".
+Here we are introduced to a Handlebars concept called "Helpers". Helpers allow for executing custom code inside a template. This custom code can determine what to render depending on certain values given. For example, `{{ editFor "deviceName" }}` will create a simple `label` and `input` for the property "deviceName".
 
 ```html
 <div class="control-group">
   <label for="deviceName" class="control-label">Device Name</label>
+
   <div class="controls">
     <input id="deviceName" class="input-block-level" type="text" name="DeviceName" value>
   </div>
 </div>
 ```
 
-`{{ selectFor "deviceType" listName="MODEM_TYPE" }}` will
-create a `select` for "deviceType" that will be populated by the entries
-in the list "MODEM_TYPE". The helper files contain documentation on what options
-they take and how to use them.
-
-### Require.js Setup
-
-```js
-define([
-  'app',
-  'jquery',
-  'underscore',
-  'backbone',
-  'marionette',
-  'hbs!templates/createModemTpl'
-], function(app, $, _, Backbone, Marionette, createModemTpl) {
-  'use strict';
-```
+`{{ selectFor "deviceType" listName="MODEM_TYPE" }}` will create a `select` for "deviceType" that will be populated by the entries in the list "MODEM_TYPE". The helper files contain documentation on what options they take and how to use them.
 
 ### Model
 
-Our model for this is going to be simple. We only have three properties and none
-of them need any default values since the user will fill the values in. The one
-thing we need to handle is which url to POST to when we save our model:
+Each object should live in it's own file. This allows for easy reuse of code and easy testability. It is recommended to use the default export when exporting the desired object.
+
+Our model for this is going to be simple. We only have three properties and none of them need any default values since the user will fill the values in. The one thing we need to handle is which url to POST to when we save our model:
 
 ```js
-  var Modem = Backbone.Model.extend({
-    // The url property can either be a string or a function. We use a function
-    // here because when the model is first defined, 'app.root' is not set. Only
-    // during runtime is this variable set
-    url: function() { return app.root + '/modems/create'; }
-  });
+// Modem.js file
+import app from 'app';
+
+const Modem = Backbone.Model.extend({
+  // The url property can either be a string or a function. We use a function here because when the
+  // model is first defined, 'app.base' is not set. Only
+  // during runtime is this variable set
+  url: () => `${app.base}/modems`,
+});
+
+export default Modem;
 ```
 
 ### View
 
-Next, let's build our Marionette view that will be responsible for rendering the
-template and handling any user interaction (such as clicking the save button):
+Next, let's build our Marionette view that will be responsible for rendering the template and handling any user interaction (such as clicking the save button):
 
 ```js
-  var ModemView = Marionette.ItemView.extend({
-    template: createModemTpl,
+import createModemTpl from 'templates/createModemTpl';
 
-    behaviors: {
-      DropdownPopulation: {}
-    },
+const CreateModemView = Marionette.ItemView.extend({
+  template: createModemTpl,
 
-    events: {
-      'click .btn-create-modem': 'submit'
-    },
+  behaviors: {
+    DropdownPopulation: {},
+  },
 
-    submit: function(e) {
-      e.preventDefault();
+  events: {
+    'click .btn-create-modem': 'submit',
+  },
 
-      // Save our data
-      this.model.save({
-        DeviceName: this.$('#deviceName').val(),
-        DeviceType: this.$('#deviceType').val(),
-        HostName: this.$('#hostname').val()
-      }, {
-        success: function(model, res) {
-          // Route the user to the show page
-          Backbone.history.navigate('modems/' + res.target.id, true);
-        }
-      });
-    }
-  });
+  getData() {
+    return {
+      deviceName: this.$('#deviceName').val(),
+      deviceType: this.$('#deviceType').val(),
+      hostName: this.$('#hostname').val(),
+    };
+  },
+
+  submit(e) {
+    e.preventDefault();
+
+    // Get data from the DOM
+    const data = this.getData();
+
+    // Save our data
+    this.model.save(data, {
+      success(model, res) {
+        // Route the user to the show page
+        Backbone.history.navigate(`modems/${res.target.id}`, true);
+      },
+    });
+  },
+});
+
+export default CreateModemView;
 ```
 
 ### Controller
@@ -124,60 +126,38 @@ template and handling any user interaction (such as clicking the save button):
 Our controller will be a simple one that contains a basic `show` method:
 
 ```js
-  var Controller = Marionette.Controller.extend({
-    show: function(region) {
-      var modem = new Modem();
-      var modemView = new ModemView({ model: modem });
+import Modem from 'app/custom/modem/models/Modem';
+import CreateModemView from 'app/custom/modem/views/CreateModemView';
 
-      region.show(modemView);
+class CreateModem {
+  show(region) {
+    const modem = new Modem();
+    const modemView = new CreateModemView({ model: modem });
 
-      return modem;
-    }
-  });
-```
+    region.show(modemView);
 
-### Returning the Module Object
+    return modem;
+  }
+}
 
-Now that we have all our components built, we need to construct our controller
-and return it so that Require.js has an object it can inject into other modules:
-
-```js
-  var controller = new Controller();
-  return controller;
-});
+export default CreateModem;
 ```
 
 ## Showing a Modem
 
-Now that we've created a modem, we need to display this information to the user.
-To do this, we'll use a couple of new techniques so that we can get a better
-handle on how to use them. This includes using a Marionette [LayoutView](http://marionettejs.com/docs/marionette.layoutview.html)
-and a Marionette [AppRouter](http://marionettejs.com/docs/marionette.approuter.html).
+Now that we've created a modem, we need to display this information to the user. To do this, we'll use a couple of new techniques so that we can get a better handle on how to use them. This includes using a Marionette [LayoutView](http://marionettejs.com/docs/marionette.layoutview.html) and a Marionette [AppRouter](http://marionettejs.com/docs/marionette.approuter.html).
 
 ### The Templates
 
-To show the new modem information to user in a clear manner, we're going to
-split up its data between different templates. This will make it easier to
-move certain details to a different part of the page if you want the layout to
-change. Keep in mind this is a simple object so these two templates could be
-combined, but this is also a great way to get introduced to the power of
-regions.
+To show the new modem information to user in a clear manner, we're going to split up its data between different templates. This will make it easier to move certain details to a different part of the page if you want the layout to change. Keep in mind this is a simple object so these two templates could be combined, but this is also a great way to get introduced to the power of regions.
 
-First, let's make our Header template. This will contain the Modem name and the
-Host name of the Modem:
+First, let's make our Header template. This will contain the Modem name and the Host name of the Modem:
 
 ```html
 <h3 class="itemsHeader">Modem: {{ deviceName }} installed on {{ hostName }}</h3>
 ```
 
-This template introduces another powerful feature of Handlebars, partials. A
-partial is just a snippet of html that you want to be able to use in multiple
-different places throughout the app. In this case, there is a context menu that
-we use often in Agent 5 on different pages, which made it a great candidate to
-be a partial.
-
-Now let's make our Details template. This will contain any other details about
-the modem, such as the device type and status:
+Now let's make our Details template. This will contain any other details about the modem, such as the device type and status:
 
 ```html
 <table class="table table-condensed table-striped table-border modem-details">
@@ -200,7 +180,6 @@ can use to put these Header and Details templates inside of:
 
 ```html
 <div id="show-modem" class="content">
-
   <div class="header" />
 
   <div class="row-fluid">
@@ -213,33 +192,9 @@ This is just an empty template as far as content goes, but it gives us some
 elements that we can attach regions to later on, specifically '.header' and
 '.details'.
 
-### Require.js Setup
-
-```js
-define([
-  'app',
-  'jquery',
-  'underscore',
-  'backbone',
-  'marionette',
-  'hbs!templates/modem/modemLayoutTpl',
-  'hbs!templates/modem/modemDetailsTpl',
-  'hbs!templates/modem/modemHeaderTpl'
-],
-function (app, $, _, Backbone, Marionette, modemLayoutTpl, modemDetailsTpl, modemHeaderTpl) {
-  'use strict';
-```
-
 ### Model
 
-Create a simple model that has the url we need to query the backend for the
-Modem data:
-
-```js
-  var Modem = Backbone.Model.extend({
-    url: function() { return app.root + 'modems/' + this.get('id'); }
-  });
-```
+Since we have already created a Modem Model, we can simply reuse that model for this purpose as well.
 
 ### LayoutView
 
@@ -249,143 +204,131 @@ where the key is going to be the attribute name and the value is the DOM
 selector for the element in the Layout's template the region should bind to:
 
 ```js
-  var ModemLayoutView = Marionette.LayoutView.extend({
-    template: modemLayoutTpl,
+import modemLayoutTpl from 'templates/modem/modemLayoutTpl';
 
-    regions: {
-      header: '.header',
-      details: '.details'
-    }
-  });
+const ModemLayout = Marionette.LayoutView.extend({
+  template: modemLayoutTpl,
+
+  regions: {
+    details: '.details',
+    header: '.header',
+  },
+});
+
+export default ModemLayout;
 ```
 
-Layout regions cannot be accessed until after the Layout has been rendered, so
-do not try to manipulate those regions before then.
+Layout regions cannot be accessed until after the Layout has been rendered, so do not try to manipulate those regions before then.
 
 ### Other Views
 
 ```js
-  var HeaderView = Marionette.ItemView.extend({
-    className: 'page-header',
-    template: modemHeaderTpl
-  });
+// HeaderView.js
+import modemHeaderTpl from 'templates/modem/modemHeaderTpl';
 
-  var DetailsView = Marionette.ItemView.extend({
-    template: modemDetailsTpl
-  });
+const HeaderView = Marionette.ItemView.extend({
+  className: 'page-header',
+  template: modemHeaderTpl,
+});
+
+export default HeaderView;
+
+// DetailsView.js
+import modemDetailsTpl from 'templates/modem/modemDetailsTpl';
+
+const DetailsView = Marionette.ItemView.extend({
+  template: modemDetailsTpl,
+});
+
+export default DetailsView;
 ```
 
 ### Controller
 
 ```js
-  var Controller = Marionette.Controller.extend({
-    show: function(region, id) {
-      var self = this;
+import app from 'app';
+import DetailsView from 'app/custom/modem/views/show/DetailsView'
+import HeaderView from 'app/custom/modem/views/show/HeaderView'
+import Modem from 'app/custom/modem/models/Modem';
+import ModemLayout from 'app/custom/modem/views/show/ModemLayout'
 
-      var modem = new Modem({ id: id });
-      modem.fetch({
-        success: function() {
-          // Global event that changes the title of the document
-          app.vent.trigger('change:document:title', modem.get('deviceName'));
+class ShowModem {
+  show(region, id) {
+    var self = this;
 
-          // Create and render the layoutview
-          self.layout = new ModemLayoutView();
-          region.show(self.layout);
+    const modem = new Modem({ id });
 
-          // We now have access to that layout's regions, so we render our other
-          // views inside those regions
-          var headerView = new HeaderView({ model: modem });
-          self.layout.header.show(headerView);
+    modem.fetch({
+      success() {
+        // Global event that changes the title of the document
+        app.vent.trigger(app.Events.SET_TITLE, modem.get('deviceName'));
 
-          var detailsView = new DetailsView({ model: modem });
-          self.layout.details.show(detailsView);
-        }
-      });
-    }
-  });
+        // Create and render the layoutview
+        const layout = new ModemLayoutView();
+        region.show(layout);
 
-  var controller = new Controller();
-  return controller;
-});
+        // We now have access to that layout's regions, so we render our other
+        // views inside those regions
+        const headerView = new HeaderView({ model: modem });
+        layout.header.show(headerView);
+
+        const detailsView = new DetailsView({ model: modem });
+        layout.details.show(detailsView);
+      },
+    });
+  },
+}
+
+export default ShowModem;
 ```
 
 ## Routing
 
-The last thing we need to handle is the frontend routing. Backbone has a built-
-in routing mechanism that we can leverage to add our own routes. Frontend
-routing allows for seemless transitions between views without having the entire
-page flash and reload like normal routing. In order to create new routes for our
-modem feature, we're going to create separate module that is specifically for
-handling routing. Let's jump into what that looks like:
+The last thing we need to handle is the frontend routing. Backbone has a built- in routing mechanism that we can leverage to add our own routes. Frontend routing allows for seemless transitions between views without having the entire page flash and reload like normal routing. In order to create new routes for our modem feature, we're going to create separate module that is specifically for handling routing. Let's jump into what that looks like:
 
 ```js
-define([
-  'app',
-  'jquery',
-  'underscore',
-  'marionette',
-  'app/custom/createModem',
-  // 'app/custom/editModem',
-  'app/custom/showModem'
-],
-function(app, $, _, Marionette, createModem, /*editModem,*/ showModem) {
-  'use strict';
+import CreateModem from  'app/custom/modem/CreateModem';
+// import EditModem from 'app/custom/modem/EditModem';
+import Show from 'app/custom/modem/ShowModem';
 
-  var ModemRouter = Marionette.AppRouter.extend({
-    appRoutes: {
-      'modems/create': 'showCreate',
-      'modems/edit': 'showEdit',
-      'modems/:id': 'showModem'
-    }
-  });
-```
+const ModemRouter = Marionette.AppRouter.extend({
+  routes: {
+    // The order of these is important. It should got from most-specific to least-specific
+    'modems/create': 'createModem',
+    'modems/:id/edit': 'editModem',
+    'modems/:id': 'showModem'
+  },
 
-When defining a router, you need to give it the routes it is responsible for. In
-this case, it is responsible for 3 routes: `modems/create`, `modems/edit`, and
-`modems/:id`. There are a couple of things to note here.
+  initialize() {
+    this._createModem = new CreateModem();
+    // this._editModem = new EditModem();
+    this._showModem = new ShowModem();
+  },
 
-First, the last route, `modems/:id` is different from the other two because of
-the `:` in its path. The `:` means "treat this part of the path as a variable".
-That means `modems/123` and `modems/something` would both be handled by the
-`modems/:id` route.
+  createModem() {
+    this._createModem.show(app.layout.main);
+  },
 
-The second note is that the `modems/create` and `modems/edit` routes are defined
-before `modems/:id`. That's because if they were defined after, the `modems/:id`
-route would actually catch a navigation to 'modems/create' and treat 'create' as
-the `:id`.
+  editModem(id) {
+    // Homework assignment
+  },
 
-When instantiating the router, you need to give it a `controller`. The only
-requirement for this controller is that it has the functions that the router
-expects to be able to call. That means it doesn't necessarily have to be a
-Marionette Controller, but can be any object that contains the necessary
-functions. Let's build a routerController:
-
-```js
-  var routerController = {
-    showCreate: function() {
-      createModem.show(app.mainRegion);
-    },
-
-    showEdit: function() {
-      // Stub
-    },
-
-    showModem: function(id) {
-      showModem.show(app.mainRegion, id);
-    }
-  };
-
-  var modemRouter = new ModemRouter({ controller: routerController });
-  return modemRouter;
+  showModem(id) {
+    this._showModem.show(app.layout.main, id);
+  },
 });
+
+// Register the routes with Backbone.history
+new ModemRouter();
 ```
 
-As you can see, the `routerController` is just a simple object that contains the
-functions that our Router expects. This architecture makes it easy to
-consolidate your routes in to one location.
+When defining a router, you need to give it the routes it is responsible for. In this case, it is responsible for 3 routes: `modems/create`, `modems/:id/edit`, and `modems/:id`. There are a couple of things to note here.
 
-Note, the `app.mainRegion` is the main region of the entire application set up
-in app.js.
+First, notice that two of the routes have a `:` in their path. The `:` means "treat this part of the path as a variable". That means `modems/123` and `modems/something` would both be handled by the `modems/:id` route.
+
+The second note is that the `modems/create` route are defined before `modems/:id`. That's because if it was defined after, the `modems/:id` route would actually catch a navigation to 'modems/create' and treat 'create' as the `:id`.
+
+Note, the `app.layout.main` is the main region of the entire application set up in app.js.
 
 ## Homework
 

@@ -1,13 +1,12 @@
-
 ## Tools
 - Backbone with Marionette
 - jQuery
-- Require.js
+- Webpack w/ Babel plugin (for ES6 support)
 - Handlebars (templating engine)
-- Select2
+- Selectize
 - Moment.js
 - Bootstrap
-- Many other smaller plugins (view the `bower.json` file for a complete list)
+- Many other smaller plugins (view the `package.json` file for a complete list)
 
 ## Architecture
 
@@ -19,14 +18,14 @@ We use the MVC architecture to drive our modules
 - The data that drives a View
 - One-to-one relationship with a View
 - Should not contain knowledge of a View
-    - Meaning no use of jquery in the Model
+    - Meaning no DOM manipulation or interaction
 
 #### View (The UI)
 - Takes a model's data and builds a UI around it
 - Handles user interaction with the UI
 
-#### Controller (The Public API)
-- For our application, the Controller serves as the public API for the module
+#### Controller
+- Connects the View & Model, and usually renders the initial view.
 - Almost always contains a `show` method
     - The first parameter should be a [Marionette Region](http://marionettejs.com/docs/marionette.region.html)
       object where the module should be rendered
@@ -39,51 +38,34 @@ We use the MVC architecture to drive our modules
 
 #### An Example
 
-First, a list of dependencies for the module for Require.js
+First, a list of dependencies for the module
 
 ```javascript
-define([ // Require.js modules start with a define() call
-  'app',
-  'jquery',
-  'underscore',
-  'marionette',
-  'hbs!templates/error/errorPageTpl'
-],
+// Use ES6 imports
+import app from 'app';
+import errorPageTpl from 'hbs!templates/error/errorPageTpl';
 ```
 
-Next, the function declaration
+Now define our Model. Notice that all we need is to set some defaults for this one. Models can contain more complicated code, but should only handle data computation, and should never be aware of the DOM or View that owns it.
 
 ```javascript
-function(app, $, _, Marionette, errorPageTpl) {
-  'use strict'; // This enforces certain rules so that common mistakes aren't made
+const Error = Backbone.Model.extend({
+  defaults: {
+    consoleUrl: `${app.base}console`,
+  },
+});
 ```
 
-Now define our Model. Notice that all we need is to set some defaults for
-this one. Models can contain more complicated code, but should only handle data
-computation, and should never be aware of the DOM or View that owns it.
+Then define our View. This is a very simple view that only uses a template. Views can get much more complicated in order to handle user interactions with the UI.
 
 ```javascript
-  var Error = Backbone.Model.extend({
-    defaults: {
-      consoleUrl: app.base + 'console'
-    }
-  });
+const ErrorView = Marionette.ItemView.extend({
+  className: 'container',
+  template: errorPageTpl, // Notice this is a dependency that we've pulled in
+});
 ```
 
-Then define our View. This is a very simple view that only uses a template.
-Views can get much more complicated in order to handle user interactions with
-the UI.
-
-```javascript
-  var ErrorView = Marionette.ItemView.extend({
-    className: 'container',
-    template: errorPageTpl // Notice this is a dependency that we've pulled in
-  });
-```
-
-Let's take a break from Javascript for a second and look at our Handlebars
-template. This is a very simple template, but shows the basics of using
-Handlebars.
+Let's take a break from Javascript for a second and look at our Handlebars template. This is a very simple template, but shows the basics of using Handlebars.
 
 ```html
 <div class="alert alert-error error-page">
@@ -93,64 +75,68 @@ Handlebars.
 </div>
 ```
 
-See that we simply surround the Model attributes with `{{ attribute }}` when we
-want to render that value.
+See that we simply surround the Model attributes with double curly brackets, (`{{ attribute }}`) when we want to render that value.
 
 
-Next, define our Controller. Consider this the API for this module that other
-modules will use. We've defined our `show` method that takes the `region` first,
-but then also requires a `domain` and `id`. Since there are
-no optional parameters for this module, there is no `options` hash parameter.
+Next, define our Controller. Consider this the API for this module that other modules will use. We've defined our `show` method that takes the `region` first, but then also requires a `domain` and `id`. Since there are no optional parameters for this module, there is no `options` hash parameter.
 
 ```javascript
-  var Controller = Marionette.Controller.extend({
-    show: function(region, domain, id) {
-      // Construct our model with the given data
-      var error = new Error({
-        domain: domain,
-        id: id
-      });
+const Controller = Marionette.Controller.extend({
+  show(region, domain, id) {
+    // Construct our model with the given data
+    const model = new Error({ domain, id });
 
-      // Create our view and pass the model to it
-      var errorView = new ErrorView({ model: error });
+    // Create our view and pass the model to it
+    const view = new ErrorView({ model });
 
-      // Render the view in the desired region
-      region.show(errorView);
+    // Render the view in the desired region
+    region.show(view);
 
-      // Return the model so that the caller can listen in on model events if
-      // desired
-      return error;
-    }
-  });
+    // Return the model so that the caller can listen in on model events if
+    // desired
+    return model;
+  },
+});
 ```
 
-Lastly, we should return an object that Require.js can inject into other modules
-that depend on this one. We create a new Controller and return that. This is
-called a singleton pattern because the app now has only one instance of the
-module regardless of how many other modules depend on it.
+Since we aren't leveraging any Marionette-specific features in our controller, it can become a simple ES6 class:
 
 ```javascript
-  var controller = new Controller();
-  return controller;
-});
+class Controller {
+  show(region, domain, id) {
+    // Construct our model with the given data
+    const model = new Error({ domain, id });
+
+    // Create our view and pass the model to it
+    const view = new ErrorView({ model });
+
+    // Render the view in the desired region
+    region.show(view);
+
+    // Return the model so that the caller can listen in on model events if
+    // desired
+    return model;
+  }
+}
+```
+
+Lastly, we need to export our controller so that other files can import and use it.
+
+```javascript
+export default Controller;
 ```
 
 Now that we have a module, let's use it:
 
 ```javascript
-define([
-  app/core/errorPage // This is our module
-],
-function(errorPage) { // This parameter is now the Controller instance we made in our module
-  'use strict';
+import ErrorPage from 'app/core/ErrorPage';
 
-  // This region points to where we want the error page to be shown
-  var region = new Marionette.Region({ el: 'body' });
+// This region points to where we want the error page to be shown
+var region = new Marionette.Region({ el: 'body' });
 
-  // Now let's call the 'show' method on our Controller instance, passing in all
-  // the information it needs
-  errorPage.show(region, 'My Domain', 123);
-});
+// Create a new instance of the ErrorPage class and call 'show' on it.
+const errorPage = new ErrorPage();
+errorPage.show(region, 'My Domain', 123);
 ```
 
 The resulting errorPage would render as:
@@ -172,7 +158,7 @@ the module allows it to render in a different part of the app. Let's look back
 at our previous example to get a better understanding of this:
 
 ```javascript
-var region = new Marionette.Region({ el: 'body' });
+const region = new Marionette.Region({ el: 'body' });
 ```
 
 The `el` value in the hash indicates what element in the DOM this region should
@@ -190,7 +176,7 @@ Here the errorPage module is telling the given region to render it's created
 view. What if we wanted to render this error page in a different DOM element?
 
 ```javascript
-var region = new Marionette.Region({ el: '.my-other-error-page' });
+const region = new Marionette.Region({ el: '.my-other-error-page' });
 
 errorPage.show(region, 'My Different Domain', 456});
 ```
@@ -206,7 +192,7 @@ with Regions mixed in. This makes for easily creating Regions associated with
 certain DOM elements in your Layout's template. Let's take a look:
 
 ```javascript
-var MyLayoutView = Marionette.LayoutView.extend({
+const MyLayoutView = Marionette.LayoutView.extend({
   // A basic template with two empty divs. I want to render child modules inside
   // these divs. The '_.template' is simply a helper function
   template: _.template(
@@ -218,14 +204,14 @@ var MyLayoutView = Marionette.LayoutView.extend({
   // the template
   regions: {
     firstRegion: '.first',
-    secondRegion: '.second'
-  }
+    secondRegion: '.second',
+  },
 });
 
-var Controller = Marionette.Controller.extend({
-  show: function(region) {
+class Controller {
+  show(region) {
     // Create the LayoutView instance
-    var myLayoutView = new MyLayoutView();
+    const myLayoutView = new MyLayoutView();
 
     // First, render the Layout so that the template exists in the DOM and the
     // layout regions are created
@@ -235,7 +221,7 @@ var Controller = Marionette.Controller.extend({
     otherModule1.show(myLayoutView.firstRegion);
     otherModule2.show(myLayoutView.secondRegion);
   }
-});
+}
 ```
 
 #### Next: [Routing](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend--Routing)

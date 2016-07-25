@@ -44,35 +44,25 @@ The AppRouter allows us to define new routes in our app, and what should happen
 when those routes are visited. Here's an example:
 
 ```js
-define([
-  'app/aboutModule'
-],
-function(aboutModule) {
-  'use strict';
+import aboutModule from 'app/aboutModule';
 
-  var region = new Marionette.Region({ el: 'body' });
+const region = new Marionette.Region({ el: 'body' });
 
-  // Nothing special, just at plain old javascript object (POJO)
-  var routerController = {
-    about: function() {
-      aboutModule.show(region);
-    }
-  }
-});
-
-var MyRouter = Marionette.AppRouter.extend({
+const MyRouter = Marionette.AppRouter.extend({
   // Define the new routes the app should have. In this case, we are adding an
   // 'about' route so that when Backbone navigates to
-  // http://bestsiteever.com/about, it will fire the associated function, 'show'
-  appRoutes: {
-    'about': 'about'
-  }
+  // http://bestsiteever.com/about, it will fire the associated method
+  routes: {
+    about: 'showAboutPage'
+  },
+
+  showAboutPage() {
+    aboutModule.show(region);
+  },
 });
 
-// When creating our router, we must pass in a controller object that contains
-// all the methods the router can call. Our controller has an 'about' method, so
-// it is a valid object to pass to the router
-var myRouter = new MyRouter({ controller: routerController });
+By `new`ing the router, it will automatically register it's routes with the Backbone router so that they are handled correctly.
+new MyRouter();
 ```
 
 And that is all you need to create a new route for your app. When the user
@@ -97,10 +87,10 @@ There are two ways to handle this. One is to use `Backbone.history.navigate`
 directly which will cause Backbone to route to the desired location. Another is
 to override the functionality of clicking on an hyperlink, parse out the
 location the user is trying to go and then use `Backbone.history.navigate` to go
-there. We use both techniques in Agent 5.
+there. We use both techniques in Agent.
 
 ```js
-var MyView = Marionette.ItemView.extend({
+const MyView = Marionette.ItemView.extend({
   template: '<div>Hello World</div>',
 
   // The events hash contains events to listen for and the action to initiate
@@ -126,14 +116,12 @@ var MyView = Marionette.ItemView.extend({
 });
 ```
 
-The other way is to add an attribute to the hyperlink that serves to flag this
-link as a SPA link:
+The other way is to add an attribute to the hyperlink that serves to flag this link as a SPA link:
 
 ```html
 <a data-link="spa" href="about">About</a>
 ```
 
-Agent 5 already has code that will catch clicks on links and, if they have the
-`data-link="spa"` attribute will use Backbone to route instead of the browser.
+Agent will automatically catch clicks on links with this data attribute and use Backbone to route instead of the browser.
 
 #### Next: [Views & Templates](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend--Views-and-Templates)

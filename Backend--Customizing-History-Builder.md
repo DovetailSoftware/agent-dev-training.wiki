@@ -1,4 +1,4 @@
-The collection of history data you see on a Case, Subcase, or Solution in Agent 5 is
+The collection of history data you see on a Case, Subcase, or Solution in Agent is
 all created by HistoryBuilder. This guide will detail the building blocks of object
 history in Clarify, define the front end API, and show you how to customize history output and build history
 for existing or custom objects.
@@ -355,7 +355,7 @@ Once you have your templates defined to need a way for the front end to retrieve
 
 ### Endpoint
 
-Agent 5 has HistoryBuilder exposed as an endpoint:
+Agent has HistoryBuilder exposed as an endpoint:
 
 `/core/history?Id=1234&Type=case`
 

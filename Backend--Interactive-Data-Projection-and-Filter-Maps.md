@@ -2,7 +2,7 @@ FilterMaps are a data projection mechanism allowing the filter client to execute
 
 ## User Interface
 
-This user interface in Agent 5 is what FilterMaps was built for. Notice how there are multiple potential entities whose count is retrieved.
+This user interface in Agent is what FilterMaps was built for. Notice how there are multiple potential entities whose count is retrieved.
 
 ![agent5console](http://cl.ly/image/0C1l21421m26/Image%202014-04-10%20at%209.51.58%20AM.png)
 
@@ -96,7 +96,7 @@ A filter map needs to be registered with the IoC container for it to be found an
 
 ### Categories
 
-A category is applied to each map. This category is part of the key to invoking a given map. You can have multiple FilterMaps in a category. This is used by the Agent 5 console to populate the counts for the current filter query.
+A category is applied to each map. This category is part of the key to invoking a given map. You can have multiple FilterMaps in a category. This is used by the Agent console to populate the counts for the current filter query.
 
 ![category-entities](http://cl.ly/image/1S1k2Q411Q3d/Image%202014-04-10%20at%2011.33.36%20AM.png)
 
@@ -144,15 +144,15 @@ The FilterMap execution engine uses this registry as a quick lookup for details 
 
 #### Container Registration
 
-FilterMaps need a bit of IoC container registration for them to be found when the filter map subsystem is setup during application initialization. 
+FilterMaps need a bit of IoC container registration for them to be found when the filter map subsystem is setup during application initialization.
 
-> If you are adding custom FilterMaps to Dovetail assemblies which already contain FilterMaps, you do not need to worry about this step. 
+> If you are adding custom FilterMaps to Dovetail assemblies which already contain FilterMaps, you do not need to worry about this step.
 
 You'll need to have your StructureMap registry do a scan of your assembly.
 ```cs
 Scan(scan =>
 {
-  scan.TheCallingAssembly(); 
+  scan.TheCallingAssembly();
 
   //required to pull custom filter maps into the IoC container
   scan.AddAllTypesOf<IFilterable>(); //your custom filterable domain entities
@@ -283,10 +283,10 @@ What happens behind the scenes is the configured facets (key, operator, value) a
 
 ## Frontend Activation
 
-To leverage this backend filtering mechanism, Agent 5 has a component called
+To leverage this backend filtering mechanism, Agent has a component called
 `entityFilterManager`. This is the main component that is needed to enable
 filtering a list on the client side. There multiple examples of it being used in
-Agent 5, including the Subcase listing under a case, the Case listing under a
+Agent, including the Subcase listing under a case, the Case listing under a
 contact, the Contact listing under a Site, and a few others. Let's walk through
 an example of how to enable this filtering.
 
