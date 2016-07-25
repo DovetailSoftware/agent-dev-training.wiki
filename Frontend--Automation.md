@@ -39,4 +39,4 @@ It is recommended that you use the npm tasks for most development needs. These t
 
 To view other, more granular tasks, see the `gulp/tasks` files.
 
-#### Next: [Styling](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend--Styling)
+#### Next: [Styling](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend--Customization)
