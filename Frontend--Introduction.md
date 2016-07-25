@@ -8,6 +8,12 @@
 - Bootstrap
 - Many other smaller plugins (view the `package.json` file for a complete list)
 
+## Code Style
+
+We use ES6 syntax in Agent. It is transpiled down to ES5 using Babel. In order to better understand the code that you'll read in this tutorial, please familiarize yourself with the new features an syntaxes of ES6. Some helpful resources to do this are:
+- Egghead.io video tutorial: https://egghead.io/courses/learn-es6-ecmascript-2015
+- Treehouse tutorial: http://blog.teamtreehouse.com/get-started-ecmascript-6
+
 ## Architecture
 
 ### Modules
