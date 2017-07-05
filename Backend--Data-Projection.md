@@ -1,4 +1,4 @@
-Previously we introduced you to our backend stack and showed you how to added an endpoint action which creates a modem. In this tutorial we are going to dive deep into pulling data out of your Clarify/Dovetail system and exposing more endpoints for your front-end. We will:
+Previously we introduced you to our back-end stack and showed you how to added an endpoint action which creates a modem. In this tutorial we are going to dive deep into pulling data out of your Clarify/Dovetail system and exposing more endpoints for your front-end. We will:
 
 - Provide an endpoint for viewing existing modems.
 - Show how to project data using **ModelMaps** from the database into your view models
@@ -77,7 +77,7 @@ Notice how the *Id* field's map is a bit different. `FromIdentifyingField` decla
 This model map is about as simple as they come. You can get a bit more complicated.
 
 ```cs
-//use multiple fields to populate one property (space delimitted)
+//use multiple fields to populate one property (space delimited)
 .Assign(d=>d.Name).FromFields("first_name", "last_name")
 
 //Map a tinyint to a boolean
@@ -180,7 +180,7 @@ The `Get` method of the builder accepts a [filter expression](https://support.do
 var hayesModems = _builder.Get(f=>f.StartsWith("device_name", 'hayes'))
 ```
 
-In this exmple we are getting all modems whose 'device_name' field has a string that starts with `hayes`.
+In this example we are getting all modems whose 'device_name' field has a string that starts with `hayes`.
 
 There are many different [filter operators](https://support.dovetailsoftware.com/documentation/Dovetail%20SDK/3.3.1/html/#fcSDK~FChoice.Foundation.Filters.FilterExpression_members.html) you can use to compose the collection of models you are looking for.
 
@@ -199,7 +199,7 @@ public class ModemMap : ModelMap<Modem>
 			.Assign(d => d.HostName).FromField("hostname")
 			.Assign(d => d.Status).FromField("active")
 			.Assign(d => d.DeviceType).FromField("device_type")
-			.SortAscendingBy("devince_name");
+			.SortAscendingBy("device_name");
 	}
 }
 ```
@@ -210,12 +210,12 @@ Other advanced topics we have not talked about yet are:
 
 #### Traversing relations (ViaRelation)
 
-Pull in fields from a realted object.
+Pull in fields from a related object.
 
 ```
 .ViaRelation("case_commit2case", kase => kase.Assign(d => d.CaseId).FromField("id_number"))
 ```
-This example a committment is having it's CaseId populated by the related case's `id_number` field.
+This example a commitment is having it's CaseId populated by the related case's `id_number` field.
 
 #### Adhoc relations (ViaAdhocRelation)
 
@@ -231,7 +231,7 @@ In this example the view's `user_id` field is being related to the `table_user.o
 
 #### MapMany and MapOne
 
-You can have hierarchial view models. Here we populate a Contact's site roles.
+You can have hierarchical view models. Here we populate a Contact's site roles.
 
 ```cs
 .MapMany<ContactSite>().To(s => s.Sites).ViaRelation("contact2contact_role", role => role
