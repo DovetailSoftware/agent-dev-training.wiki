@@ -4,6 +4,8 @@ Agent leverages multiple automation tools to make development easier and faster.
 
 npm is the javascript package manager for NodeJS. It is inlcuded when you install NodeJS on your computer. We use this tool to install dependencies that our app relies on to run properly. These dependencies are listed in the `package.json` file.
 
+Optionally, [yarn](https://yarnpkg.com/en/) can be used a drop-in replacement for `npm`.
+
 ### Using npm
 
 Agent makes using npm very straight-forward. Since we already have our dependencies listed in the `package.json` file, all that's needed is running the command `npm install`, or `npm i` for short. That will retrieve all the code that Agent from npm's servers. To learn more about npm, please visit the [npm docs](https://www.npmjs.org/doc/).
@@ -34,8 +36,8 @@ It is recommended that you use the npm tasks for most development needs. These t
 
 - `gulp` - Copies files to the dist directory and compile the LESS stylesheets
 - `gulp less` - Compiles the LESS stylesheets content to the correct directory
-- `gulp test` - Runs jshint and frontend unit tests
-- `gulp watch` - Runs a watch task that waits for a file to change and then executes the appropriate task. For example, after running `gulp watch`, changing a LESS file will automatically kick off the `less` task to recompile the styles. Another benefit of `watch` is that it includes support for [livereload](http://livereload.com/). If you have the `watch` task running and a livereload plugin installed in your browser, it can automatically refresh the page to fetch the newest assets when you change code.
+- `gulp less-watch` - Runs a watch task that waits for a LESS file to change and then recompiles the styles. `less-watch` includes support for [livereload](http://livereload.com/). If you have a livereload plugin installed in your browser, it can automatically refresh the page to fetch the newest assets when your styles change. NOTE: You cannont run `npm run webpack -- --watch` and `gulp less-watch` at the same time as they both use the same port to communicate with livereload.
+- `gulp test` - Runs eslint and front-end unit tests
 
 To view other, more granular tasks, see the `gulp/tasks` files.
 

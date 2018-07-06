@@ -6,11 +6,11 @@ and to be able to return to that state easily.
 
 The browser location refers to the current url that the browser is pointing to.
 
-> http://google.com/
+> https://google.com/
 
 vs
 
-> http://google.com/results
+> https://google.com/results
 
 In normal websites, this value is automatically updated when you click on a link
 because the browser is navigating to a new url and doing a GET request at that
@@ -38,13 +38,13 @@ Since the browser location hasn't been updated, I am effectively bookmarking the
 
 ### Location
 We can update the location of the browser by using Backbone's built-in `history`
-functionality and Marionette's [AppRouter](http://marionettejs.com/docs/marionette.approuter.html).
+functionality and Marionette's [AppRouter](http://marionettejs.com/docs/v2.4.7/marionette.approuter.html).
 
 The AppRouter allows us to define new routes in our app, and what should happen
 when those routes are visited. Here's an example:
 
 ```js
-import aboutModule from 'app/aboutModule';
+import AboutModule from 'app/AboutModule';
 
 const region = new Marionette.Region({ el: 'body' });
 
@@ -57,6 +57,8 @@ const MyRouter = Marionette.AppRouter.extend({
   },
 
   showAboutPage() {
+    const aboutModule = new AboutModule();
+
     aboutModule.show(region);
   },
 });
@@ -91,7 +93,7 @@ there. We use both techniques in Agent.
 
 ```js
 const MyView = Marionette.ItemView.extend({
-  template: '<div>Hello World</div>',
+  template: _.template('<div>Hello World</div>'),
 
   // The events hash contains events to listen for and the action to initiate
   // when that event happens

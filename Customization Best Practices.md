@@ -1,14 +1,14 @@
-Customers wishing to customize functionality from Agent's baseline feature set are welcome to do so. We are planning on releasing new versions of Agent frequently and you'll want to create your customizations in a way that makes it easy to avoid conflicts between how changes to Agent's baseline impact your custom code.
+Customers wishing to customize functionality from Agent's baseline feature set are welcome to do so. We are planning on releasing new versions of Agent frequently and you'll want to create your customizations in a way that makes it easy to avoid conflicts when merging new baseline features into your customizations.
 
 ## Avoid editing existing baseline files
 
-The fewer baseline files you modify the better as merging customizations with changes to baseline will be easier. Here are some tips.
+The fewer baseline files you modify, the better merging new baseline code into your customizations will go. Here are some tips.
 
 ### Do not append customizations to baseline files
 
 * Need to enhance a C# class? Create a new class and reference your new type in the baseline code.
 * Need to write new back end unit tests? Create new test classes.
-* Same advice goes for Javascript. Create new modules and reference them for baseline code.
+* Same advice goes for Javascript. Create new modules and reference them for baseline code (more on this [here](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend--Customization)).
 
 ## Add new user interfaces to the Custom bottle
 
@@ -24,7 +24,7 @@ It is always a good idea to implement tests for both your front end and backend 
 
 1. Backend tests written using [NUnit](http://www.nunit.org) (unit and integration)
 1. Frontend tests written using [Mocha](http://visionmedia.github.io/mocha/)
-1. Acceptance tests written in [F#](http://msdn.microsoft.com/en-us/library/dd233154.aspx) using [Canopy](http://lefthandedgoat.github.io/canopy/) to automate web browsers.
+1. Acceptance tests written in C# using [Storyteller](http://storyteller.github.io/) to automate web browsers.
 
 In general you are welcome to add your own tests wherever you like. We do recommend that you do not edit existing [test fixtures](http://en.wikipedia.org/wiki/Test_fixture#Software) files.
 
@@ -42,21 +42,11 @@ This pattern is in use a lot amongst our baseline code. For a great example take
 
 ### LayoutView
 
-First there is a hook created for the customer section in the layout template `caseLayoutTpl.hbs` and the `CaseLayout` view in `case.js`. Take a look at Marionette [LayoutViews](http://marionettejs.com/docs/marionette.layoutview.html) and [Regions](http://marionettejs.com/docs/marionette.region.html) for more details about how this works.
+First there is a hook created for the customer section in the layout template `caseLayoutTpl.hbs` and the `CaseLayout` view in `case.js`. Take a look at Marionette [LayoutViews](https://marionettejs.com/docs/v2.4.7/marionette.layoutview.html) and [Regions](https://marionettejs.com/docs/v2.4.7/marionette.region.html) for more details about how this works.
 
 ### Module dependency
 
-The customer view is contained in the `customer.js` module which `case.js` takes a dependency on. We use [RequireJS](http://requirejs.org/) for a module system. Look at the dependency array of the `define` call at the top of `case.js`. You'll see the customer module's path is defined in the array with a corresponding argument in the following callback function.
-
-### Showing the show
-
-The show method of `case.js` calls the customer module's show giving it the region of the LayoutView.
-
-```js
-  customer.show(self.layout.customer, kase);
-```
-
-The second argument to the customer show method is the case model object (spelled kase because case is a reserved word). This is how we pass the customer data to the module. The customer module knows that the show case model contains details about the case's contact.
+The customer view is contained in the `customer.js` module which `case.js` takes a dependency on. We use [ES6 Modules](http://2ality.com/2014/09/es6-modules-final.html) that are transpiled via [Webpack](https://webpack.js.org/) for a module system.
 
 ### Customizing data coming from the backend
 

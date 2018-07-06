@@ -33,14 +33,10 @@ We use the MVC architecture to drive our modules
 #### Controller
 - Connects the View & Model, and usually renders the initial view.
 - Almost always contains a `show` method
-    - The first parameter should be a [Marionette Region](http://marionettejs.com/docs/marionette.region.html)
-      object where the module should be rendered
-    - Any required information for the module should extra parameters after the
-      region
-    - Any optional information should be contained in an `options` hash that is
-      the last parameter of the `show` method
-    - Should return the model of the module. This can be leveraged for
-      communication to the caller
+    - The first parameter should be a [Marionette Region](http://marionettejs.com/docs/v2.4.7/marionette.region.html) object where the module should be rendered
+    - Any required information for the module should extra parameters after the region
+    - Any optional information should be contained in an `options` hash that is the last parameter of the `show` method
+    - Can return the model of the module to be leveraged for communication by the caller
 
 #### An Example
 
@@ -83,29 +79,7 @@ Let's take a break from Javascript for a second and look at our Handlebars templ
 
 See that we simply surround the Model attributes with double curly brackets, (`{{ attribute }}`) when we want to render that value.
 
-
-Next, define our Controller. Consider this the API for this module that other modules will use. We've defined our `show` method that takes the `region` first, but then also requires a `domain` and `id`. Since there are no optional parameters for this module, there is no `options` hash parameter.
-
-```javascript
-const Controller = Marionette.Controller.extend({
-  show(region, domain, id) {
-    // Construct our model with the given data
-    const model = new Error({ domain, id });
-
-    // Create our view and pass the model to it
-    const view = new ErrorView({ model });
-
-    // Render the view in the desired region
-    region.show(view);
-
-    // Return the model so that the caller can listen in on model events if
-    // desired
-    return model;
-  },
-});
-```
-
-Since we aren't leveraging any Marionette-specific features in our controller, it can become a simple ES6 class:
+Next, define our Controller. This can be a simple Javascript Class. Consider this the API for this module that other modules will use. We've defined our `show` method that takes the `region` first, but then also requires a `domain` and `id`. Since there are no optional parameters for this module, there is no `options` hash parameter.
 
 ```javascript
 class Controller {
@@ -119,8 +93,7 @@ class Controller {
     // Render the view in the desired region
     region.show(view);
 
-    // Return the model so that the caller can listen in on model events if
-    // desired
+    // Return the model so that the caller can listen in on model events if desired
     return model;
   }
 }
@@ -192,8 +165,8 @@ element.
 
 #### LayoutViews
 
-[LayoutViews](http://marionettejs.com/docs/marionette.layoutview.html) are
-simply [Marionette ItemViews](http://marionettejs.com/docs/marionette.itemview.html)
+[LayoutViews](http://marionettejs.com/docs/v2.4.7/marionette.layoutview.html) are
+simply [Marionette ItemViews](http://marionettejs.com/docs/v2.4.7/marionette.itemview.html)
 with Regions mixed in. This makes for easily creating Regions associated with
 certain DOM elements in your Layout's template. Let's take a look:
 
@@ -201,10 +174,10 @@ certain DOM elements in your Layout's template. Let's take a look:
 const MyLayoutView = Marionette.LayoutView.extend({
   // A basic template with two empty divs. I want to render child modules inside
   // these divs. The '_.template' is simply a helper function
-  template: _.template(
-              '<div class="first"></div>' +
-              '<div class="second"></div>'
-            ),
+  template: _.template(`
+    <div class="first"></div>
+    <div class="second"></div>
+  `),
 
   // Create regions in the LayoutView that are associated with DOM elements in
   // the template
@@ -212,20 +185,19 @@ const MyLayoutView = Marionette.LayoutView.extend({
     firstRegion: '.first',
     secondRegion: '.second',
   },
+
+  onRender() {
+    // We render sub-components during the rendering of the layout view
+    otherModule1.show(this.firstRegion);
+    otherModule2.show(this.secondRegion);
+  },
 });
 
 class Controller {
   show(region) {
-    // Create the LayoutView instance
     const myLayoutView = new MyLayoutView();
 
-    // First, render the Layout so that the template exists in the DOM and the
-    // layout regions are created
     region.show(myLayoutView);
-
-    // We can now use our layout's regions to pass to other modules
-    otherModule1.show(myLayoutView.firstRegion);
-    otherModule2.show(myLayoutView.secondRegion);
   }
 }
 ```
