@@ -98,9 +98,41 @@ const CustomAccountFormView = AccountFormView.extend({
 });
 ```
 
+Some Views have a `generateTabs` method that is responsible for creating the tabSettings object and returning it. This again makes an easy injection point for customizations. Another aid in customization is the `OrderedMap` that it creates. This class allows for easy removal and addition of entries in the map. That means it is very useful when creating a set of tabs so that this set can be manipulated later.
+
+```js
+// AccountFormView.js
+const AccountFormView = Marionette.ItemView.extend({
+  //...
+  generateTabs() {
+    const tabs = new OrderedMap();
+
+    tabs.add('tabOne', { /* settings */ });
+    tabs.add('tabTwo', { /* settings */ });
+
+    return tabs;
+  }
+});
+
+// CustomAccountFormView.js
+const CustomAccountFormView = AccountFormView.extend({
+  generateTabs() {
+    const tabs = AccountFormView.prototype.generateTabs.apply(this, arguments);
+
+    tabs.remove('tabTwo');
+    tabs.add('customTab', { /* settings */ });
+    tabs.insert('firstTab', { /* settings */ }, 0);
+
+    return tabs;
+  }
+});
+```
+
+If tabs are added in baseline that aren't desired in the customization, it's a simple one-line change to remove that tab.
+
 ## Controllers
 
-Controllers are built using one of two styles, extending `Marionette.Object`, or being an ES6 class. Depending on the style of controller, customizing it will look different, yet still fairly simple.
+Most controllers are simple ES6 Classes. In a handful of situations, a Marionette Object is used mainly for its built-in ability to `listenTo` other objects when needed. Depending on the style of controller, customizing it will look different, yet still fairly simple.
 
 ```js
 const Controller = Marionette.Object.extend({
@@ -132,40 +164,9 @@ class CustomController extends Controller {
 }
 ```
 
-Like Views and `getData`, Controllers that show tabs also follow a similar pattern. Each Controller has a `generateTabs` method that is responsible for creating the tabSettings object and returning it. This again makes an easy injection point for customizations. Another aid in customization is the OrderedMap that it creates. This class allows for easy removal and addition of entries in the map. That means it is very useful when creating a set of tabs so that this set can be manipulated later.
-
-```js
-class Controller {
-  //...
-  generateTabs() {
-    const tabs = new OrderedMap();
-
-    tabs.add('tabOne', { /* settings */ });
-    tabs.add('tabTwo', { /* settings */ });
-
-    return tabs;
-  }
-}
-
-// CustomController.js
-class CustomController extends Controller {
-  generateTabs() {
-    const tabs = super.generateTabs(arguments);
-
-    tabs.remove('tabTwo');
-    tabs.add('customTab', { /* settings */ });
-    tabs.insert('firstTab', { /* settings */ }, 0);
-
-    return tabs;
-  }
-}
-```
-
-If tabs are added in baseline that aren't desired in the customization, it's a simple one-line change to remove that tab.
-
 ## Overriding Modules
 
-Agent has been built with customization in mind and strives to make it easy for developers to add, change, and remove functionality without disrupting other parts of the application. One rule of thumb to follow when customizing Agent: Never change a baseline file. Always instead create a custom file that pulls in the baseline file and manipulates the object as needed. Let's see how this works in action.
+Agent has been built with customization in mind and strives to make it easy for developers to add, change, and remove functionality without disrupting other parts of the application. One rule of thumb to follow when customizing Agent: *Never change a baseline file*. Always instead create a custom file that pulls in the baseline file and manipulates the object as needed. Let's see how this works in action.
 
 Webpack has been programmed to search in the `custom` bottle for javascript code before it searches in baseline bottles. This means that if webpack is trying to resolve the dependency 'app/core/MyModule', it will first look for `source/custom/content/scripts/app/core/MyModule` before searching elsewhere. This means that if a file in that path exists, Webpack will stop searching and resolve the dependency with that file. This is very powerful. Basically, any file can be overridden by having a file with the matching directory structure in the custom bottle.
 
@@ -184,18 +185,18 @@ class MyCustomModule {
 export default MyCustomModule;
 ```
 
-This, however, creates a problem. If the desire is to extend a module instead of replace it, there's no way for the custom script to point back to the baseline.
+This, however, creates a problem. If the desire is to extend a module instead of replace it, there's seems to be no way for the custom script to point back to the baseline.
 
 ```js
 // sources/custom/content/scripts/app/core/MyModule.js
 import MyModule from 'app/core/MyModule'; // This will resolve to the custom file again
 ```
 
-Enter the power of webpack! We have configured webpack to have special aliases back to baseline code for situations like this.
+Enter the power of Webpack! We have configured Webpack to have special aliases back to baseline code for situations like this.
 
 ```js
 // sources/custom/content/scripts/app/core/MyModule.js
-import MyModule from 'override/core/MyModule'; // This will resolve to the baseline file
+import MyModule from 'override/core/MyModule'; // This will always resolve to the baseline file
 
 class MyCustomModule extends MyModule {
   // ...
@@ -204,12 +205,12 @@ class MyCustomModule extends MyModule {
 export default MyCustomModule;
 ```
 
-Following this pattern, any object can be overridden or extended. This is why the rule of thumb is "Never change a baseline file". There should never be a need to. It should raise flags if you find yourself editing baseline files, and there is most likely a better way to achieve the customization desired without changing the baseline code.
+Following this pattern, any object can be overridden or extended. This is why the rule of thumb is *Never change a baseline file*. There should never be a need to. It should raise flags if you find yourself editing baseline files, and there is most likely a better way to achieve the customization desired without changing the baseline code.
 
-However, Agent isn't perfect and there are bound to be areas where customizing code is still more difficult that it should be. If there is a place where this is the case, please submit a case explaining how the code could be better structured to provide for easier customization and we will investigate making that change.
+However, Agent isn't perfect and there are bound to be areas where customizing code is still more difficult that it should be. If there is a place where this is the case, please create a case explaining how the code could be better structured to provide for easier customization and we will investigate making that change.
 
 ## Conclusion
 
-Customization is integral to Agent's design, and with the power of webpack it is simple and straight-forward to achieve this.
+Customization is integral to Agent's design and with the power of Webpack it is simple and straight-forward to achieve this.
 
 #### Next: [Styling](https://github.com/DovetailSoftware/agent-dev-training/wiki/Frontend--Styling)
