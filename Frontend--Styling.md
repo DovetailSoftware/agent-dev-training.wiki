@@ -56,4 +56,4 @@ This is an ongoing task that watches for changes to the LESS files, and when one
 occurs immediately recompiles the LESS. This can make developing styles for your
 customizations much faster.
 
-#### Next: [Homework](https://github.com/DovetailSoftware/agent-dev-training/wiki/Homework-Frontend--Modem-Exercise)
+#### Next: [Backend Introduction](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Introduction)

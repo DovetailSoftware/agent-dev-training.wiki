@@ -193,7 +193,7 @@ function (user) {
 
 ### Allow Roles Marionette Behavior
 
-We have some permission support in our in handlebar templates. If your Backbone Marionette includes the AllowRoles Behavior ([example](https://github.com/DovetailSoftware/agent-dev-training/wiki/Homework-Frontend--Modem-Exercise-Solution#editmodemjs)) your permissions can be declared on elements which will be disabled unless the user has the proper permission.
+We have some permission support in our in handlebars templates. If your Backbone Marionette includes the AllowRoles Behavior your permissions can be declared on elements which will be disabled unless the user has the proper permission.
 
 #### Helpers
 
