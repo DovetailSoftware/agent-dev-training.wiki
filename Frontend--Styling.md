@@ -51,8 +51,7 @@ colors, or skin, of the Agent application by using themes. The baseline code
 includes the default Agent theme, a "Dark" theme, a "Blue" theme and lighter colored
 theme called "Quiet Light". You can get a idea of how theming works by opening up
 one of the alternate themes to see how various LESS variables are redefined to
-cascade throughout the site style.  A complete guide to theming is available in
-Dovetail Agent developer documention on [Theming](https://support.dovetailsoftware.com/documentation/Dovetail%20Agent/19.0.1/html/themes.html)
+cascade throughout the site style.
 
 The main method of changing the look of Agent is by customizing an existing theme
 or creating a new theme of your own. For basic customizations of the default theme
@@ -65,5 +64,8 @@ be themed in the same manner the rest of the site is themed. If you added a vari
 `@mycompany-widget-background-color: #444` to that file it then can be re-set in the
 other custom theme files allowing you to continue to support multiple themes for
 your custom work.
+
+The complete theming guide is available in the
+Dovetail Agent [Theming](https://support.dovetailsoftware.com/documentation/Dovetail%20Agent/19.0.1/html/themes.html) documentation.
 
 #### Next: [Backend Introduction](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Introduction)
