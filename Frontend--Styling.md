@@ -52,7 +52,7 @@ includes the default Agent theme, a "Dark" theme, a "Blue" theme and lighter col
 theme called "Quiet Light". You can get a idea of how theming works by opening up
 one of the alternate themes to see how various LESS variables are redefined to
 cascade throughout the site style.  A complete guide to theming is available in
-Dovetail Agent developer documention on [Theming](https://github.com/DovetailSoftware/agent/blob/master/docs/src/dev/themes.md)
+Dovetail Agent developer documention on [Theming](https://support.dovetailsoftware.com/documentation/Dovetail%20Agent/19.0.1/html/themes.html)
 
 The main method of changing the look of Agent is by customizing an existing theme
 or creating a new theme of your own. For basic customizations of the default theme
