@@ -35,7 +35,9 @@ separate and is only be used on the Calendar pages.
 The CSS architecture Agent uses is called [Object Oriented CSS](http://oocss.org/),
 or OOCSS for short. This type of architecture strives for reusability, fast
 developer understanding, and robust styles. The two main principles of OOCSS are
-1) Separate Structure and Skin, and 2) Separate Content from Containers.
+
+1. Separate Structure and Skin
+2. Separate Content from Containers.
 
 We make use of LESS's variables to define and reuse values throughout our
 stylesheets. The variable names can be found at the top of each `a5-*.less` file
@@ -55,7 +57,7 @@ Dovetail Agent developer documention on [Theming](https://github.com/DovetailSof
 The main method of changing the look of Agent is by customizing an existing theme
 or creating a new theme of your own. For basic customizations of the default theme
 you'll need to add your modifications to the `custom-default.less` file in `styleguide/styles/less/custom/themes`. All of the default theme variables that can
-be changed can be found in `styleguide/styles/less/agent/a5-theme.less`
+be changed can be found in `styleguide/styles/less/agent/a5-theme.less`.
 
 When adding new variables for custom elements you've created those variables need to
 be added into the `custom-theme.less` file. Then a widget you've added to Agent can
