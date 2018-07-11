@@ -10,40 +10,6 @@ importantly variables, mixins, and inheritance. The syntax of LESS is very
 similar to CSS so reading the code should not be difficult, and LESS's website
 has very good documentation.
 
-## Vendor Styles
-
-Agent leverages [Twitter Bootstrap 2.3.2](http://getbootstrap.com/2.3.2/) at
-its core. The grid is used extensively throughout the app, along with form
-styles, buttons, badges, etc. In addition to that, Agent also adds [Selectize](http://brianreavis.github.io/selectize.js/),
-bootstrap-timepicker, bootstrap-datepicker and nprogress styles.
-
-## Architecture
-
-The css architecture Agent uses is called [Object Oriented CSS](http://oocss.org/),
-or OOCSS for short. This type of architecture strives for reusability, fast
-developer understanding, and robust styles. The two main principles of OOCSS are
-1) Separate Structure and Skin, and 2) Separate Content from Containers. To see
-examples of these principles, refer to the styleguide [readme](https://github.com/DovetailSoftware/agent/blob/master/styleguide/readme.md)
-in the Agent repo.
-
-We make use of LESS's variables to define and reuse values throughout our
-stylesheets. The variable names can be found at the top of each `a5-*.less` file
-and in `a5-variables.less` under the `styleguide/styles/less/` directory.
-
-## Customization
-
-Agent contains a placeholder file called `custom-styles.less` in the
-`styleguide/styles/less/custom/` directory. This file exists specifically to
-contain style customizations unique to your company. In this file, you can
-override the value of any Bootstrap or Agent variable and that value will be
-propagated through the stylesheets. Examples of this can be found inside the
-`custom-styles.less` file. This file can also contain overrides for certain
-rules that other files contain.
-
-It is recommended that you always edit the `custom-styles.less` file when making
-customizations instead of the built-in Agent or Bootstrap files as those can
-change between new versions and cause collisions if you have edited them.
-
 ## Compilation
 
 Since we use LESS, this must be compiled into CSS before the app can use it. In
@@ -55,5 +21,31 @@ Along with `grunt less`, there is a developer-friendly task, `grunt watch:less`.
 This is an ongoing task that watches for changes to the LESS files, and when one
 occurs immediately recompiles the LESS. This can make developing styles for your
 customizations much faster.
+
+## Vendor Styles
+
+Agent leverages [Twitter Bootstrap 2.3.2](http://getbootstrap.com/2.3.2/) at
+its core. The grid is used extensively throughout the app, along with form
+styles, buttons, badges, etc. In addition to that, Agent also adds [Selectize](http://brianreavis.github.io/selectize.js/),
+bootstrap-timepicker, bootstrap-datepicker and nprogress styles.
+
+## Architecture
+
+The CSS architecture Agent uses is called [Object Oriented CSS](http://oocss.org/),
+or OOCSS for short. This type of architecture strives for reusability, fast
+developer understanding, and robust styles. The two main principles of OOCSS are
+1) Separate Structure and Skin, and 2) Separate Content from Containers.
+
+We make use of LESS's variables to define and reuse values throughout our
+stylesheets. The variable names can be found at the top of each `a5-*.less` file
+and in `a5-variables.less` under the `styleguide/styles/less/` directory. All of
+the visual styles for the baseline theme can be found in `a5-theme.less`.
+
+## Theming
+
+The main method of changing the look of Agent is by customizing an existing theme
+or creating a new theme of your own. For basic customizations of the default theme
+you'll need to add your modifications to the `custom-default.less` file in `styleguide/styles/less/custom/themes`. A complete guide to theming is available in
+Dovetail Agent developer documention on [Theming](https://github.com/DovetailSoftware/agent/blob/master/docs/src/dev/themes.md)
 
 #### Next: [Backend Introduction](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Introduction)
