@@ -4,7 +4,7 @@ architecture that Agent has used to build it's css and how to customize it.
 
 ## LESS
 
-(LESS)[http://lesscss.org/] is a precompiler for CSS that allows for easier code
+[LESS](http://lesscss.org/) is a precompiler for CSS that allows for easier code
 writing and use of some constructs that aren't built into CSS natively, most
 importantly variables, mixins, and inheritance. The syntax of LESS is very
 similar to CSS so reading the code should not be difficult, and LESS's website
