@@ -17,9 +17,9 @@ order to do this, we leverage grunt. Specifically, there is a `grunt less` task
 that will compile all the LESS files and output the generated CSS files to the
 correct location.
 
-Along with `grunt less`, there is a developer-friendly task, `grunt watch:less`.
+Along with `grunt less`, there is a developer-friendly task, `grunt less-watch`.
 This is an ongoing task that watches for changes to the LESS files, and when one
-occurs immediately recompiles the LESS. This can make developing styles for your
+occurs immediately recompiles the LESS. This makes developing styles for your
 customizations much faster.
 
 ## Vendor Styles
@@ -27,7 +27,8 @@ customizations much faster.
 Agent leverages [Twitter Bootstrap 2.3.2](http://getbootstrap.com/2.3.2/) at
 its core. The grid is used extensively throughout the app, along with form
 styles, buttons, badges, etc. In addition to that, Agent also adds [Selectize](http://brianreavis.github.io/selectize.js/),
-bootstrap-timepicker, bootstrap-datepicker and nprogress styles.
+bootstrap-timepicker, bootstrap-datepicker and nprogress styles. Terelik's [KendoUI](https://www.telerik.com/kendo-ui) styles can also be found though we've kept it
+separate and is only be used on the Calendar pages.
 
 ## Architecture
 
@@ -43,9 +44,24 @@ the visual styles for the baseline theme can be found in `a5-theme.less`.
 
 ## Theming
 
+Using our OOCSS architecture we created a straight forward way to change just the
+colors, or skin, of the Agent application by using themes. The baseline code
+includes the default Agent theme, a "Dark" theme, a "Blue" theme and lighter colored
+theme called "Quiet Light". You can get a idea of how theming works by opening up
+one of the alternate themes to see how various LESS variables are redefined to
+cascade throughout the site style.  A complete guide to theming is available in
+Dovetail Agent developer documention on [Theming](https://github.com/DovetailSoftware/agent/blob/master/docs/src/dev/themes.md)
+
 The main method of changing the look of Agent is by customizing an existing theme
 or creating a new theme of your own. For basic customizations of the default theme
-you'll need to add your modifications to the `custom-default.less` file in `styleguide/styles/less/custom/themes`. A complete guide to theming is available in
-Dovetail Agent developer documention on [Theming](https://github.com/DovetailSoftware/agent/blob/master/docs/src/dev/themes.md)
+you'll need to add your modifications to the `custom-default.less` file in `styleguide/styles/less/custom/themes`. All of the default theme variables that can
+be changed can be found in `styleguide/styles/less/agent/a5-theme.less`
+
+When adding new variables for custom elements you've created those variables need to
+be added into the `custom-theme.less` file. Then a widget you've added to Agent can
+be themed in the same manner the rest of the site is themed. If you added a variable
+`@mycompany-widget-background-color: #444` to that file it then can be re-set in the
+other custom theme files allowing you to continue to support multiple themes for
+your custom work.
 
 #### Next: [Backend Introduction](https://github.com/DovetailSoftware/agent-dev-training/wiki/Backend--Introduction)
