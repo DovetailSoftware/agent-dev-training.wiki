@@ -129,9 +129,9 @@ Fubu will use content negotiation to determine what format the output model will
 
 For most cases, there is a built-in `convention` that takes any input model that implements the `IHttpApi` interface and configures the appropriate content negotiation settings.
 
-##Custom SPA
+## Custom SPA
 
-We've created a location in the project to put custom files. This should lead to easier merging of new versions on Agent
+We've created a location in the project to put custom files. This should lead to easier merging of new versions on Agent with existing customizations since they are isolated.
 
 ### Tour
 
