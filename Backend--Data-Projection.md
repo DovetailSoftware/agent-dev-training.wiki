@@ -28,7 +28,7 @@ As before we've added a method whose name will describe the URL used to access i
 
 ### Demonstration
 
-Let's get this endpoint added to the application and verify it is set up correctly using FubuDiagnostics. [http://localhost:25120/_fubu/](http://localhost:25120/_fubu/)
+Let's get this endpoint added to the application and verify it is set up correctly using FubuDiagnostics, accessible from [http://localhost:25120/_fubu/](http://localhost:25120/_fubu/).
 
 We'll also exercise the endpoint using a Chrome extension called [Advanced REST Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo?hl=en-US).
 
@@ -38,7 +38,7 @@ It is a very common need, when using an MVC architecture, to get data from your 
 
 ### Model
 
-First let's look at the Modem type we created last time.
+First let's look at the Modem type we created earlier.
 
 ```cs
 public class Modem
@@ -133,7 +133,7 @@ var tenModems = _builder.GetAll("modem", 10);
 
 An array of modems is returned. You almost never want get all of something or even a limited number of them with out a filter.
 
-### Get Modems With A Filter
+### Get Modems using a Filter
 
 You are not limited to filtering your model map projects by only unique Ids. You can filter by any fields on the root table of your map.
 
