@@ -137,13 +137,13 @@ We've created a location in the project to put custom files. This should lead to
 
 There are two projects under the source directory. **custom** and **custom.Testing** which are a bottle and a test project respectively.
 
-The custom bottle project has been setup to reference things you'd commonly need for creating new web experiences using Dovetail SDK and our Bootstrap, Agent infrastructure.
+The custom bottle project has been setup to reference things you would commonly need for creating new web experiences using Dovetail SDK and our Bootstrap, Agent infrastructure.
 
 The test project is a place for you to put your unit and integration [NUnit](http://www.nunit.org/) tests.
 
 ### Bookmarkable Routes
 
-It is common in web applicaitons to have routes (URLs) to parts of your web application which people want to bookmark or share links. SPA based applications are no different but because most routes are "played back" on the client side, they usually have no server side equivalent. We have a solution for this.
+It is common in web applications to have routes (URLs) to parts of your web application which people want to bookmark or share links. SPA based applications are no different but because most routes are "played back" on the client side, they usually have no server side equivalent. We have a solution for this.
 
 Marking any action's InputModel with a specific [marker interface](http://en.wikipedia.org/wiki/Marker_interface_pattern) will make that endpoint automatically transfer GET requests from user agents that `Accept: text/html` to your SPA's landing page.
 
@@ -282,7 +282,7 @@ Now we have some working code creating a `Modem` and saving it which you can inv
 
 #### Ajax Continuations
 
-The AjaxContinuation we've returned in the previous example an interesting feature we use extensively. For the example above the front end gets back a message like this:
+The AjaxContinuation we've returned in the previous example is an interesting feature we use extensively. For the example above, the front end gets back a response like this:
 
 ```js
 {
@@ -292,7 +292,7 @@ The AjaxContinuation we've returned in the previous example an interesting featu
 }
 ```
 
-The front end consumes this object and can show a notificaiton and update the view's client side model. If not successful an error message is usually conveyed and can also be displayed as a notification.
+The front end consumes this object and can show a notification and update the view's client side model. If not successful an error message is usually conveyed and can also be displayed as a notification.
 
 This same mechanism is how validation errors are returned to the front end.
 
@@ -301,7 +301,7 @@ This same mechanism is how validation errors are returned to the front end.
 
 We've covered a lot here from the basic tooling of Dovetail SDK to do data access to FubuMVC to create endpoint actions to deliver your application data to the front end.
 
-You might have noticed that the **IModemRepository** can also update existing Modem entities. **Your homework is to create an end point for editting a modem.**
+You might have noticed that the **IModemRepository** can also update existing Modem entities. **Your homework is to create an end point for editing a modem.**
 
 Remember your input model needs to be unique. What challenge does this present?
 
