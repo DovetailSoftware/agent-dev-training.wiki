@@ -97,7 +97,7 @@ From the database point of view the end result of a filter map request is a dyna
 
 ### Why do I see that sometimes facets are marked as in-active?
 
-When a filter request is executed with a configured facet that does not make to any facets on the FilterMap being executed. That facet is still round tripped into the response as a configured facet but this facet is marked with a status of **in-active**.
+When a filter request is executed with a configured facet that does not match any facets on the FilterMap being executed. That facet is still round tripped into the response as a configured facet but this facet is marked with a status of **in-active**.
 
 ### Why do I see that sometimes facets cannot be removed?
 
