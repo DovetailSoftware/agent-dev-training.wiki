@@ -59,7 +59,7 @@ this.model.save({ 'shipDate' : shipDate });
 
 This tip is a special case when interacting with endpoints using Doveatil SDK APIs and you need to add additional fields of different data types.
 
-Sometimes it is useful to set additional fields for a Dovetail SDK invocation. There is a mechinism often used to simulateously update _additional fields_ on the database table which the API modifies. If you are only setting fields with one kind of type you should use the appropriate data type parameter. When you need to mix different types, say a date and a string, you'll need to do the following.
+Sometimes it is useful to set additional fields for a Dovetail SDK invocation. There is a mechanism often used to simultaneously update _additional fields_ on the database table which the API modifies. If you are only setting fields with one kind of type you should use the appropriate data type parameter. When you need to mix different types, say a date and a string, you'll need to do the following.
 
 In this example the subcase is being updated and additionally the `required_date` field and the `description` field are being updated. The problem is they are two different data types and due to a legacy limitation you can only give one object type for all additional fields. The common denominator here is string as the data access layer will simply coerce the string into the correct datatype. We just need to ensure that the string is in the correct format for a date.
 
