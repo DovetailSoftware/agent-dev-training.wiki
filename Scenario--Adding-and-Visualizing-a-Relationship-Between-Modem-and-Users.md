@@ -32,45 +32,31 @@ INSERT INTO mtm_user125_modem0 VALUES(1,(Select objid from table_user where logi
 
 ## Add GET modem users endpoint
 
-We will create an output model representing a Modem and it's many Users. The model map will be for the output model starting with the Modem and then `MapMany` **ModemUsers** with just enough data for our view.
-
-```cs
-public class ModemUser
-{
-	public int Id { get; set; }
-	public string Name { get; set; }
-	public string Phone { get; set; }
-	public string Email { get; set; }
-}
-
-public class ModemUserModel
-{
-	public int Id { get; set; }
-	public ModemUser[] Users { get; set; }
-}
-```
-
 ### Creating a MapMany model map
 
-You have your view model created and now we need to make a **ModelMap** to populate it. You'll need to start at the `modem` table because we will be querying this model by modem's `objid`. Then, ``MapMany`` will define how the `Users` property gets populated by traversing the `modem2user` relation.
+You'll need to start at the `modem` table because we will be querying this model by modem's `objid`. Then, ``MapMany`` will define how the `users` property gets populated by traversing the `modem2user` relation.
 
-```cs
-public class ModemUserModelMap : ModelMap<ModemUserModel>
-{
-	protected override void MapDefinition()
-	{
-		FromTable("modem")
-			.Assign(d => d.Id).FromIdentifyingField("objid")
-			.MapMany<ModemUser>().To(d=>d.Users).ViaRelation("modem2user", user => user
-				.Assign(d => d.Id).FromFields("objid")
-				.ViaRelation("user2employee", employee => employee
-					.Assign(d => d.Name).FromFields("first_name", "last_name")
-					.Assign(d => d.Email).FromField("e_mail")
-					.Assign(d => d.Phone).FromField("phone")
-				)
-			);
-	}
-}
+```xml
+<model name="modem-users">
+  <query from="modem" type="table">
+   <addProperty key="id" field="objid" dataType="int" propertyType="identifier" />
+   <addMappedCollection key="users">
+   <traverseRelation name="modem2user">
+     <traverseRelation name="user2employee">
+       <addProperty key="firstName" field="first_name" dataType="string" />
+       <addProperty key="lastName" field="last_name" dataType="string" />
+       <addProperty key="name" dataType="string">
+        <addTransform name="stringConat">
+          <addArgument name="string0" property="firstName" />
+          <addArgument name="string1" property="lastName" />
+        </addTransform>
+       </addProperty>
+       <addProperty key="phone" field="phone" dataType="string" />
+     </traverseRelation>
+   </traverseRelation>
+   </addMappedCollection>
+  </query>
+</model>
 ```
 
 ### Create the endpoint
@@ -78,11 +64,11 @@ public class ModemUserModelMap : ModelMap<ModemUserModel>
 Next we will add the endpoint action which invokes a model builder for the map we just created.
 
 ```cs
-//Note: Your constructor will need to take a dependency on IModemBuilder<ModelUserModel>
+//Note: Your constructor will need to take a dependency on IModemBuilder
 
 public ModemUserModel get_custom_modems_Id_users(ModemUsersRequest request)
 {
-	return _modemUserModelBuilder.GetOne(request.Id);
+	return _modelBuilder.GetOne("modem-users", request.Id);
 }
 ```
 
