@@ -28,7 +28,7 @@ We will be using client side search to populate a user interface for picking a M
       <addTransform name="stringConat">
         <addArgument name="string0" property="firstName" />
         <addArgument name="string1" property="lastName" />
-      </addArgument>
+      </addTransform>
      </addProperty>
      <addProperty key="phone" field="phone" dataType="string" />
    </traverseRelation>
