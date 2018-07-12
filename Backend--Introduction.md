@@ -24,14 +24,14 @@ Our web application uses what is call a [Single Page Architecture](http://en.wik
 
 ### Project Organization
 
-We've split up our applicaiton into bottles.
-
+We've split up our application into various submodules:
+ - Agent.Core
  - Shared.Core - Shared content bottle
  - Console
  - Support
  - Web - FubuMVC Web project
 
-The Web project simply takes a dependency on the console and support bottles. Without them there would not be much going on other than authentication.
+The Web project simply takes a dependency on all of the other libraries. Without them, there would not be much going on other than authentication.
 
 ### Landing Pages
 
@@ -39,7 +39,7 @@ We have a rich frontend architecture that is not usually responsible for sending
 
 You will typically not need to worry about these pages in your customization efforts but it is good to know they exist.
 
-We use the 'Spark View Engine' for doing our server side HTML presentation. Look for `.spark` files in the solution to see which content is rendered server side.
+We use the customized `View Engine` for doing our server side HTML presentation. Look for `.html` files in the `content` folder of the `Web` project to see which content is rendered server side.
 
 ## Endpoints
 
@@ -70,6 +70,15 @@ Here are the basics of the convention.
   * Each subsequent word is a route segment
   * Capitalized route segments will be matched with a property on the input model and turned into a route input.
 
+You can also override the URL completely by using the `UrlPatternAttribute` from `FubuMVC`. An example would be:
+
+```
+[UrlPattern("GET::my-custom-method")]
+public AjaxContinuation MyCustomMethod(MyInputModel model) { ... }
+```
+
+> Notice the "GET::" prefix. You can use any HTTP verb here.
+
 > Important: It is very helpful to disable [Anti Forgery Protection](https://github.com/DovetailSoftware/agent-dev-training/wiki/Cross-Site-Forgery-Protection#disabling-forgery-protection) when testing new or existing endpoints using web development tools ([Postman](https://chrome.google.com/webstore/detail/postman-rest-client/fdmmgilgnpjigdojojpjoooidkmcomcm?hl=en) or CURL).
 
 ### One Model In - One Model Out
@@ -84,11 +93,11 @@ Using this convention fubu executes your actions when an incoming web request ma
 
 #### Input model
 
-One core tennet is that each action you expose to the world via an endpoint **needs to have a unique input model**. Why? Input models are often used to identify an route/action to be executed and many more interesting advanced things we won't talk about for now.
+One core tenet is that each action you expose to the world via an endpoint **needs to have a unique input model**. Why? Input models are often used to identify a route/action to be executed and many more interesting advanced things we won't talk about for now.
 
-Data gets marshalled from the components of each web request into your action's input model. FubuMVC is responsible for this has has a powerful data binding mechanism that takes data from query string, post data, route data, even HTTP headers to populate the properties of your Action's input model.
+Data gets marshaled from the components of each web request into your action's input model. FubuMVC is responsible for this has a powerful data binding mechanism that takes data from the query string, post data, route data, even HTTP headers to populate the properties of your Action's input model.
 
-In the example above the GET action for showing modems had a very simple input model whose Id property was set by a route input. For POST actions that create objects you will have much more complicated input models.
+In the example above the GET action for showing modems had a very simple input model whose Id property was set by a route input. For POST actions that create objects, you will have much more complicated input models.
 
 ##### Basic Validation Example
 You can even annotate your input models and get automatic basic validation:
@@ -114,11 +123,11 @@ An action which takes this class as an input model in Agent will get ensure that
 
 #### Output model
 
-Typically in our world the action's output model will be serialized as JSON and sent to the browser.
+Typically in our world, the action's output model will be serialized as JSON and sent to the browser.
 
-Another more traditional possibility is that there is a (spark) view whose model matches the output model of your action the view will be rendered using your action's output model.
+Fubu will use content negotiation to determine what format the output model will be returned in. This format depends on the `Accept` HTTP header. For this reason, if you create an endpoint to test it using your browser you'll need to use something like [Postman](https://chrome.google.com/webstore/detail/postman-rest-client/fdmmgilgnpjigdojojpjoooidkmcomcm?hl=en) or I prefer [Advanced REST Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo?utm_source=ha-en-na-us-webapp-Advanced%20Rest%20Client%20Application).
 
-Fubu will use content negotiation to determine what format the output model will be returned in. This format depends on the `Accept` HTTP header. For this reason if you create an endpoint to test it using your browser you'll need to use something like [Postman](https://chrome.google.com/webstore/detail/postman-rest-client/fdmmgilgnpjigdojojpjoooidkmcomcm?hl=en) or I prefer [Advanced REST Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo?utm_source=ha-en-na-us-webapp-Advanced%20Rest%20Client%20Application).
+For most cases, there is a built-in `convention` that takes any input model that implements the `IHttpApi` interface and configures the appropriate content negotiation settings.
 
 ##Custom SPA
 
@@ -140,19 +149,11 @@ Marking any action's InputModel with a specific [marker interface](http://en.wik
 
 #### Example
 
-An AJAX request to the "Show Modem" route **GET /custom/modems/{Id}** returns a JSON blob of data for the application to render about the given modem. You'd also want this route to be bookmarkable and show the case view when a web browser visits it. To make sure this happens the input model of the show case endpoint is marked with `ICustomRequest` which enables a behavior in FubuMVC which will transfer non-AJAX GET requests to a specified landing endpoint.
-
-Here is the FubuMVC policy configuration for the Custom Bottle which enables this behavior.
-
-```cs
-Policies.Add<TransferNonAjaxGETRequestsTo<ICustomRequest, LandingRequest>>();
-```
-
-Basically this says transfer requests marked with `ICustomRequest` to the endpoint whose input model is `LandingRequest`. This is another example of identifying target actions by their input model.
+An AJAX request to the "Show Modem" route **GET /custom/modems/{Id}** returns a JSON blob of data for the application to render about the given modem. 
 
 ## Demonstration
 
-Let's work through a real world use case. To mesh well with our Front End discussion we'll create an endpoint which will receive a POST request for creating and viewing a Modem.
+Let's work through a real-world use case. To mesh well with our Front End discussion we'll create an endpoint which will receive a POST request for creating and viewing a Modem.
 
 ### Creating a Modem
 
