@@ -8,7 +8,7 @@ When relating one domain entity to another one it is common to show the user a p
 
 ## Code Example
 
-The following is a model that has been marked up to support entity search.
+The following is a model that has been marked up to support Entity Search.
 
 ```cs
 [SearchDomain("modem")]
@@ -54,7 +54,7 @@ This is the search query which will run against Dovetail Seeker. Out of the box 
 
 #### ExcludedIds
 
-The front-end can include an array of ids to be excluded. This is done by editing the Seeker query to add **AND NOT id:{id}** for each id given.
+The front-end can specify an array of ids to be excluded. This is done by editing the Seeker query to add **AND NOT id:{id}** for each id given.
 
 #### UseWildcard
 
@@ -103,6 +103,7 @@ Dovetail Seeker partitions its search index into domains. Each domain has a docu
 	</customField>
 </dovetailDocumentSpecification>
 ```
+
 The `displayName` is the search domain. Each document for this specification added to the index has a field with this domain set. This allows you to search for only documents in this domain.
 
 Setting the `SearchDomain` attribute instructs the entity search action to filter on the correct search domain.
@@ -207,7 +208,7 @@ This picker would typically be used in a layout and given a region within to ren
 
 If you would like to see a more complex example in action search the repo for `createCase.js` and see a complex interaction between Contact and Site pickers.
 
-### Entity Serach Front-End Before Agent.7
+### Entity Search Front-End Before Agent 5.7
 
 ** Obsolete: A few versions down the road this guidance will get removed  **
 
@@ -264,7 +265,7 @@ selection and results:
            '<div>' + _.escape(data.hostName) + '</div>';
   },
 
-	// What the input will look like once the user has picked a result
+  // What the input will look like once the user has picked a result
   formatSelection: function(data) {
     if (!data.id) {
       return null;
