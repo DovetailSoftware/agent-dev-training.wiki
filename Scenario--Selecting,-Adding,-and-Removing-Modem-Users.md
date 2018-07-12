@@ -17,22 +17,23 @@ We will be using client side search to populate a user interface for picking a M
 
 ### Create a ModemUser ModelMap
 
-The `ModemUser` we used in our previous lesson will get reused here. This map should look familiar as it is a subset of the previous lesson's `ModemUserModelMap`. This map instead will start and the `user` and pull in data for all the `ModemUser` properties.
-
-```cs
-public class ModemUserMap : ModelMap<ModemUser>
-{
-  protected override void MapDefinition()
-  {
-    FromTable("user")
-      .Assign(d => d.Id).FromIdentifyingField("objid")
-      .ViaRelation("user2employee", employee => employee
-        .Assign(d => d.Name).FromFields("first_name", "last_name")
-        .Assign(d => d.Email).FromField("e_mail")
-        .Assign(d => d.Phone).FromField("phone")
-      );
-  }
-}
+```xml
+<model name="modem-users">
+  <query from="user" type="table">
+   <addProperty key="id" field="objid" dataType="int" propertyType="identifier" />
+   <traverseRelation name="user2employee">
+     <addProperty key="firstName" field="first_name" dataType="string" />
+     <addProperty key="lastName" field="last_name" dataType="string" />
+     <addProperty key="name" dataType="string">
+      <addTransform name="stringConat">
+        <addArgument name="string0" property="firstName" />
+        <addArgument name="string1" property="lastName" />
+      </addArgument>
+     </addProperty>
+     <addProperty key="phone" field="phone" dataType="string" />
+   </traverseRelation>
+  </query>
+</model>
 ```
 
 ### Create the endpoint
@@ -41,10 +42,10 @@ The route for this endpoint will be `GET custom/users/` and will return all user
 
 ```cs
 
-//NOTE : Your endpoint's constructor will need to take a dependency on IModelBuilder<ModemUser>
-public ModemUser[] get_custom_users(GetAllUsersRequest request)
+//NOTE : Your endpoint's constructor will need to take a dependency on IModelBuilder
+public ModelData[] get_custom_users(GetAllUsersRequest request)
 {
-  return _modemUserBuilder.Get(f=>f.Equals("status", 1);
+  return _modelBuilder.Get("modem-users", f=>f.Equals("status", 1);
 }
 ```
 
